@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "create:fluid_tank"
+    },
+    {
+      "item": "create:copper_sheet"
+    },
+    {
+      "item": "create_winter:frost_bricks"
+    }
+  ],
+  "result": {
+    "item": "create_winter:locomotive_tank",
+    "count": 1
+  }
+}

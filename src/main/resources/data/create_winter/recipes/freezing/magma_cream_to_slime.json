@@ -1,0 +1,9 @@
+{
+  "type": "create_winter:freezing",
+  "ingredient": {
+    "item": "minecraft:magma_cream"
+  },
+  "result": {
+    "item": "minecraft:slime_ball"
+  }
+}

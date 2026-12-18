@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "create_winter:block/aurora_signal"
+    },
+    "lit=true": {
+      "model": "create_winter:block/aurora_signal_lit"
+    }
+  }
+}

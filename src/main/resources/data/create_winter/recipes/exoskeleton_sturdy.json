@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " S ",
+    "SES",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "item": "create:sturdy_sheet"
+    },
+    "E": {
+      "item": "create_winter:exoskeleton_brass"
+    }
+  },
+  "result": {
+    "item": "create_winter:exoskeleton_sturdy",
+    "count": 1
+  }
+}

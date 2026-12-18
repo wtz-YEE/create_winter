@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " C ",
+    "CTC",
+    " I "
+  ],
+  "key": {
+    "C": {
+      "item": "create:copper_sheet"
+    },
+    "T": {
+      "item": "create:fluid_pipe"
+    },
+    "I": {
+      "item": "create:andesite_alloy"
+    }
+  },
+  "result": {
+    "item": "create_winter:cold_air_gun",
+    "count": 1
+  }
+}

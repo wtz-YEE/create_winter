@@ -1,0 +1,9 @@
+{
+  "type": "create_winter:freezing",
+  "ingredient": {
+    "item": "minecraft:packed_ice"
+  },
+  "result": {
+    "item": "minecraft:blue_ice"
+  }
+}

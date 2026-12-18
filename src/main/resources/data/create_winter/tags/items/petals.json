@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    "create_winter:petal_white",
+    "create_winter:petal_orange",
+    "create_winter:petal_magenta",
+    "create_winter:petal_light_blue",
+    "create_winter:petal_yellow",
+    "create_winter:petal_lime",
+    "create_winter:petal_pink",
+    "create_winter:petal_gray",
+    "create_winter:petal_light_gray",
+    "create_winter:petal_cyan",
+    "create_winter:petal_purple",
+    "create_winter:petal_blue",
+    "create_winter:petal_brown",
+    "create_winter:petal_green",
+    "create_winter:petal_red",
+    "create_winter:petal_black"
+  ]
+}

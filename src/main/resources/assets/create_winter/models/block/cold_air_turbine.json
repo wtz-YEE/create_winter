@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "create_winter:block/cold_air_turbine_side",
+    "down": "create_winter:block/cold_air_turbine_bottom",
+    "up": "create_winter:block/cold_air_turbine_top",
+    "north": "create_winter:block/cold_air_turbine_side",
+    "south": "create_winter:block/cold_air_turbine_side",
+    "west": "create_winter:block/cold_air_turbine_side",
+    "east": "create_winter:block/cold_air_turbine_side"
+  }
+}

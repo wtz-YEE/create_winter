@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "create_winter:frost_crystal"
+    },
+    {
+      "item": "create_winter:frost_crystal"
+    },
+    {
+      "item": "minecraft:glass"
+    },
+    {
+      "item": "create:electron_tube"
+    }
+  ],
+  "result": {
+    "item": "create_winter:aurora_beacon",
+    "count": 1
+  }
+}

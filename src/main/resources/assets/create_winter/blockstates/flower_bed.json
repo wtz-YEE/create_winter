@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "age=0": {
+      "model": "create_winter:block/flower_bed_0"
+    },
+    "age=1": {
+      "model": "create_winter:block/flower_bed_1"
+    },
+    "age=2": {
+      "model": "create_winter:block/flower_bed_2"
+    }
+  }
+}

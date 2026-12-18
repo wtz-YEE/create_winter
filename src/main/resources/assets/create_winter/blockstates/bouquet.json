@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "create_winter:block/bouquet"
+    },
+    "facing=east": {
+      "model": "create_winter:block/bouquet",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "create_winter:block/bouquet",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "create_winter:block/bouquet",
+      "y": 270
+    }
+  }
+}

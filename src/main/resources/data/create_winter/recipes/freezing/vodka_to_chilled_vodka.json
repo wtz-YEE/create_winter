@@ -1,0 +1,9 @@
+{
+  "type": "create_winter:freezing",
+  "ingredient": {
+    "item": "create_winter:vodka_bottle"
+  },
+  "result": {
+    "item": "create_winter:chilled_vodka"
+  }
+}

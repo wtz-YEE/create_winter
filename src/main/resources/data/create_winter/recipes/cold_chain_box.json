@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "create_winter:frost_crystal"
+    },
+    {
+      "item": "minecraft:chest"
+    },
+    {
+      "item": "create:copper_sheet"
+    },
+    {
+      "item": "create:fluid_pipe"
+    }
+  ],
+  "result": {
+    "item": "create_winter:cold_chain_box",
+    "count": 1
+  }
+}

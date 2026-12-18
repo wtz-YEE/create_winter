@@ -1,0 +1,9 @@
+{
+  "type": "create_winter:freezing",
+  "ingredient": {
+    "item": "minecraft:water_bucket"
+  },
+  "result": {
+    "item": "minecraft:ice"
+  }
+}

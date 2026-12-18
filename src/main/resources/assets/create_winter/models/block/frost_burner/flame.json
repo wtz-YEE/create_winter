@@ -1,0 +1,10 @@
+{
+	"parent": "block/block",
+	"loader": "forge:obj",
+	"flip_v": true,
+	"model": "create_winter:models/block/frost_burner/blaze_flame.obj",
+  "render_type": "minecraft:cutout",
+  "textures": {
+		"0": "create_winter:block/frost_burner_flame"
+	}
+}

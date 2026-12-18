@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "create_winter:block/cold_chain_car"
+    }
+  }
+}

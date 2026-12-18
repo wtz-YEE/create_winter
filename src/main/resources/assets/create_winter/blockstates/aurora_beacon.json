@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "lit=false,tier=0": {
+      "model": "create_winter:block/aurora_beacon"
+    },
+    "lit=false,tier=1": {
+      "model": "create_winter:block/aurora_beacon"
+    },
+    "lit=false,tier=2": {
+      "model": "create_winter:block/aurora_beacon"
+    },
+    "lit=true,tier=0": {
+      "model": "create_winter:block/aurora_beacon_lit"
+    },
+    "lit=true,tier=1": {
+      "model": "create_winter:block/aurora_beacon_lit"
+    },
+    "lit=true,tier=2": {
+      "model": "create_winter:block/aurora_beacon_lit"
+    }
+  }
+}

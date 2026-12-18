@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "create_winter:block/frost_lamp"
+    },
+    "lit=true": {
+      "model": "create_winter:block/frost_lamp_on"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "create:propeller"
+    },
+    {
+      "item": "create:andesite_alloy"
+    },
+    {
+      "item": "create:andesite_alloy"
+    },
+    {
+      "item": "create_winter:ice_bricks"
+    }
+  ],
+  "result": {
+    "item": "create_winter:ice_sled",
+    "count": 1
+  }
+}

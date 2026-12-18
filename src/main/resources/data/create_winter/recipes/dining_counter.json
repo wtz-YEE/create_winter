@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:oak_planks"
+    },
+    {
+      "item": "minecraft:oak_planks"
+    },
+    {
+      "item": "minecraft:glass_bottle"
+    },
+    {
+      "item": "create_winter:frost_crystal"
+    }
+  ],
+  "result": {
+    "item": "create_winter:dining_counter",
+    "count": 1
+  }
+}

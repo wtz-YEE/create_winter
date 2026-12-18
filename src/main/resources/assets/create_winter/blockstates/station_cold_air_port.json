@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "create_winter:block/station_cold_air_port"
+    }
+  }
+}

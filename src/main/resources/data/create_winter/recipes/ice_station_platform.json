@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "create_winter:frost_bricks"
+    },
+    {
+      "item": "create_winter:frost_bricks"
+    },
+    {
+      "item": "create_winter:frost_bricks"
+    },
+    {
+      "item": "create_winter:frost_bricks"
+    }
+  ],
+  "result": {
+    "item": "create_winter:ice_station_platform",
+    "count": 4
+  }
+}

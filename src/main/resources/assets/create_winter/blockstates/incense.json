@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "create_winter:block/incense"
+    },
+    "lit=true": {
+      "model": "create_winter:block/incense_lit"
+    }
+  }
+}

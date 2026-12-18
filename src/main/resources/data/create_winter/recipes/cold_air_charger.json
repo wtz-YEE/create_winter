@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " C ",
+    "CGC",
+    " C "
+  ],
+  "key": {
+    "C": {
+      "item": "create:copper_sheet"
+    },
+    "G": {
+      "item": "create:fluid_pipe"
+    }
+  },
+  "result": {
+    "item": "create_winter:cold_air_charger",
+    "count": 1
+  }
+}

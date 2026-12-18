@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AAA",
+    "AAA",
+    "AAA"
+  ],
+  "key": {
+    "A": {
+      "item": "create_winter:petal_light_gray"
+    }
+  },
+  "result": {
+    "item": "create_winter:petal_block_light_gray",
+    "count": 1
+  }
+}

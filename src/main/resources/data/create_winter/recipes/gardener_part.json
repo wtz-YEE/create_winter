@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "create:brass_sheet"
+    },
+    {
+      "item": "create:andesite_alloy"
+    },
+    {
+      "item": "minecraft:shears"
+    },
+    {
+      "tag": "create_winter:petals"
+    }
+  ],
+  "result": {
+    "item": "create_winter:gardener_part",
+    "count": 1
+  }
+}

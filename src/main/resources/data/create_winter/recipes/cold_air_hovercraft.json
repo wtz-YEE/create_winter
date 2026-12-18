@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "P P",
+    "CCC",
+    " C "
+  ],
+  "key": {
+    "P": {
+      "item": "create:propeller"
+    },
+    "C": {
+      "item": "create:copper_sheet"
+    }
+  },
+  "result": {
+    "item": "create_winter:cold_air_hovercraft",
+    "count": 1
+  }
+}

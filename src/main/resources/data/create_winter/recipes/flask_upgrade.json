@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "create:brass_sheet"
+    },
+    {
+      "item": "create_winter:frost_crystal"
+    },
+    {
+      "item": "minecraft:glass_bottle"
+    },
+    {
+      "item": "create:fluid_pipe"
+    }
+  ],
+  "result": {
+    "item": "create_winter:flask_upgrade",
+    "count": 1
+  }
+}

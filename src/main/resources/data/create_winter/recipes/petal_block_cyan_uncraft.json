@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "create_winter:petal_block_cyan"
+    }
+  ],
+  "result": {
+    "item": "create_winter:petal_cyan",
+    "count": 9
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "III",
+    "IFI",
+    " I "
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "F": {
+      "item": "create_winter:frost_crystal"
+    }
+  },
+  "result": {
+    "item": "create_winter:ice_placer",
+    "count": 1
+  }
+}

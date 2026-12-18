@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "create:brass_sheet"
+    },
+    {
+      "item": "create:andesite_casing"
+    },
+    {
+      "item": "create_winter:frost_bricks"
+    },
+    {
+      "item": "minecraft:chest"
+    }
+  ],
+  "result": {
+    "item": "create_winter:ice_outpost",
+    "count": 1
+  }
+}

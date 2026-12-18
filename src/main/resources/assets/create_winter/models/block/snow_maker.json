@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "create_winter:block/snow_maker_top",
+    "front": "create_winter:block/snow_maker_front",
+    "side": "create_winter:block/snow_maker_side"
+  }
+}

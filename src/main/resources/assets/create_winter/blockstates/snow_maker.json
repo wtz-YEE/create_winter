@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "create_winter:block/snow_maker"
+    },
+    "facing=east": {
+      "model": "create_winter:block/snow_maker",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "create_winter:block/snow_maker",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "create_winter:block/snow_maker",
+      "y": 270
+    }
+  }
+}

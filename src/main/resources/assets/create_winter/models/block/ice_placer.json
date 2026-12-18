@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "create_winter:block/ice_placer_top",
+    "front": "create_winter:block/ice_placer_front",
+    "side": "create_winter:block/ice_placer_side"
+  }
+}

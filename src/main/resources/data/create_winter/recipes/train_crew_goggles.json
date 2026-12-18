@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "create_winter:winter_goggles"
+    },
+    {
+      "item": "create_winter:frost_crystal"
+    },
+    {
+      "item": "minecraft:leather"
+    }
+  ],
+  "result": {
+    "item": "create_winter:train_crew_goggles",
+    "count": 1
+  }
+}

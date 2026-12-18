@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "create_winter:block/aurora_beacon_side_lit",
+    "top": "create_winter:block/aurora_beacon_top_lit",
+    "bottom": "create_winter:block/aurora_beacon_bottom"
+  }
+}

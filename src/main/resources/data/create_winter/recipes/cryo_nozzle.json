@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "create:sturdy_sheet"
+    },
+    {
+      "item": "create_winter:cryo_turbine_blade"
+    },
+    {
+      "item": "create_winter:frost_crystal"
+    },
+    {
+      "item": "create:precision_mechanism"
+    }
+  ],
+  "result": {
+    "item": "create_winter:cryo_nozzle",
+    "count": 1
+  }
+}

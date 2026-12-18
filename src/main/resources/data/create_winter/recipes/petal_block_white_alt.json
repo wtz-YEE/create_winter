@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "create_winter:petals"
+    },
+    {
+      "tag": "create_winter:petals"
+    },
+    {
+      "tag": "create_winter:petals"
+    },
+    {
+      "tag": "create_winter:petals"
+    }
+  ],
+  "result": {
+    "item": "create_winter:petal_block_white",
+    "count": 1
+  }
+}
