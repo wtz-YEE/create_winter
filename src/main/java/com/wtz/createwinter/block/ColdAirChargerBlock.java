@@ -64,14 +64,7 @@ public class ColdAirChargerBlock extends BaseEntityBlock {
             if (h.getColdAir() < 1000) return InteractionResult.PASS;
             if (!b.isClientSide) {
                 h.drainColdAir(1000);
-                ItemStack l = new ItemStack(ModBlocks.COLD_AIR_BUCKET.get());
-                if (!d.getAbilities().instabuild) {
-                    if (i.getCount() == 1) d.setItemInHand(e, l);
-                    else {
-                        i.shrink(1);
-                        if (!d.getInventory().add(l)) d.drop(l, false);
-                    }
-                }
+                com.wtz.createwinter.util.Hands.fill(d, e, i, new ItemStack(ModBlocks.COLD_AIR_BUCKET.get()));
                 b.playSound(null, c, SoundEvents.BUCKET_FILL_POWDER_SNOW, SoundSource.BLOCKS, 1f, 1.1f);
             }
             return InteractionResult.sidedSuccess(b.isClientSide);

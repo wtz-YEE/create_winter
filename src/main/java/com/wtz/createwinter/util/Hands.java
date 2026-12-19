@@ -20,4 +20,13 @@ public class Hands {
         if (!a.getAbilities().instabuild) a.setItemInHand(b, d);
         a.getInventory().setChanged();
     }
+
+    public static void fill(Player a, InteractionHand b, ItemStack c, ItemStack d) {
+        if (c.getCount() == 1) a.setItemInHand(b, d);
+        else {
+            c.shrink(1);
+            if (!a.getInventory().add(d)) a.drop(d, false);
+        }
+        a.getInventory().setChanged();
+    }
 }

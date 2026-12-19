@@ -69,20 +69,6 @@ public class FreezerBlock extends DirectionalKineticBlock implements IBE<Freezer
     }
 
     @Override
-    public void onRemove(BlockState a, Level b, BlockPos c, BlockState d, boolean e) {
-        if (!a.is(d.getBlock())) {
-            BlockEntity f = b.getBlockEntity(c);
-            if (f instanceof FreezerBlockEntity g) {
-                for (int i = 0; i < 2; i++) {
-                    ItemStack h = g.getInventory().getStackInSlot(i);
-                    if (!h.isEmpty()) Block.popResource(b, c, h);
-                }
-            }
-        }
-        super.onRemove(a, b, c, d, e);
-    }
-
-    @Override
     public InteractionResult use(BlockState a, Level b, BlockPos c, Player d, InteractionHand e, BlockHitResult f) {
         BlockEntity g = b.getBlockEntity(c);
         if (!(g instanceof FreezerBlockEntity h)) return InteractionResult.PASS;
@@ -109,40 +95,8 @@ public class FreezerBlock extends DirectionalKineticBlock implements IBE<Freezer
             if (h.getTank().getFluidAmount() < 1000) return InteractionResult.PASS;
             if (!b.isClientSide) {
                 h.getTank().drain(1000, IFluidHandler.FluidAction.EXECUTE);
-                ItemStack m = new ItemStack(ModBlocks.COLD_AIR_BUCKET.get());
-                if (!d.getAbilities().instabuild) {
-                    if (i.getCount() == 1) d.setItemInHand(e, m);
-                    else {
-                        i.shrink(1);
-                        if (!d.getInventory().add(m)) d.drop(m, false);
-                    }
-                }
+                com.wtz.createwinter.util.Hands.fill(d, e, i, new ItemStack(ModBlocks.COLD_AIR_BUCKET.get()));
                 b.playSound(null, c, SoundEvents.BUCKET_FILL_POWDER_SNOW, SoundSource.BLOCKS, 1f, 1.1f);
-            }
-            return InteractionResult.sidedSuccess(b.isClientSide);
-        }
-        if (!i.isEmpty()) {
-            if (!b.isClientSide) {
-                ItemStack n = ItemHandlerHelper.insertItem(h.getInventory(), i.copy(), false);
-                if (n.getCount() != i.getCount() && !d.getAbilities().instabuild) d.setItemInHand(e, n);
-            }
-            return InteractionResult.sidedSuccess(b.isClientSide);
-        }
-        ItemStack o = h.getInventory().getStackInSlot(1);
-        if (!o.isEmpty()) {
-            if (!b.isClientSide) {
-                ItemStack p = o.copy();
-                h.getInventory().setStackInSlot(1, ItemStack.EMPTY);
-                if (!d.getInventory().add(p)) d.drop(p, false);
-            }
-            return InteractionResult.sidedSuccess(b.isClientSide);
-        }
-        ItemStack q = h.getInventory().getStackInSlot(0);
-        if (!q.isEmpty()) {
-            if (!b.isClientSide) {
-                ItemStack r = q.copy();
-                h.getInventory().setStackInSlot(0, ItemStack.EMPTY);
-                if (!d.getInventory().add(r)) d.drop(r, false);
             }
             return InteractionResult.sidedSuccess(b.isClientSide);
         }

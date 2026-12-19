@@ -174,12 +174,12 @@ public class FrostBurnerBlockEntity extends BlazeBurnerBlockEntity implements IH
             }
         }
         AABB box = new AABB(p).inflate(r);
-        for (Entity e : a.getEntities(null, box)) {
+        for (LivingEntity e : a.getEntitiesOfClass(LivingEntity.class, box)) {
             double d = e.distanceToSqr(p.getX() + 0.5, p.getY() + 0.5, p.getZ() + 0.5);
             if (d > (double) r * r) continue;
             e.clearFire();
-            if (e instanceof LivingEntity le && !le.isSpectator()) {
-                le.setTicksFrozen(Math.min(300, le.getTicksFrozen() + 30 * stage));
+            if (!e.isSpectator()) {
+                e.setTicksFrozen(Math.min(300, e.getTicksFrozen() + 30 * stage));
             }
         }
     }

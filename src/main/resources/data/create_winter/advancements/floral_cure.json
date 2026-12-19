@@ -1,0 +1,40 @@
+{
+  "display": {
+    "icon": {
+      "item": "create_winter:iced_tea"
+    },
+    "title": {
+      "translate": "advancements.create_winter.floral_cure.title",
+      "fallback": "\u89e3\u9152\u826f\u65b9"
+    },
+    "description": {
+      "translate": "advancements.create_winter.floral_cure.description",
+      "fallback": "\u5236\u4f5c\u51b0\u9547\u82b1\u8336\u6216\u814c\u6e0d\u4e0b\u9152\u83dc"
+    },
+    "frame": "task",
+    "background": "minecraft:textures/gui/advancements/backgrounds/stone.png",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "create_winter:iced_tea"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "parent": "create_winter:first_flask"
+}

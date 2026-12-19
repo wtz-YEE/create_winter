@@ -1,0 +1,40 @@
+{
+  "display": {
+    "icon": {
+      "item": "create_winter:barrel_tap"
+    },
+    "title": {
+      "translate": "advancements.create_winter.cold_tap.title",
+      "fallback": "\u5f00\u9f99\u5934"
+    },
+    "description": {
+      "translate": "advancements.create_winter.cold_tap.description",
+      "fallback": "\u5236\u4f5c\u9152\u6876\u9f99\u5934"
+    },
+    "frame": "task",
+    "background": "minecraft:textures/gui/advancements/backgrounds/stone.png",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "create_winter:barrel_tap"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "parent": "create_winter:root"
+}

@@ -61,6 +61,17 @@ public class IncenseBlock extends BaseEntityBlock {
     public InteractionResult use(BlockState a, Level b, BlockPos c, Player d, InteractionHand e, BlockHitResult f) {
         ItemStack g = d.getItemInHand(e);
         boolean h = a.getValue(LIT);
+        String pc = petalTone(g);
+        if (pc != null) {
+            if (!b.isClientSide) {
+                int col = petalColor(g);
+                if (b.getBlockEntity(c) instanceof IncenseBlockEntity k) k.setScent(col, pc);
+                if (!h) b.setBlockAndUpdate(c, a.setValue(LIT, true));
+                if (!d.getAbilities().instabuild) g.shrink(1);
+                b.playSound(null, c, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 0.7f, 1.3f);
+            }
+            return InteractionResult.sidedSuccess(b.isClientSide);
+        }
         boolean i = g.is(Items.FLINT_AND_STEEL) || g.is(Items.FIRE_CHARGE);
         if (!i && !g.isEmpty()) return InteractionResult.PASS;
         if (!b.isClientSide) {
@@ -78,6 +89,23 @@ public class IncenseBlock extends BaseEntityBlock {
     public void animateTick(BlockState a, Level b, BlockPos c, net.minecraft.util.RandomSource d) {
         if (!a.getValue(LIT)) return;
         b.addParticle(ParticleTypes.CAMPFIRE_COSY_SMOKE, c.getX() + 0.5 + d.nextDouble() * 0.2 - 0.1, c.getY() + 1.0, c.getZ() + 0.5 + d.nextDouble() * 0.2 - 0.1, 0.0, 0.02, 0.0);
-        if (d.nextInt(3) == 0) b.addParticle(ParticleTypes.HAPPY_VILLAGER, c.getX() + 0.5 + d.nextDouble() * 0.8 - 0.4, c.getY() + 0.9, c.getZ() + 0.5 + d.nextDouble() * 0.8 - 0.4, 0.0, 0.01, 0.0);
+        if (d.nextInt(2) == 0 && b.getBlockEntity(c) instanceof IncenseBlockEntity k) {
+            int col = k.getTint();
+            b.addParticle(new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(((col >> 16) & 255) / 255f, ((col >> 8) & 255) / 255f, (col & 255) / 255f), 1.2f), c.getX() + 0.5 + d.nextDouble() * 0.4 - 0.2, c.getY() + 0.9, c.getZ() + 0.5 + d.nextDouble() * 0.4 - 0.2, 0.0, 0.02, 0.0);
+        } else if (d.nextInt(3) == 0) b.addParticle(ParticleTypes.HAPPY_VILLAGER, c.getX() + 0.5 + d.nextDouble() * 0.8 - 0.4, c.getY() + 0.9, c.getZ() + 0.5 + d.nextDouble() * 0.8 - 0.4, 0.0, 0.01, 0.0);
+    }
+
+    private static String petalTone(ItemStack a) {
+        if (a.is(ModBlocks.FROST_PETAL.get())) return "frost";
+        if (a.is(ModBlocks.FLAME_PETAL.get())) return "flame";
+        for (int i = 0; i < ModBlocks.PETALS.length; i++) if (a.is(ModBlocks.PETALS[i].get())) return com.wtz.createwinter.item.PetalColors.tone(i);
+        return null;
+    }
+
+    private static int petalColor(ItemStack a) {
+        if (a.is(ModBlocks.FROST_PETAL.get())) return 0x9FE0FF;
+        if (a.is(ModBlocks.FLAME_PETAL.get())) return 0xFF7A3C;
+        for (int i = 0; i < ModBlocks.PETALS.length; i++) if (a.is(ModBlocks.PETALS[i].get())) return com.wtz.createwinter.item.PetalColors.color(i);
+        return 0xE8A6CF;
     }
 }

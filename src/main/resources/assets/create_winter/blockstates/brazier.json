@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "create_winter:block/brazier"
+    },
+    "lit=true": {
+      "model": "create_winter:block/brazier_lit"
+    }
+  }
+}

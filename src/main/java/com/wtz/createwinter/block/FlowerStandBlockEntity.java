@@ -57,6 +57,7 @@ public class FlowerStandBlockEntity extends BlockEntity implements IHaveGoggleIn
     };
     private int rot;
     private int preserve;
+    private final LazyOptional<ItemStackHandler> icap = LazyOptional.of(() -> inventory);
 
     public FlowerStandBlockEntity(BlockPos a, BlockState b) {
         super(ModBlocks.FLOWER_STAND_ENTITY.get(), a, b);
@@ -87,6 +88,7 @@ public class FlowerStandBlockEntity extends BlockEntity implements IHaveGoggleIn
     @Override
     public <T> LazyOptional<T> getCapability(Capability<T> a, Direction b) {
         if (a == ForgeCapabilities.FLUID_HANDLER) return cap.cast();
+        if (a == ForgeCapabilities.ITEM_HANDLER) return icap.cast();
         return super.getCapability(a, b);
     }
 
@@ -94,6 +96,7 @@ public class FlowerStandBlockEntity extends BlockEntity implements IHaveGoggleIn
     public void invalidateCaps() {
         super.invalidateCaps();
         cap.invalidate();
+        icap.invalidate();
     }
 
     public static void tick(Level a, BlockPos b, BlockState c, FlowerStandBlockEntity d) {

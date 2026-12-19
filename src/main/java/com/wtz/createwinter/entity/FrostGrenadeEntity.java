@@ -74,9 +74,9 @@ public class FrostGrenadeEntity extends ThrowableItemProjectile {
                 if (g * g + h * h + i * i > 16.0) continue;
                 if (!b.hasChunkAt(f)) continue;
                 BlockState j = b.getBlockState(f);
-                if (j.getFluidState().is(Fluids.WATER)) {
+                if (j.is(Blocks.WATER)) {
                     b.setBlockAndUpdate(f, Blocks.ICE.defaultBlockState());
-                } else if (j.getFluidState().is(Fluids.LAVA)) {
+                } else if (j.is(Blocks.LAVA)) {
                     b.setBlockAndUpdate(f, j.getFluidState().isSource() ? Blocks.OBSIDIAN.defaultBlockState() : Blocks.MAGMA_BLOCK.defaultBlockState());
                 } else if (j.is(Blocks.FIRE) || j.is(Blocks.SOUL_FIRE)) {
                     b.setBlockAndUpdate(f, Blocks.AIR.defaultBlockState());

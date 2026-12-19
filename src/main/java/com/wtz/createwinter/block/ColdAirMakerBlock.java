@@ -97,15 +97,7 @@ public class ColdAirMakerBlock extends DirectionalKineticBlock implements IBE<Co
         if (!i.hasColdAir()) return InteractionResult.PASS;
         if (!b.isClientSide) {
             i.drainTank();
-            if (!d.getAbilities().instabuild) {
-                ItemStack j = new ItemStack(ModBlocks.COLD_AIR_BUCKET.get());
-                if (g.getCount() == 1) {
-                    d.setItemInHand(e, j);
-                } else {
-                    g.shrink(1);
-                    if (!d.getInventory().add(j)) d.drop(j, false);
-                }
-            }
+            com.wtz.createwinter.util.Hands.fill(d, e, g, new ItemStack(ModBlocks.COLD_AIR_BUCKET.get()));
             b.playSound(null, c, SoundEvents.BUCKET_FILL_POWDER_SNOW, SoundSource.BLOCKS, 1.0f, 1.1f);
         }
         return InteractionResult.sidedSuccess(b.isClientSide);

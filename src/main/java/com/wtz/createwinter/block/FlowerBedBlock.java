@@ -57,8 +57,13 @@ public class FlowerBedBlock extends BaseEntityBlock {
         int e = d.getPlanted();
         String f = d.getFlower();
         if (e <= 0 || f.isEmpty()) return false;
-        popResource(a, b, new ItemStack(PetalColors.petal(f), e));
-        popResource(a, b, new ItemStack(ModBlocks.NECTAR.get(), 1));
+        boolean h = false;
+        for (int k = 0; k < d.getOut().getSlots(); k++) if (!d.getOut().getStackInSlot(k).isEmpty()) h = true;
+        if (h) d.popOutputs(a, b);
+        else {
+            popResource(a, b, new ItemStack(PetalColors.petal(f), e));
+            popResource(a, b, new ItemStack(ModBlocks.NECTAR.get(), 1));
+        }
         d.setGrowth(0);
         a.setBlockAndUpdate(b, c.setValue(AGE, 0));
         a.playSound(null, b, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS, 0.9f, 1.1f);
@@ -67,9 +72,15 @@ public class FlowerBedBlock extends BaseEntityBlock {
 
     @Override
     public void playerDestroy(Level a, Player b, BlockPos c, BlockState d, BlockEntity e, ItemStack f) {
-        if (e instanceof FlowerBedBlockEntity g && !b.getAbilities().instabuild && g.getPlanted() > 0 && !g.getFlower().isEmpty()) {
-            ItemStack h = g.getFlowerStack();
-            if (!h.isEmpty()) Block.popResource(a, c, new ItemStack(h.getItem(), g.getPlanted()));
+        if (e instanceof FlowerBedBlockEntity g && !b.getAbilities().instabuild) {
+            if (g.getPlanted() > 0 && !g.getFlower().isEmpty()) {
+                ItemStack h = g.getFlowerStack();
+                if (!h.isEmpty()) Block.popResource(a, c, new ItemStack(h.getItem(), g.getPlanted()));
+            }
+            for (int i = 0; i < g.getOut().getSlots(); i++) {
+                ItemStack j = g.getOut().getStackInSlot(i);
+                if (!j.isEmpty()) Block.popResource(a, c, j.copy());
+            }
         }
         super.playerDestroy(a, b, c, d, e, f);
     }
@@ -82,7 +93,7 @@ public class FlowerBedBlock extends BaseEntityBlock {
             if (!b.isClientSide) harvest(b, c, a);
             return InteractionResult.sidedSuccess(b.isClientSide);
         }
-        if (!h.isEmpty() && h.getItem() instanceof BlockItem i && i.getBlock().defaultBlockState().is(BlockTags.SMALL_FLOWERS) && g.getPlanted() < 4) {
+        if (!h.isEmpty() && h.getItem() instanceof BlockItem i && i.getBlock().defaultBlockState().is(BlockTags.SMALL_FLOWERS) && g.getPlanted() < 4 && a.getValue(AGE) < 2) {
             String j = PetalColors.flowerOf(h);
             if (g.getPlanted() > 0 && !j.equals(g.getFlower())) return InteractionResult.PASS;
             if (!b.isClientSide) {

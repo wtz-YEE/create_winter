@@ -107,21 +107,27 @@ public class ColdAirGunItem extends Item {
             if (!h.add(k) || !d.hasChunkAt(k)) continue;
             if (k.equals(g)) continue;
             BlockState l = d.getBlockState(k);
-            if (l.getFluidState().is(Fluids.WATER)) {
+            if (l.is(Blocks.WATER)) {
                 d.setBlockAndUpdate(k, Blocks.ICE.defaultBlockState());
-            } else if (l.getFluidState().is(Fluids.LAVA)) {
+            } else if (l.is(Blocks.LAVA)) {
                 d.setBlockAndUpdate(k, l.getFluidState().isSource() ? Blocks.OBSIDIAN.defaultBlockState() : Blocks.MAGMA_BLOCK.defaultBlockState());
             } else if (l.is(Blocks.FIRE) || l.is(Blocks.SOUL_FIRE)) {
                 d.setBlockAndUpdate(k, Blocks.AIR.defaultBlockState());
+            } else if (l.getBlock() instanceof com.wtz.createwinter.block.BrazierBlock && l.getValue(com.wtz.createwinter.block.BrazierBlock.LIT)) {
+                d.setBlockAndUpdate(k, l.setValue(com.wtz.createwinter.block.BrazierBlock.LIT, false));
+            } else if (l.getBlock() instanceof net.minecraft.world.level.block.CampfireBlock && l.getValue(net.minecraft.world.level.block.CampfireBlock.LIT)) {
+                d.setBlockAndUpdate(k, l.setValue(net.minecraft.world.level.block.CampfireBlock.LIT, false));
             } else if (l.isSolidRender(d, k) && d.getBlockState(k.above()).isAir() && d.random.nextFloat() < 0.35f) {
                 d.setBlockAndUpdate(k.above(), Blocks.SNOW.defaultBlockState());
             }
         }
         if (d.hasChunkAt(g)) {
             BlockState l = d.getBlockState(g);
-            if (l.getFluidState().is(Fluids.WATER)) d.setBlockAndUpdate(g, Blocks.ICE.defaultBlockState());
-            else if (l.getFluidState().is(Fluids.LAVA)) d.setBlockAndUpdate(g, l.getFluidState().isSource() ? Blocks.OBSIDIAN.defaultBlockState() : Blocks.MAGMA_BLOCK.defaultBlockState());
+            if (l.is(Blocks.WATER)) d.setBlockAndUpdate(g, Blocks.ICE.defaultBlockState());
+            else if (l.is(Blocks.LAVA)) d.setBlockAndUpdate(g, l.getFluidState().isSource() ? Blocks.OBSIDIAN.defaultBlockState() : Blocks.MAGMA_BLOCK.defaultBlockState());
             else if (l.is(Blocks.FIRE) || l.is(Blocks.SOUL_FIRE)) d.setBlockAndUpdate(g, Blocks.AIR.defaultBlockState());
+            else if (l.getBlock() instanceof com.wtz.createwinter.block.BrazierBlock && l.getValue(com.wtz.createwinter.block.BrazierBlock.LIT)) d.setBlockAndUpdate(g, l.setValue(com.wtz.createwinter.block.BrazierBlock.LIT, false));
+            else if (l.getBlock() instanceof net.minecraft.world.level.block.CampfireBlock && l.getValue(net.minecraft.world.level.block.CampfireBlock.LIT)) d.setBlockAndUpdate(g, l.setValue(net.minecraft.world.level.block.CampfireBlock.LIT, false));
             else if (l.isSolidRender(d, g) && d.getBlockState(g.above()).isAir()) d.setBlockAndUpdate(g.above(), Blocks.SNOW.defaultBlockState());
         }
         List<Entity> m = d.getEntities(a, a.getBoundingBox().inflate(RANGE), x -> x instanceof LivingEntity && x != a);

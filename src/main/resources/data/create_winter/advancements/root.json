@@ -1,0 +1,39 @@
+{
+  "display": {
+    "icon": {
+      "item": "create_winter:flower_bed"
+    },
+    "title": {
+      "translate": "advancements.create_winter.root.title",
+      "fallback": "机械动力：凛冬 · 第二章"
+    },
+    "description": {
+      "translate": "advancements.create_winter.root.description",
+      "fallback": "进入凛冬工业的调酒与园艺篇"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false,
+    "background": "minecraft:textures/gui/advancements/backgrounds/stone.png"
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "create_winter:flower_bed"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ]
+}

@@ -2,6 +2,7 @@ package com.wtz.createwinter.item;
 
 import com.wtz.createwinter.registry.ModEffects;
 import net.minecraft.ChatFormatting;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -24,6 +25,7 @@ public class VodkaBottleItem extends Item {
     public static final int NORMAL = 0;
     public static final int CHILLED = 1;
     public static final int PREMIUM = 2;
+    public static final int RECTIFIED = 3;
     private final int grade;
 
     public VodkaBottleItem(int a, Properties b) {
@@ -52,7 +54,38 @@ public class VodkaBottleItem extends Item {
         return b.isEmpty() ? "plain" : b;
     }
 
+    public static String getFlavor2(ItemStack a) {
+        String b = a.getOrCreateTag().getString("Flavor2");
+        return b.isEmpty() ? "plain" : b;
+    }
+
+    public static void setFlavor2(ItemStack a, String b) {
+        a.getOrCreateTag().putString("Flavor2", b == null ? "plain" : b);
+    }
+
+    public static void cure(Player a) {
+        a.removeEffect(ModEffects.HANGOVER.get());
+        a.removeEffect(ModEffects.DRUNK.get());
+        a.getPersistentData().putInt("CWDrunk", 0);
+        a.addEffect(new MobEffectInstance(ModEffects.SOBER.get(), 600, 0, true, false));
+    }
+
+    public static void addDrunkLoad(Player a, int b) {
+        if (a.hasEffect(ModEffects.SOBER.get())) return;
+        CompoundTag e = a.getPersistentData();
+        int f = e.getInt("CWDrunk") + 1 + b;
+        if (f >= 6) {
+            a.addEffect(new MobEffectInstance(ModEffects.HANGOVER.get(), 1600 + b * 600, Math.min(2, f / 6 - 1), true, false));
+            f = 0;
+        }
+        e.putInt("CWDrunk", f);
+    }
+
     public static void drink(Player a, int b, String c, int d) {
+        drink(a, b, c, d, "plain");
+    }
+
+    public static void drink(Player a, int b, String c, int d, String c2) {
         int e = d * 200;
         int f = 600 + e;
         int g = 400 + d * 100;
@@ -68,11 +101,22 @@ public class VodkaBottleItem extends Item {
             f = 1800 + e;
             g = 1800 + d * 100;
             h = 120;
+        } else if (b == RECTIFIED) {
+            f = 2400 + e;
+            g = 2400 + d * 100;
+            h = 100;
         }
-        a.addEffect(new MobEffectInstance(ModEffects.WARMTH.get(), f, 0));
-        a.addEffect(new MobEffectInstance(ModEffects.COLD_RESIST.get(), g, 0));
-        a.addEffect(new MobEffectInstance(ModEffects.DRUNK.get(), h, b == PREMIUM ? 1 : 0));
+        if ("flower".equals(c2)) f = (int) (f * 1.3f);
+        if ("berry".equals(c2)) g = (int) (g * 1.3f);
+        if ("apple".equals(c2)) h += 60;
+        if ("frost".equals(c2)) { f = (int) (f * 1.4f); g = (int) (g * 1.4f); a.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 400, 0)); }
+        if ("flame".equals(c2)) { h -= 40; a.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 600, 0)); }
+        a.addEffect(new MobEffectInstance(ModEffects.WARMTH.get(), Math.max(100, f), 0));
+        a.addEffect(new MobEffectInstance(ModEffects.COLD_RESIST.get(), Math.max(100, g), 0));
+        a.addEffect(new MobEffectInstance(ModEffects.DRUNK.get(), Math.max(80, h), b == PREMIUM || b == RECTIFIED ? 1 : 0));
         if (b == PREMIUM) a.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 200, 0));
+        if (b == RECTIFIED) a.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 400, 0));
+        addDrunkLoad(a, d);
     }
 
     @Override
@@ -104,7 +148,7 @@ public class VodkaBottleItem extends Item {
             }
         }
         if (!a.isClientSide) {
-            drink(b, grade, getFlavor(d), getAged(d));
+            drink(b, grade, getFlavor(d), getAged(d), getFlavor2(d));
             a.playSound(null, b.getX(), b.getY(), b.getZ(), SoundEvents.GENERIC_DRINK, SoundSource.PLAYERS, 0.8f, 1.0f);
             if (!b.getAbilities().instabuild) {
                 if (d.getCount() == 1) b.setItemInHand(c, new ItemStack(Items.GLASS_BOTTLE));
@@ -120,9 +164,12 @@ public class VodkaBottleItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack a, Level b, List<Component> c, TooltipFlag d) {
-        c.add(Component.translatable(grade == PREMIUM ? "item.create_winter.premium_vodka.desc" : grade == CHILLED ? "item.create_winter.chilled_vodka.desc" : "item.create_winter.vodka_bottle.desc").withStyle(ChatFormatting.GRAY));
+        if (grade == RECTIFIED) c.add(Component.translatable("item.create_winter.rectified_vodka.desc").withStyle(ChatFormatting.GRAY));
+        else c.add(Component.translatable(grade == PREMIUM ? "item.create_winter.premium_vodka.desc" : grade == CHILLED ? "item.create_winter.chilled_vodka.desc" : "item.create_winter.vodka_bottle.desc").withStyle(ChatFormatting.GRAY));
         String e = getFlavor(a);
         if (!"plain".equals(e)) c.add(Component.translatable("tooltip.create_winter.vodka.flavor." + e).withStyle(ChatFormatting.LIGHT_PURPLE));
+        String e2 = getFlavor2(a);
+        if (!"plain".equals(e2)) c.add(Component.translatable("tooltip.create_winter.vodka.flavor." + e2).withStyle(ChatFormatting.AQUA));
         int f = getAged(a);
         if (f > 0) c.add(Component.translatable("tooltip.create_winter.vodka.aged", f).withStyle(ChatFormatting.GOLD));
         c.add(Component.translatable("tooltip.create_winter.vodka.store").withStyle(ChatFormatting.AQUA));

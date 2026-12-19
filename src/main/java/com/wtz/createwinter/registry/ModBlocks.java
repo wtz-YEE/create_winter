@@ -293,6 +293,59 @@ public class ModBlocks {
     public static final RegistryObject<Item> GARDENER_PART = b.register("gardener_part", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> COLD_CHAIN_BOX = b.register("cold_chain_box", () -> new ColdChainBoxItem(new Item.Properties().stacksTo(1)));
 
+    public static final RegistryObject<Block> BARREL_TAP = a.register("barrel_tap", () -> new com.wtz.createwinter.block.BarrelTapBlock(BlockBehaviour.Properties.of()
+            .mapColor(MapColor.METAL)
+            .strength(1.2f)
+            .sound(SoundType.METAL)
+            .noOcclusion()));
+    public static final RegistryObject<Item> BARREL_TAP_ITEM = b.register("barrel_tap", () -> new BlockItem(BARREL_TAP.get(), new Item.Properties()));
+
+    public static final RegistryObject<Block> COCKTAIL_STATION = a.register("cocktail_station", () -> new com.wtz.createwinter.block.CocktailStationBlock(BlockBehaviour.Properties.of()
+            .mapColor(MapColor.METAL)
+            .strength(2.5f)
+            .sound(SoundType.METAL)));
+    public static final RegistryObject<Item> COCKTAIL_STATION_ITEM = b.register("cocktail_station", () -> new BlockItem(COCKTAIL_STATION.get(), new Item.Properties()));
+    public static final RegistryObject<BlockEntityType<com.wtz.createwinter.block.CocktailStationBlockEntity>> COCKTAIL_STATION_ENTITY = c.register("cocktail_station",
+            () -> BlockEntityType.Builder.of(com.wtz.createwinter.block.CocktailStationBlockEntity::new, COCKTAIL_STATION.get()).build(null));
+
+    public static final RegistryObject<Block> BRAZIER = a.register("brazier", () -> new com.wtz.createwinter.block.BrazierBlock(BlockBehaviour.Properties.of()
+            .mapColor(MapColor.METAL)
+            .strength(2.0f)
+            .sound(SoundType.METAL)
+            .lightLevel(s -> s.getValue(com.wtz.createwinter.block.BrazierBlock.LIT) ? 14 : 0)
+            .noOcclusion()));
+    public static final RegistryObject<Item> BRAZIER_ITEM = b.register("brazier", () -> new BlockItem(BRAZIER.get(), new Item.Properties()));
+    public static final RegistryObject<BlockEntityType<com.wtz.createwinter.block.BrazierBlockEntity>> BRAZIER_ENTITY = c.register("brazier",
+            () -> BlockEntityType.Builder.of(com.wtz.createwinter.block.BrazierBlockEntity::new, BRAZIER.get()).build(null));
+
+    public static final RegistryObject<Block> FIREWORK_RACK = a.register("firework_rack", () -> new com.wtz.createwinter.block.FireworkRackBlock(BlockBehaviour.Properties.of()
+            .mapColor(MapColor.WOOD)
+            .strength(1.5f)
+            .sound(SoundType.WOOD)));
+    public static final RegistryObject<Item> FIREWORK_RACK_ITEM = b.register("firework_rack", () -> new BlockItem(FIREWORK_RACK.get(), new Item.Properties()));
+    public static final RegistryObject<BlockEntityType<com.wtz.createwinter.block.FireworkRackBlockEntity>> FIREWORK_RACK_ENTITY = c.register("firework_rack",
+            () -> BlockEntityType.Builder.of(com.wtz.createwinter.block.FireworkRackBlockEntity::new, FIREWORK_RACK.get()).build(null));
+
+    public static final RegistryObject<Block> PICKLE_BARREL = a.register("pickle_barrel", () -> new com.wtz.createwinter.block.PickleBarrelBlock(BlockBehaviour.Properties.of()
+            .mapColor(MapColor.WOOD)
+            .strength(2.0f)
+            .sound(SoundType.WOOD)));
+    public static final RegistryObject<Item> PICKLE_BARREL_ITEM = b.register("pickle_barrel", () -> new BlockItem(PICKLE_BARREL.get(), new Item.Properties()));
+    public static final RegistryObject<BlockEntityType<com.wtz.createwinter.block.PickleBarrelBlockEntity>> PICKLE_BARREL_ENTITY = c.register("pickle_barrel",
+            () -> BlockEntityType.Builder.of(com.wtz.createwinter.block.PickleBarrelBlockEntity::new, PICKLE_BARREL.get()).build(null));
+
+    public static final RegistryObject<Item> WINE_MUG = b.register("wine_mug", () -> new com.wtz.createwinter.item.WinterDrinkItem(com.wtz.createwinter.item.WinterDrinkItem.MUG, 0, new Item.Properties().stacksTo(16)));
+    public static final RegistryObject<Item> FIRELIGHTER = b.register("firelighter", () -> new com.wtz.createwinter.item.FirelighterItem(new Item.Properties().stacksTo(1).durability(64)));
+    public static final RegistryObject<Item> COCKTAIL_AURORA = b.register("cocktail_aurora", () -> new com.wtz.createwinter.item.WinterDrinkItem(com.wtz.createwinter.item.WinterDrinkItem.COCKTAIL, 0, new Item.Properties().stacksTo(8)));
+    public static final RegistryObject<Item> COCKTAIL_FLOWER = b.register("cocktail_flower", () -> new com.wtz.createwinter.item.WinterDrinkItem(com.wtz.createwinter.item.WinterDrinkItem.COCKTAIL, 1, new Item.Properties().stacksTo(8)));
+    public static final RegistryObject<Item> COCKTAIL_BERRY = b.register("cocktail_berry", () -> new com.wtz.createwinter.item.WinterDrinkItem(com.wtz.createwinter.item.WinterDrinkItem.COCKTAIL, 2, new Item.Properties().stacksTo(8)));
+    public static final RegistryObject<Item> ICED_TEA = b.register("iced_tea", () -> new com.wtz.createwinter.item.WinterDrinkItem(com.wtz.createwinter.item.WinterDrinkItem.TEA, 0, new Item.Properties().stacksTo(8)));
+    public static final RegistryObject<Item> PICKLED_SNACK = b.register("pickled_snack", () -> new com.wtz.createwinter.item.WinterDrinkItem(com.wtz.createwinter.item.WinterDrinkItem.SNACK, 0, new Item.Properties().stacksTo(16).food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(5).saturationMod(0.6f).build())));
+    public static final RegistryObject<Item> CONDENSER_COIL = b.register("condenser_coil", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> RECTIFIED_VODKA = b.register("rectified_vodka", () -> new com.wtz.createwinter.item.VodkaBottleItem(com.wtz.createwinter.item.VodkaBottleItem.RECTIFIED, new Item.Properties().stacksTo(16)));
+    public static final RegistryObject<Item> FROST_PETAL = b.register("frost_petal", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> FLAME_PETAL = b.register("flame_petal", () -> new Item(new Item.Properties()));
+
     public static final String[] PETAL_NAMES = com.wtz.createwinter.item.PetalColors.NAMES;
     public static final RegistryObject<Item>[] PETALS = new RegistryObject[16];
     public static final RegistryObject<Block>[] PETAL_BLOCKS = new RegistryObject[16];

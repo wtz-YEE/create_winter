@@ -3,6 +3,10 @@ package com.wtz.createwinter.block;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.wtz.createwinter.item.Perishables;
 import com.wtz.createwinter.registry.ModBlocks;
+import com.wtz.createwinter.registry.ModFluids;
+import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.fluids.capability.IFluidHandler;
+import net.minecraftforge.fluids.capability.templates.FluidTank;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -39,6 +43,20 @@ public class RefrigeratedContainerBlockEntity extends BlockEntity implements IHa
         }
     };
     private LazyOptional<IItemHandler> cap = LazyOptional.of(() -> inventory);
+    private final FluidTank tank = new FluidTank(CAPACITY) {
+        @Override
+        public boolean isFluidValid(FluidStack a) {
+            return a.getFluid() == ModFluids.COLD_AIR.get();
+        }
+
+        @Override
+        protected void onContentsChanged() {
+            cold = Math.max(0, Math.min(CAPACITY, tank.getFluidAmount()));
+            setChanged();
+            if (level != null && !level.isClientSide) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
+        }
+    };
+    private LazyOptional<IFluidHandler> fluidCap = LazyOptional.of(() -> tank);
 
     public RefrigeratedContainerBlockEntity(BlockPos a, BlockState b) {
         super(ModBlocks.REFRIGERATED_CONTAINER_ENTITY.get(), a, b);
@@ -50,6 +68,8 @@ public class RefrigeratedContainerBlockEntity extends BlockEntity implements IHa
 
     public void setCold(int a) {
         cold = Math.max(0, Math.min(CAPACITY, a));
+        FluidStack f = cold <= 0 ? FluidStack.EMPTY : new FluidStack(ModFluids.COLD_AIR.get(), cold);
+        if (tank.getFluidAmount() != cold || tank.getFluid().getFluid() != f.getFluid()) tank.setFluid(f);
         setChanged();
         if (level != null && !level.isClientSide) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
     }
@@ -98,6 +118,7 @@ public class RefrigeratedContainerBlockEntity extends BlockEntity implements IHa
         super.load(a);
         cold = a.getInt("ColdAir");
         inventory.deserializeNBT(a.getCompound("Inventory"));
+        tank.setFluid(cold <= 0 ? FluidStack.EMPTY : new FluidStack(ModFluids.COLD_AIR.get(), cold));
     }
 
     @Override
@@ -118,6 +139,7 @@ public class RefrigeratedContainerBlockEntity extends BlockEntity implements IHa
     @Override
     public <T> LazyOptional<T> getCapability(Capability<T> a, @Nullable Direction b) {
         if (a == ForgeCapabilities.ITEM_HANDLER) return cap.cast();
+        if (a == ForgeCapabilities.FLUID_HANDLER) return fluidCap.cast();
         return super.getCapability(a, b);
     }
 
@@ -125,11 +147,13 @@ public class RefrigeratedContainerBlockEntity extends BlockEntity implements IHa
     public void invalidateCaps() {
         super.invalidateCaps();
         cap.invalidate();
+        fluidCap.invalidate();
     }
 
     @Override
     public void reviveCaps() {
         super.reviveCaps();
         cap = LazyOptional.of(() -> inventory);
+        fluidCap = LazyOptional.of(() -> tank);
     }
 }

@@ -28,6 +28,23 @@ public class IncenseBlockEntity extends BlockEntity {
     }
 
     private int timer;
+    private int tint = 0xE8A6CF;
+    private String tone = "";
+
+    public int getTint() {
+        return tint;
+    }
+
+    public String getTone() {
+        return tone;
+    }
+
+    public void setScent(int a, String b) {
+        tint = a;
+        tone = b == null ? "" : b;
+        setChanged();
+        if (level != null) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_ALL);
+    }
 
     public static void tick(Level a, BlockPos b, BlockState c, IncenseBlockEntity d) {
         if (!c.getValue(IncenseBlock.LIT)) {
@@ -42,6 +59,17 @@ public class IncenseBlockEntity extends BlockEntity {
             var e = a.getEntitiesOfClass(net.minecraft.world.entity.player.Player.class, new net.minecraft.world.phys.AABB(b).inflate(4.0));
             for (var f : e) {
                 f.addEffect(new net.minecraft.world.effect.MobEffectInstance(com.wtz.createwinter.registry.ModEffects.FRAGRANCE.get(), 100, 0, true, false));
+                if ("frost".equals(d.tone)) {
+                    f.addEffect(new net.minecraft.world.effect.MobEffectInstance(com.wtz.createwinter.registry.ModEffects.COLD_RESIST.get(), 100, 0, true, false));
+                } else if ("flame".equals(d.tone)) {
+                    f.addEffect(new net.minecraft.world.effect.MobEffectInstance(com.wtz.createwinter.registry.ModEffects.WARMTH.get(), 100, 0, true, false));
+                } else if ("pink".equals(d.tone)) {
+                    f.addEffect(new net.minecraft.world.effect.MobEffectInstance(com.wtz.createwinter.registry.ModEffects.SOBER.get(), 80, 0, true, false));
+                } else if ("gold".equals(d.tone)) {
+                    f.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED, 80, 0, true, false));
+                } else if ("blue".equals(d.tone)) {
+                    f.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DIG_SPEED, 80, 0, true, false));
+                }
             }
             d.setChanged();
         }
@@ -55,12 +83,16 @@ public class IncenseBlockEntity extends BlockEntity {
     protected void saveAdditional(CompoundTag a) {
         super.saveAdditional(a);
         a.putInt("Timer", timer);
+        a.putInt("Tint", tint);
+        a.putString("Tone", tone);
     }
 
     @Override
     public void load(CompoundTag a) {
         super.load(a);
         timer = a.getInt("Timer");
+        tint = a.contains("Tint") ? a.getInt("Tint") : 0xE8A6CF;
+        tone = a.getString("Tone");
     }
 
     @Override

@@ -6,6 +6,7 @@ import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
@@ -67,6 +68,37 @@ public class ModEffects {
         @Override
         public boolean isDurationEffectTick(int a, int b) {
             return a % 40 == 0;
+        }
+    });
+
+    public static final RegistryObject<MobEffect> HANGOVER = A.register("hangover", () -> new MobEffect(MobEffectCategory.HARMFUL, 0x8A7B5A) {
+        @Override
+        public void applyEffectTick(LivingEntity a, int b) {
+            if (a.getRandom().nextInt(80) == 0) a.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN, 40, b, true, false));
+            if (a instanceof net.minecraft.world.entity.player.Player c) {
+                if (c.tickCount % 15 == 0) {
+                    Vec3 f = c.getDeltaMovement();
+                    c.setDeltaMovement(f.x + (c.getRandom().nextDouble() - 0.5) * 0.02, f.y, f.z + (c.getRandom().nextDouble() - 0.5) * 0.02);
+                    c.hurtMarked = true;
+                }
+            }
+        }
+
+        @Override
+        public boolean isDurationEffectTick(int a, int b) {
+            return true;
+        }
+    });
+
+    public static final RegistryObject<MobEffect> SOBER = A.register("sober", () -> new MobEffect(MobEffectCategory.BENEFICIAL, 0xBFE6FF) {
+        @Override
+        public void applyEffectTick(LivingEntity a, int b) {
+            if (a.hasEffect(HANGOVER.get())) a.removeEffect(HANGOVER.get());
+        }
+
+        @Override
+        public boolean isDurationEffectTick(int a, int b) {
+            return a % 20 == 0;
         }
     });
 

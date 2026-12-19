@@ -135,14 +135,7 @@ public class ColdAirTurbineBlock extends DirectionalKineticBlock implements IBE<
             if (h.getTank().getFluidAmount() < 1000) return InteractionResult.PASS;
             if (!b.isClientSide) {
                 h.getTank().drain(1000, IFluidHandler.FluidAction.EXECUTE);
-                ItemStack k = new ItemStack(ModBlocks.COLD_AIR_BUCKET.get());
-                if (!d.getAbilities().instabuild) {
-                    if (i.getCount() == 1) d.setItemInHand(e, k);
-                    else {
-                        i.shrink(1);
-                        if (!d.getInventory().add(k)) d.drop(k, false);
-                    }
-                }
+                com.wtz.createwinter.util.Hands.fill(d, e, i, new ItemStack(ModBlocks.COLD_AIR_BUCKET.get()));
                 b.playSound(null, c, SoundEvents.BUCKET_FILL_POWDER_SNOW, SoundSource.BLOCKS, 1f, 1.1f);
             }
             return InteractionResult.sidedSuccess(b.isClientSide);

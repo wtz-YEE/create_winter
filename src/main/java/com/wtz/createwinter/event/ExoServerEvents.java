@@ -287,7 +287,11 @@ public class ExoServerEvents {
         Integer k = SELECTED.get(a.getUUID());
         int c = k != null && k >= 0 && k < ExoData.getArmCount(b) && ExoData.isColdAirGun(ExoData.getArm(b, k)) ? k : ExoData.findArmWith(b, s -> ExoData.isColdAirGun(s));
         if (c < 0) return;
-        if (ColdAirGunItem.spray(a, ExoData.getArm(b, c))) a.getInventory().setChanged();
+        ItemStack g = ExoData.getArm(b, c);
+        if (ColdAirGunItem.spray(a, g)) {
+            ExoData.setArm(b, c, g);
+            a.getInventory().setChanged();
+        }
     }
 
     @SubscribeEvent
@@ -423,17 +427,21 @@ public class ExoServerEvents {
         if (!b.getMainHandItem().isEmpty()) return;
         ItemStack c = b.getInventory().armor.get(EquipmentSlot.CHEST.getIndex());
         if (!ExoData.isPowered(c) || !ExoData.isArmsEnabled(c)) return;
-        int d = ExoData.findArmWith(c, s -> s.getItem() instanceof SwordItem);
+        Integer k = SELECTED.get(b.getUUID());
+        int d = k != null && k >= 0 && k < ExoData.getArmCount(c) && ExoData.getArm(c, k).getItem() instanceof SwordItem ? k : ExoData.findArmWith(c, s -> s.getItem() instanceof SwordItem);
         if (d < 0) return;
+        if (b.getAttackStrengthScale(0.5f) < 0.9f) return;
         Entity e = a.getTarget();
         if (!(e instanceof LivingEntity f)) return;
         ItemStack g = ExoData.getArm(c, d).copy();
         float h = (float) b.getAttributeValue(Attributes.ATTACK_DAMAGE) + ((SwordItem) g.getItem()).getDamage();
         a.setCanceled(true);
+        b.resetAttackStrengthTicker();
         if (f.hurt(b.damageSources().playerAttack(b), h)) {
             if (!b.getAbilities().instabuild) {
                 g.hurtAndBreak(1, b, x -> {});
                 ExoData.setArm(c, d, g.isEmpty() ? ItemStack.EMPTY : g);
+                b.getInventory().setChanged();
             }
         }
     }
@@ -498,6 +506,7 @@ public class ExoServerEvents {
         if (!a.getAbilities().instabuild) {
             n.hurtAndBreak(1, a, x -> {});
             ExoData.setArm(d, g, n.isEmpty() ? ItemStack.EMPTY : n);
+            a.getInventory().setChanged();
         }
     }
 }

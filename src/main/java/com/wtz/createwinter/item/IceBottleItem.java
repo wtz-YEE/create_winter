@@ -73,6 +73,7 @@ public class IceBottleItem extends Item {
         if (c instanceof Player d) {
             if (!b.isClientSide) b.playSound(null, d.getX(), d.getY(), d.getZ(), SoundEvents.GENERIC_DRINK, SoundSource.PLAYERS, 1f, 1f);
             d.setRemainingFireTicks(0);
+            VodkaBottleItem.cure(d);
             if (!d.getAbilities().instabuild) a.shrink(1);
         }
         return a.isEmpty() ? ItemStack.EMPTY : a;

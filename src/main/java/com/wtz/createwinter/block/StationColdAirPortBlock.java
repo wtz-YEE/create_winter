@@ -53,7 +53,7 @@ public class StationColdAirPortBlock extends BaseEntityBlock {
             if (h.getColdAir() < 1000) return InteractionResult.PASS;
             if (!b.isClientSide) {
                 h.drainColdAir(1000);
-                Hands.give(d, e, i, new ItemStack(ModBlocks.COLD_AIR_BUCKET.get()));
+                Hands.fill(d, e, i, new ItemStack(ModBlocks.COLD_AIR_BUCKET.get()));
                 b.playSound(null, c, SoundEvents.BUCKET_FILL_POWDER_SNOW, SoundSource.BLOCKS, 1f, 1.1f);
             }
             return InteractionResult.sidedSuccess(b.isClientSide);

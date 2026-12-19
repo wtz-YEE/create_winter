@@ -49,7 +49,7 @@ public class DiningCounterBlock extends BaseEntityBlock {
             if (g.getCold() < 1000) return InteractionResult.PASS;
             if (!b.isClientSide) {
                 g.drainCold(1000);
-                Hands.give(d, e, h, new ItemStack(ModBlocks.COLD_AIR_BUCKET.get()));
+                Hands.fill(d, e, h, new ItemStack(ModBlocks.COLD_AIR_BUCKET.get()));
                 b.playSound(null, c, SoundEvents.BUCKET_FILL_POWDER_SNOW, SoundSource.BLOCKS, 1f, 1.1f);
             }
             return InteractionResult.sidedSuccess(b.isClientSide);

@@ -1,0 +1,40 @@
+{
+  "display": {
+    "icon": {
+      "item": "create_winter:cocktail_aurora"
+    },
+    "title": {
+      "translate": "advancements.create_winter.cocktail_master.title",
+      "fallback": "\u8c03\u9152\u5927\u5e08"
+    },
+    "description": {
+      "translate": "advancements.create_winter.cocktail_master.description",
+      "fallback": "\u8c03\u5236\u6781\u5149\u9e21\u5c3e\u9152"
+    },
+    "frame": "task",
+    "background": "minecraft:textures/gui/advancements/backgrounds/stone.png",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "create_winter:cocktail_aurora"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "parent": "create_winter:cold_tap"
+}

@@ -43,6 +43,19 @@ public class PetalColors {
         return 0xFFFFFF;
     }
 
+    public static int color(int a) {
+        return a >= 0 && a < RGB.length ? RGB[a] : 0xFFFFFF;
+    }
+
+    public static String tone(int a) {
+        if (a < 0 || a >= NAMES.length) return "";
+        String b = NAMES[a];
+        if (b.equals("light_blue") || b.equals("cyan") || b.equals("blue")) return "blue";
+        if (b.equals("pink") || b.equals("magenta") || b.equals("red")) return "pink";
+        if (b.equals("yellow") || b.equals("orange")) return "gold";
+        return "";
+    }
+
     public static int colorOf(ItemStack a) {
         return a.isEmpty() ? 0xFFFFFF : color(a.getItem());
     }

@@ -39,6 +39,21 @@ public class FireStillBlockEntity extends BlockEntity implements IHaveGoggleInfo
     private int progress;
     private boolean heated;
     private boolean fast;
+    private boolean coil;
+
+    public boolean hasCoil() {
+        return coil;
+    }
+
+    public void setCoil(boolean a) {
+        coil = a;
+        setChanged();
+    }
+
+    public int getTime() {
+        int a = timeFor(fast);
+        return coil ? Math.max(25, a / 2) : a;
+    }
 
     public FireStillBlockEntity(BlockPos a, BlockState b) {
         super(ModBlocks.FIRE_STILL_ENTITY.get(), a, b);
@@ -65,15 +80,18 @@ public class FireStillBlockEntity extends BlockEntity implements IHaveGoggleInfo
     }
 
     public static void tick(Level a, BlockPos b, BlockState c, FireStillBlockEntity d) {
-        boolean e = FireStillBlock.hasHeat(a, b);
-        boolean f = FireStillBlock.hasStrongHeat(a, b);
+        int heat = FireStillBlock.heatLevel(a, b);
+        boolean e = heat > 0;
+        boolean f = heat == 2;
         d.heated = e;
         d.fast = f;
         if (e && a instanceof ServerLevel g && g.random.nextInt(8) == 0) {
             g.sendParticles(ParticleTypes.SMOKE, b.getX() + 0.5, b.getY() + 1.05, b.getZ() + 0.5, 1, 0.15, 0.05, 0.15, 0.01);
         }
         ItemStack h = d.inventory.getStackInSlot(0);
-        boolean i = !h.isEmpty() && h.is(ModBlocks.MASH.get()) && d.inventory.insertItem(1, new ItemStack(ModBlocks.VODKA_BOTTLE.get()), true).isEmpty();
+        ItemStack curOut = d.inventory.getStackInSlot(1);
+        net.minecraft.world.item.Item wantItem = d.coil ? ModBlocks.RECTIFIED_VODKA.get() : ModBlocks.VODKA_BOTTLE.get();
+        boolean i = !h.isEmpty() && h.is(ModBlocks.MASH.get()) && (curOut.isEmpty() || (curOut.is(wantItem) && curOut.getCount() < curOut.getMaxStackSize()));
         if (!e || !i) {
             if (d.progress != 0) {
                 d.progress = 0;
@@ -82,11 +100,11 @@ public class FireStillBlockEntity extends BlockEntity implements IHaveGoggleInfo
             return;
         }
         d.progress++;
-        if (d.progress >= timeFor(f)) {
+        if (d.progress >= d.getTime()) {
             d.progress = 0;
             String j = h.hasTag() ? h.getTag().getString("Flavor") : "plain";
             h.shrink(1);
-            ItemStack k = new ItemStack(ModBlocks.VODKA_BOTTLE.get());
+            ItemStack k = new ItemStack(d.coil ? ModBlocks.RECTIFIED_VODKA.get() : ModBlocks.VODKA_BOTTLE.get());
             k.getOrCreateTag().putString("Flavor", j);
             d.inventory.insertItem(1, k, false);
             d.setChanged();
@@ -96,8 +114,9 @@ public class FireStillBlockEntity extends BlockEntity implements IHaveGoggleInfo
     @Override
     public boolean addToGoggleTooltip(List<Component> a, boolean b) {
         a.add(Component.translatable(heated ? "create_winter.goggles.heat_on" : "create_winter.goggles.heat_off").withStyle(heated ? ChatFormatting.GOLD : ChatFormatting.GRAY));
-        a.add(Component.translatable("create_winter.goggles.heat_speed", timeFor(fast)).withStyle(fast ? ChatFormatting.RED : ChatFormatting.YELLOW));
-        a.add(Component.translatable("create_winter.goggles.progress", (int) (progress * 100f / timeFor(fast))).withStyle(ChatFormatting.AQUA));
+        a.add(Component.translatable("create_winter.goggles.heat_speed", getTime()).withStyle(fast ? ChatFormatting.RED : ChatFormatting.YELLOW));
+        a.add(Component.translatable("create_winter.goggles.progress", (int) (progress * 100f / getTime())).withStyle(ChatFormatting.AQUA));
+        a.add(Component.translatable(coil ? "create_winter.goggles.coil_on" : "create_winter.goggles.coil_off").withStyle(coil ? ChatFormatting.AQUA : ChatFormatting.GRAY));
         a.add(Component.translatable("create_winter.goggles.input", inventory.getStackInSlot(0).getCount()).withStyle(ChatFormatting.WHITE));
         a.add(Component.translatable("create_winter.goggles.output", inventory.getStackInSlot(1).getCount()).withStyle(ChatFormatting.WHITE));
         return true;
@@ -108,6 +127,7 @@ public class FireStillBlockEntity extends BlockEntity implements IHaveGoggleInfo
         super.saveAdditional(a);
         a.put("Inventory", inventory.serializeNBT());
         a.putInt("Progress", progress);
+        a.putBoolean("Coil", coil);
     }
 
     @Override
@@ -115,6 +135,7 @@ public class FireStillBlockEntity extends BlockEntity implements IHaveGoggleInfo
         super.load(a);
         inventory.deserializeNBT(a.getCompound("Inventory"));
         progress = a.getInt("Progress");
+        coil = a.getBoolean("Coil");
     }
 
     @Override

@@ -30,10 +30,31 @@ public class VodkaBarrelBlockEntity extends BlockEntity implements IHaveGoggleIn
         @Override
         protected void onContentsChanged(int a) {
             setChanged();
-            if (level != null) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_ALL);
+            if (!batch && level != null) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_ALL);
         }
     };
+    private boolean batch;
     private int timer;
+    private String label = "";
+    private String extra = "plain";
+
+    public String getLabel() {
+        return label;
+    }
+
+    public void setLabel(String a) {
+        label = a == null ? "" : a;
+        setChanged();
+    }
+
+    public String getExtra() {
+        return extra;
+    }
+
+    public void setExtra(String a) {
+        extra = a == null || a.isEmpty() ? "plain" : a;
+        setChanged();
+    }
 
     public VodkaBarrelBlockEntity(BlockPos a, BlockState b) {
         super(ModBlocks.VODKA_BARREL_ENTITY.get(), a, b);
@@ -71,6 +92,7 @@ public class VodkaBarrelBlockEntity extends BlockEntity implements IHaveGoggleIn
         d.timer++;
         if (d.timer >= AGE_TIME) {
             d.timer = 0;
+            d.batch = true;
             for (int f = 0; f < d.inventory.getSlots(); f++) {
                 ItemStack g = d.inventory.getStackInSlot(f);
                 if (g.getItem() instanceof VodkaBottleItem && VodkaBottleItem.getAged(g) < 3) {
@@ -78,7 +100,9 @@ public class VodkaBarrelBlockEntity extends BlockEntity implements IHaveGoggleIn
                     d.inventory.setStackInSlot(f, g);
                 }
             }
+            d.batch = false;
             d.setChanged();
+            if (d.level != null) d.level.sendBlockUpdated(b, c, c, Block.UPDATE_ALL);
         } else if (d.timer % 20 == 0) d.setChanged();
     }
 
@@ -91,6 +115,8 @@ public class VodkaBarrelBlockEntity extends BlockEntity implements IHaveGoggleIn
             if (inventory.getStackInSlot(d).getItem() instanceof VodkaBottleItem e) c = Math.max(c, e.getGrade());
         }
         a.add(Component.translatable("create_winter.goggles.grade", c).withStyle(ChatFormatting.AQUA));
+        if (!"plain".equals(extra)) a.add(Component.translatable("tooltip.create_winter.vodka.flavor." + extra).withStyle(ChatFormatting.LIGHT_PURPLE));
+        if (!label.isEmpty()) a.add(Component.literal(label).withStyle(ChatFormatting.YELLOW));
         return true;
     }
 
@@ -99,6 +125,8 @@ public class VodkaBarrelBlockEntity extends BlockEntity implements IHaveGoggleIn
         super.saveAdditional(a);
         a.put("Inventory", inventory.serializeNBT());
         a.putInt("Timer", timer);
+        a.putString("Label", label);
+        a.putString("Extra", extra);
     }
 
     @Override
@@ -106,6 +134,9 @@ public class VodkaBarrelBlockEntity extends BlockEntity implements IHaveGoggleIn
         super.load(a);
         inventory.deserializeNBT(a.getCompound("Inventory"));
         timer = a.getInt("Timer");
+        label = a.getString("Label");
+        extra = a.getString("Extra");
+        if (extra.isEmpty()) extra = "plain";
     }
 
     @Override

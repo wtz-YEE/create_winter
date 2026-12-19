@@ -52,26 +52,26 @@ public class FireStillBlock extends BaseEntityBlock {
         super.onRemove(a, b, c, d, e);
     }
 
-    public static boolean hasHeat(Level a, BlockPos b) {
+    public static int heatLevel(Level a, BlockPos b) {
         BlockPos[] c = {b.below(), b.above(), b.north(), b.south(), b.east(), b.west()};
-        for (BlockPos d : c) {
-            BlockState e = a.getBlockState(d);
-            Block f = e.getBlock();
-            if (f == Blocks.FIRE || f == Blocks.SOUL_FIRE || f == Blocks.LAVA || f == Blocks.MAGMA_BLOCK) return true;
-            if (f instanceof CampfireBlock && e.getValue(CampfireBlock.LIT)) return true;
+        int d = 0;
+        for (BlockPos e : c) {
+            BlockState f = a.getBlockState(e);
+            Block g = f.getBlock();
+            if (g == Blocks.FIRE || g == Blocks.SOUL_FIRE) return 2;
+            if (g instanceof CampfireBlock && f.getValue(CampfireBlock.LIT)) return 2;
+            if (g instanceof BrazierBlock && f.getValue(BrazierBlock.LIT)) return 2;
+            if (g == Blocks.LAVA || g == Blocks.MAGMA_BLOCK) d = 1;
         }
-        return false;
+        return d;
+    }
+
+    public static boolean hasHeat(Level a, BlockPos b) {
+        return heatLevel(a, b) > 0;
     }
 
     public static boolean hasStrongHeat(Level a, BlockPos b) {
-        BlockPos[] c = {b.below(), b.above(), b.north(), b.south(), b.east(), b.west()};
-        for (BlockPos d : c) {
-            BlockState e = a.getBlockState(d);
-            Block f = e.getBlock();
-            if (f == Blocks.FIRE || f == Blocks.SOUL_FIRE) return true;
-            if (f instanceof CampfireBlock && e.getValue(CampfireBlock.LIT)) return true;
-        }
-        return false;
+        return heatLevel(a, b) == 2;
     }
 
     @Override
@@ -79,6 +79,18 @@ public class FireStillBlock extends BaseEntityBlock {
         if (!(b.getBlockEntity(c) instanceof FireStillBlockEntity g)) return InteractionResult.PASS;
         ItemStack h = d.getItemInHand(e);
         if (!h.isEmpty()) {
+            if (h.is(ModBlocks.CONDENSER_COIL.get())) {
+                if (!g.hasCoil()) {
+                    if (!b.isClientSide) {
+                        g.setCoil(true);
+                        if (!d.getAbilities().instabuild) h.shrink(1);
+                        b.playSound(null, c, SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 0.6f, 1.4f);
+                        b.sendBlockUpdated(c, a, a, 3);
+                    }
+                    return InteractionResult.sidedSuccess(b.isClientSide);
+                }
+                return InteractionResult.PASS;
+            }
             if (h.is(ModBlocks.MASH.get())) {
                 if (!b.isClientSide) {
                     ItemStack i = ItemHandlerHelper.insertItem(g.getInventory(), h.copy(), false);

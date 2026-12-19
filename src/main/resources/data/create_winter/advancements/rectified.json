@@ -1,0 +1,40 @@
+{
+  "display": {
+    "icon": {
+      "item": "create_winter:rectified_vodka"
+    },
+    "title": {
+      "translate": "advancements.create_winter.rectified.title",
+      "fallback": "\u7cbe\u998f\u5de5\u827a"
+    },
+    "description": {
+      "translate": "advancements.create_winter.rectified.description",
+      "fallback": "\u83b7\u5f97\u7cbe\u998f\u4f0f\u7279\u52a0"
+    },
+    "frame": "task",
+    "background": "minecraft:textures/gui/advancements/backgrounds/stone.png",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "create_winter:rectified_vodka"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "parent": "create_winter:first_flask"
+}

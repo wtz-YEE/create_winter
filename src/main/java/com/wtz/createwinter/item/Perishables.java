@@ -18,6 +18,6 @@ public class Perishables {
     }
 
     public static void preserve(ItemStack a) {
-        if (a.is(ModBlocks.BOUQUET_ITEM.get())) a.getOrCreateTag().putBoolean("Preserved", true);
+        if (a.is(ModBlocks.BOUQUET_ITEM.get()) && (a.getTag() == null || !a.getTag().getBoolean("Preserved"))) a.getOrCreateTag().putBoolean("Preserved", true);
     }
 }
