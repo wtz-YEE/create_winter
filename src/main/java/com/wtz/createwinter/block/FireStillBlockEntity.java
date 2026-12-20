@@ -27,7 +27,7 @@ public class FireStillBlockEntity extends BlockEntity implements IHaveGoggleInfo
         @Override
         public boolean isItemValid(int a, ItemStack b) {
             if (a == 0) return b.is(ModBlocks.MASH.get());
-            return false;
+            return a == 1 && (b.is(ModBlocks.VODKA_BOTTLE.get()) || b.is(ModBlocks.RECTIFIED_VODKA.get()));
         }
 
         @Override

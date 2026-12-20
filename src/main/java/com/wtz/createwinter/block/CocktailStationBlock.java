@@ -66,22 +66,7 @@ public class CocktailStationBlock extends BaseEntityBlock {
             }
             return InteractionResult.sidedSuccess(b.isClientSide);
         }
-        if (!b.isClientSide) {
-            ItemStack i = g.tryCraft();
-            if (i.isEmpty()) {
-                if (d.isShiftKeyDown()) {
-                    for (int j = g.getInventory().getSlots() - 1; j >= 0; j--) {
-                        ItemStack k = g.getInventory().extractItem(j, 64, false);
-                        if (!k.isEmpty()) { if (!d.getInventory().add(k)) d.drop(k, false); break; }
-                    }
-                } else {
-                    return InteractionResult.PASS;
-                }
-            } else {
-                if (!d.getInventory().add(i)) d.drop(i, false);
-                b.playSound(null, c, net.minecraft.sounds.SoundEvents.BREWING_STAND_BREW, net.minecraft.sounds.SoundSource.BLOCKS, 0.8f, 1.5f);
-            }
-        }
+        if (!b.isClientSide && d instanceof net.minecraft.server.level.ServerPlayer sp) com.wtz.createwinter.menu.MachineMenu.open(sp, com.wtz.createwinter.menu.MachineKind.COCKTAIL_STATION, c);
         return InteractionResult.sidedSuccess(b.isClientSide);
     }
 }

@@ -2,6 +2,7 @@ package com.wtz.createwinter.block;
 
 import com.simibubi.create.content.kinetics.base.GeneratingKineticBlockEntity;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
+import com.wtz.createwinter.WinterConfig;
 import com.wtz.createwinter.item.FrostTurbineBladeItem;
 import com.wtz.createwinter.registry.ModBlocks;
 import com.wtz.createwinter.registry.ModFluids;
@@ -16,7 +17,6 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CampfireBlock;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraftforge.common.capabilities.Capability;
@@ -30,8 +30,7 @@ import net.minecraftforge.items.ItemStackHandler;
 import javax.annotation.Nullable;
 import java.util.List;
 
-public class ColdAirTurbineBlockEntity extends GeneratingKineticBlockEntity {
-    public static final int CAPACITY = 2000;
+public class ColdAirTurbineBlockEntity extends GeneratingKineticBlockEntity implements ColdEmitter {
     private final Tank tank = new Tank();
     private final Handler inv = new Handler();
     private LazyOptional<IFluidHandler> fluidCap = LazyOptional.of(() -> tank);
@@ -40,6 +39,7 @@ public class ColdAirTurbineBlockEntity extends GeneratingKineticBlockEntity {
     private float env = 1f;
     private int scanTick;
     private int coldTick;
+    private int cooldown;
     private float lastSpeed = -1f;
     private float lastCap = -1f;
 
@@ -49,7 +49,7 @@ public class ColdAirTurbineBlockEntity extends GeneratingKineticBlockEntity {
 
     public class Tank extends FluidTank {
         public Tank() {
-            super(CAPACITY);
+            super(WinterConfig.TURBINE_TANK_CAPACITY.get());
         }
 
         @Override
@@ -84,6 +84,10 @@ public class ColdAirTurbineBlockEntity extends GeneratingKineticBlockEntity {
         }
     }
 
+    public ItemStackHandler getInventory() {
+        return inv;
+    }
+
     public FluidTank getTank() {
         return tank;
     }
@@ -105,23 +109,58 @@ public class ColdAirTurbineBlockEntity extends GeneratingKineticBlockEntity {
         return heat;
     }
 
+    @Override
+    public int getColdRange() {
+        return 5;
+    }
+
+    @Override
+    public float getColdStrength() {
+        return getGeneratedSpeed() > 0 ? 0.5f : 0f;
+    }
+
     public float getEnvironmentEfficiency() {
         return env;
     }
 
+    private float nominalSpeed() {
+        int a = getTier();
+        return a <= 0 ? 0f : 16f + 8f * (a - 1);
+    }
+
+    private float baseCapacity() {
+        return switch (getTier()) {
+            case 1 -> 100f;
+            case 2 -> 220f;
+            case 3 -> 480f;
+            default -> 0f;
+        };
+    }
+
+    private float heatMultiplier() {
+        return heat >= 2 ? 1.35f : 1.0f;
+    }
+
+    private float ratedCapacity() {
+        return baseCapacity() * heatMultiplier() * env * WinterConfig.TURBINE_EFFICIENCY.get().floatValue();
+    }
+
     public int getColdUsePerSecond() {
         int a = getTier();
-        if (a <= 0) return 0;
-        float b = Math.abs(getGeneratedSpeed());
-        return Math.max(1, Math.round(b / 16f * 2f * (1f + 0.25f * (a - 1))));
+        if (a <= 0 || heat <= 0) return 0;
+        float b = nominalSpeed();
+        float c = ratedCapacity() * b / WinterConfig.TURBINE_STRESS_PER_COLD.get().floatValue();
+        int d = Math.max(WinterConfig.TURBINE_MIN_COLD_USE.get(), Math.round(c));
+        return Math.max(1, d);
     }
 
     @Override
     public float getGeneratedSpeed() {
         int a = getTier();
-        boolean b = tank.getFluidAmount() > 0 && tank.getFluid().getFluid() == ModFluids.COLD_AIR.get();
-        if (a <= 0 || heat <= 0 || !b) return 0f;
-        return 16f + 8f * (a - 1);
+        if (a <= 0 || heat <= 0 || cooldown > 0) return 0f;
+        if (tank.getFluid().getFluid() != ModFluids.COLD_AIR.get()) return 0f;
+        if (tank.getFluidAmount() < Math.max(1, WinterConfig.TURBINE_STARTUP_COLD.get())) return 0f;
+        return nominalSpeed();
     }
 
     @Override
@@ -130,15 +169,9 @@ public class ColdAirTurbineBlockEntity extends GeneratingKineticBlockEntity {
             lastCapacityProvided = 0;
             return 0;
         }
-        float a = heat >= 2 ? 1.35f : 1.0f;
-        float b = switch (getTier()) {
-            case 1 -> 100f;
-            case 2 -> 220f;
-            case 3 -> 480f;
-            default -> 0f;
-        };
-        lastCapacityProvided = b * a * env;
-        return lastCapacityProvided;
+        float a = ratedCapacity();
+        lastCapacityProvided = a;
+        return a;
     }
 
     @Override
@@ -186,7 +219,9 @@ public class ColdAirTurbineBlockEntity extends GeneratingKineticBlockEntity {
             scanTick = 20;
             scan();
         }
+        if (cooldown > 0) cooldown--;
         float a = getGeneratedSpeed();
+        if (a == 0 && lastSpeed > 0 && cooldown <= 0) cooldown = WinterConfig.TURBINE_COOLDOWN_TICKS.get();
         float b = calculateAddedStressCapacity();
         if (a != lastSpeed || b != lastCap) {
             lastSpeed = a;
@@ -200,11 +235,19 @@ public class ColdAirTurbineBlockEntity extends GeneratingKineticBlockEntity {
                 coldTick = 0;
                 int c = getColdUsePerSecond();
                 if (c > 0) {
-                    int d = tank.drain(c, IFluidHandler.FluidAction.EXECUTE).getAmount();
-                    if (d > 0 && level instanceof ServerLevel e && e.random.nextFloat() < 0.5f) {
-                        Direction f = getBlockState().getValue(ColdAirTurbineBlock.FACING);
-                        BlockPos g = worldPosition.relative(f.getOpposite());
-                        e.sendParticles(ParticleTypes.SNOWFLAKE, g.getX() + 0.5, g.getY() + 0.6, g.getZ() + 0.5, 3, 0.25, 0.25, 0.25, 0.01);
+                    if (tank.getFluidAmount() < c) {
+                        tank.drain(tank.getFluidAmount(), IFluidHandler.FluidAction.EXECUTE);
+                        cooldown = WinterConfig.TURBINE_COOLDOWN_TICKS.get();
+                    } else {
+                        int d = tank.drain(c, IFluidHandler.FluidAction.EXECUTE).getAmount();
+                        if (d > 0 && level instanceof ServerLevel e && e.random.nextFloat() < 0.5f) {
+                            Direction f = getBlockState().getValue(ColdAirTurbineBlock.FACING);
+                            BlockPos g = worldPosition.relative(f.getOpposite());
+                            e.sendParticles(ParticleTypes.SNOWFLAKE, g.getX() + 0.5, g.getY() + 0.6, g.getZ() + 0.5, 3, 0.25, 0.25, 0.25, 0.01);
+                        }
+                        if (tank.getFluidAmount() < WinterConfig.TURBINE_STARTUP_COLD.get()) {
+                            cooldown = WinterConfig.TURBINE_COOLDOWN_TICKS.get();
+                        }
                     }
                 }
             }
@@ -216,7 +259,7 @@ public class ColdAirTurbineBlockEntity extends GeneratingKineticBlockEntity {
     @Override
     public boolean addToGoggleTooltip(List<Component> a, boolean b) {
         super.addToGoggleTooltip(a, b);
-        a.add(Component.translatable("create_winter.goggles.cold_air", tank.getFluidAmount(), CAPACITY).withStyle(ChatFormatting.AQUA));
+        a.add(Component.translatable("create_winter.goggles.cold_air", tank.getFluidAmount(), tank.getCapacity()).withStyle(ChatFormatting.AQUA));
         a.add(Component.translatable("create_winter.goggles.turbine_use", getColdUsePerSecond()).withStyle(ChatFormatting.GRAY));
         int c = Math.round(Math.abs(calculateAddedStressCapacity() * getGeneratedSpeed()));
         a.add(Component.translatable("create_winter.goggles.turbine_output", c, (int) Math.abs(getGeneratedSpeed())).withStyle(ChatFormatting.AQUA));
@@ -235,6 +278,7 @@ public class ColdAirTurbineBlockEntity extends GeneratingKineticBlockEntity {
         a.put("Inv", inv.serializeNBT());
         a.putInt("Heat", heat);
         a.putFloat("Env", env);
+        a.putInt("TurbineCooldown", cooldown);
     }
 
     @Override
@@ -244,6 +288,7 @@ public class ColdAirTurbineBlockEntity extends GeneratingKineticBlockEntity {
         if (a.contains("Inv")) inv.deserializeNBT(a.getCompound("Inv"));
         heat = a.getInt("Heat");
         env = a.contains("Env") ? a.getFloat("Env") : 1f;
+        cooldown = a.getInt("TurbineCooldown");
     }
 
     @Override

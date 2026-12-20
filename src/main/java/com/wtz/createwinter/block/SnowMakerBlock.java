@@ -113,11 +113,7 @@ public class SnowMakerBlock extends BaseEntityBlock {
             return InteractionResult.sidedSuccess(b.isClientSide);
         }
         if (i.isEmpty()) {
-            if (!b.isClientSide) {
-                if (d.isShiftKeyDown()) h.cycleWidth();
-                else h.togglePowder();
-                d.displayClientMessage(Component.translatable("message.create_winter.snow_maker", h.getWidth(), Component.translatable(h.isPowder() ? "message.create_winter.snow_maker.powder" : "message.create_winter.snow_maker.layer")), true);
-            }
+            if (!b.isClientSide && d instanceof net.minecraft.server.level.ServerPlayer sp) com.wtz.createwinter.menu.MachineMenu.open(sp, com.wtz.createwinter.menu.MachineKind.SNOW_MAKER, c);
             return InteractionResult.sidedSuccess(b.isClientSide);
         }
         return InteractionResult.PASS;

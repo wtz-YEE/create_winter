@@ -1,0 +1,82 @@
+package com.wtz.createwinter;
+
+import net.minecraftforge.common.ForgeConfigSpec;
+
+public class WinterConfig {
+    public static final ForgeConfigSpec SPEC;
+    public static final ForgeConfigSpec.DoubleValue TURBINE_EFFICIENCY;
+    public static final ForgeConfigSpec.DoubleValue TURBINE_STRESS_PER_COLD;
+    public static final ForgeConfigSpec.IntValue TURBINE_MIN_COLD_USE;
+    public static final ForgeConfigSpec.IntValue TURBINE_STARTUP_COLD;
+    public static final ForgeConfigSpec.IntValue TURBINE_COOLDOWN_TICKS;
+    public static final ForgeConfigSpec.IntValue TURBINE_TANK_CAPACITY;
+    public static final ForgeConfigSpec.DoubleValue MAKER_STRESS_IMPACT;
+    public static final ForgeConfigSpec.DoubleValue MAKER_OUTPUT_MULTIPLIER;
+    public static final ForgeConfigSpec.DoubleValue COLD_BASE_RATE;
+    public static final ForgeConfigSpec.DoubleValue COLD_DECAY_RATE;
+    public static final ForgeConfigSpec.DoubleValue COLD_SLOWDOWN_THRESHOLD;
+    public static final ForgeConfigSpec.DoubleValue COLD_DAMAGE_THRESHOLD;
+    public static final ForgeConfigSpec.DoubleValue COLD_FREEZE_THRESHOLD;
+    public static final ForgeConfigSpec.DoubleValue COLD_DAMAGE_AT_75;
+    public static final ForgeConfigSpec.DoubleValue COLD_DAMAGE_AT_100;
+    public static final ForgeConfigSpec.IntValue COLD_DAMAGE_INTERVAL_75;
+    public static final ForgeConfigSpec.IntValue COLD_DAMAGE_INTERVAL_100;
+    public static final ForgeConfigSpec.IntValue HEAT_SOURCE_RADIUS;
+    public static final ForgeConfigSpec.DoubleValue HEAT_WARMTH_CAP;
+    public static final ForgeConfigSpec.IntValue HEAT_EXTINGUISH_INTERVAL;
+    public static final ForgeConfigSpec.BooleanValue HEAT_EXTINGUISH_LAVA;
+    public static final ForgeConfigSpec.IntValue INSULATION_CHECK_INTERVAL;
+    public static final ForgeConfigSpec.IntValue INSULATION_CHECK_RADIUS;
+    public static final ForgeConfigSpec.IntValue INSULATION_MAX_VISITED;
+    public static final ForgeConfigSpec.DoubleValue INSULATION_MIN_PANEL_RATIO;
+    public static final ForgeConfigSpec.IntValue COLD_EMITTER_RADIUS;
+    public static final ForgeConfigSpec.DoubleValue COLD_EMITTER_CAP;
+    public static final ForgeConfigSpec.IntValue COLD_FLUID_EVAPORATE_TICKS;
+    public static final ForgeConfigSpec.IntValue COLD_FLUID_EVAPORATE_RADIUS;
+    public static final ForgeConfigSpec.DoubleValue COLD_FLUID_EVAPORATE_COLD;
+    public static final ForgeConfigSpec.DoubleValue COLD_FLUID_AMBIENT_COLD;
+    public static final ForgeConfigSpec.BooleanValue COLD_RESET_ON_DEATH;
+
+    static {
+        ForgeConfigSpec.Builder a = new ForgeConfigSpec.Builder();
+        a.push("turbine");
+        TURBINE_EFFICIENCY = a.defineInRange("efficiency", 0.75, 0.1, 2.0);
+        TURBINE_STRESS_PER_COLD = a.defineInRange("stress_per_cold", 12.0, 0.5, 1000.0);
+        TURBINE_MIN_COLD_USE = a.defineInRange("min_cold_use", 16, 1, 10000);
+        TURBINE_STARTUP_COLD = a.defineInRange("startup_cold", 50, 1, 100000);
+        TURBINE_COOLDOWN_TICKS = a.defineInRange("cooldown_ticks", 40, 0, 1200);
+        TURBINE_TANK_CAPACITY = a.defineInRange("tank_capacity", 4000, 1000, 100000);
+        a.pop();
+        a.push("cold_air_maker");
+        MAKER_STRESS_IMPACT = a.defineInRange("stress_impact", 16.0, 0.5, 256.0);
+        MAKER_OUTPUT_MULTIPLIER = a.defineInRange("output_multiplier", 0.25, 0.01, 4.0);
+        a.pop();
+        a.push("cold");
+        COLD_BASE_RATE = a.defineInRange("base_rate", 0.5, 0.0, 10.0);
+        COLD_DECAY_RATE = a.defineInRange("decay_rate", 0.2, 0.0, 10.0);
+        COLD_SLOWDOWN_THRESHOLD = a.defineInRange("slowdown_threshold", 50.0, 1.0, 100.0);
+        COLD_DAMAGE_THRESHOLD = a.defineInRange("damage_threshold", 75.0, 1.0, 100.0);
+        COLD_FREEZE_THRESHOLD = a.defineInRange("freeze_threshold", 100.0, 1.0, 100.0);
+        COLD_DAMAGE_AT_75 = a.defineInRange("damage_at_75", 1.0, 0.0, 20.0);
+        COLD_DAMAGE_AT_100 = a.defineInRange("damage_at_100", 2.0, 0.0, 20.0);
+        COLD_DAMAGE_INTERVAL_75 = a.defineInRange("damage_interval_75", 40, 1, 2000);
+        COLD_DAMAGE_INTERVAL_100 = a.defineInRange("damage_interval_100", 10, 1, 2000);
+        HEAT_SOURCE_RADIUS = a.defineInRange("heat_source_radius", 8, 1, 32);
+        HEAT_WARMTH_CAP = a.defineInRange("heat_warmth_cap", 2.0, 0.0, 20.0);
+        HEAT_EXTINGUISH_INTERVAL = a.defineInRange("heat_extinguish_check_interval", 20, 1, 1200);
+        HEAT_EXTINGUISH_LAVA = a.define("heat_extinguish_lava", true);
+        INSULATION_CHECK_INTERVAL = a.defineInRange("insulation_check_interval", 10, 1, 200);
+        INSULATION_CHECK_RADIUS = a.defineInRange("insulation_check_radius", 16, 4, 32);
+        INSULATION_MAX_VISITED = a.defineInRange("insulation_max_visited", 4096, 64, 65536);
+        INSULATION_MIN_PANEL_RATIO = a.defineInRange("insulation_min_panel_ratio", 0.75, 0.0, 1.0);
+        COLD_EMITTER_RADIUS = a.defineInRange("cold_emitter_radius", 8, 1, 32);
+        COLD_EMITTER_CAP = a.defineInRange("cold_emitter_cap", 3.0, 0.0, 20.0);
+        COLD_FLUID_EVAPORATE_TICKS = a.defineInRange("cold_fluid_evaporate_ticks", 600, 20, 24000);
+        COLD_FLUID_EVAPORATE_RADIUS = a.defineInRange("cold_fluid_evaporate_radius", 4, 1, 16);
+        COLD_FLUID_EVAPORATE_COLD = a.defineInRange("cold_fluid_evaporate_cold", 5.0, 0.0, 100.0);
+        COLD_FLUID_AMBIENT_COLD = a.defineInRange("cold_fluid_ambient_cold", 0.35, 0.0, 10.0);
+        COLD_RESET_ON_DEATH = a.define("reset_on_death", false);
+        a.pop();
+        SPEC = a.build();
+    }
+}

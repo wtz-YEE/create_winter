@@ -26,6 +26,7 @@ public class ModCreativeTab {
                 o.accept(ModBlocks.FROST_CRYSTAL_GROWER_ITEM.get());
                 o.accept(ModBlocks.FROST_LAMP_ITEM.get());
                 o.accept(ModBlocks.ICE_BRICKS_ITEM.get());
+                o.accept(ModBlocks.INSULATION_PANEL_ITEM.get());
                 o.accept(ModBlocks.FROST_BRICKS_ITEM.get());
                 o.accept(ModBlocks.COLD_AIR_BUCKET.get());
                 o.accept(ModBlocks.EXOSKELETON_ANDESITE.get());
@@ -36,6 +37,9 @@ public class ModCreativeTab {
                 o.accept(ModBlocks.MODULE_CAPACITY.get());
                 o.accept(ModBlocks.MODULE_REINFORCE.get());
                 o.accept(ModBlocks.MODULE_PUMP.get());
+                o.accept(ModBlocks.MODULE_PORTABLE_TOOL.get());
+                o.accept(ModBlocks.MODULE_AUTO_ATTACK.get());
+                o.accept(ModBlocks.MODULE_INJECTION.get());
                 o.accept(ModBlocks.MODULE_MOBILITY.get());
                 o.accept(ModBlocks.MODULE_JET.get());
                 o.accept(ModBlocks.MODULE_TANK.get());

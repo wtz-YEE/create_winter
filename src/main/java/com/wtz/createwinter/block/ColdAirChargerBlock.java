@@ -103,16 +103,7 @@ public class ColdAirChargerBlock extends BaseEntityBlock {
             return InteractionResult.sidedSuccess(b.isClientSide);
         }
         if (i.isEmpty()) {
-            ItemStack m = d.getInventory().armor.get(EquipmentSlot.CHEST.getIndex());
-            if (!ExoData.isExo(m)) return InteractionResult.PASS;
-            int n = Math.min(h.getColdAir(), ExoData.getCapacity(m) - ExoData.getColdAir(m));
-            if (n <= 0) return InteractionResult.PASS;
-            if (!b.isClientSide) {
-                h.drainColdAir(n);
-                ExoData.setColdAir(m, ExoData.getColdAir(m) + n);
-                d.getInventory().setChanged();
-                b.playSound(null, c, SoundEvents.BUCKET_FILL_POWDER_SNOW, SoundSource.BLOCKS, 0.8f, 1.4f);
-            }
+            if (!b.isClientSide && d instanceof net.minecraft.server.level.ServerPlayer sp) com.wtz.createwinter.menu.MachineMenu.open(sp, com.wtz.createwinter.menu.MachineKind.COLD_AIR_CHARGER, c);
             return InteractionResult.sidedSuccess(b.isClientSide);
         }
         return InteractionResult.PASS;

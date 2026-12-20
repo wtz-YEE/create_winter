@@ -73,6 +73,10 @@ public class FreezerBlock extends DirectionalKineticBlock implements IBE<Freezer
         BlockEntity g = b.getBlockEntity(c);
         if (!(g instanceof FreezerBlockEntity h)) return InteractionResult.PASS;
         ItemStack i = d.getItemInHand(e);
+        if (i.isEmpty()) {
+            if (!b.isClientSide && d instanceof net.minecraft.server.level.ServerPlayer sp) com.wtz.createwinter.menu.MachineMenu.open(sp, com.wtz.createwinter.menu.MachineKind.FREEZER, c);
+            return InteractionResult.sidedSuccess(b.isClientSide);
+        }
         if (i.is(ModBlocks.COLD_AIR_BUCKET.get())) {
             FluidStack j = new FluidStack(ModFluids.COLD_AIR.get(), 1000);
             int k = h.getTank().fill(j, IFluidHandler.FluidAction.SIMULATE);

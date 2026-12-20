@@ -23,6 +23,7 @@ public class ClientSetup {
             BlockEntityRenderers.register(ModBlocks.FREEZER_ENTITY.get(), FreezerRenderer::new);
             BlockEntityRenderers.register(ModBlocks.COLD_AIR_TURBINE_ENTITY.get(), ColdAirTurbineRenderer::new);
             net.minecraft.client.gui.screens.MenuScreens.register(com.wtz.createwinter.registry.ModMenus.EXO.get(), ExoskeletonScreen::new);
+            net.minecraft.client.gui.screens.MenuScreens.register(com.wtz.createwinter.registry.ModMenus.MACHINE.get(), MachineScreen::new);
             ItemBlockRenderTypes.setRenderLayer(ModBlocks.COLD_AIR_BLOCK.get(), RenderType.translucent());
             ItemBlockRenderTypes.setRenderLayer(ModFluids.COLD_AIR.get(), RenderType.translucent());
         });

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "III",
+    "IFI",
+    "III"
+  ],
+  "key": {
+    "I": {
+      "item": "create_winter:ice_bricks"
+    },
+    "F": {
+      "item": "create_winter:frost_bricks"
+    }
+  },
+  "result": {
+    "item": "create_winter:insulation_panel",
+    "count": 8
+  }
+}

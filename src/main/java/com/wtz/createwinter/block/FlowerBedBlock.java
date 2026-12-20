@@ -89,8 +89,12 @@ public class FlowerBedBlock extends BaseEntityBlock {
     public InteractionResult use(BlockState a, Level b, BlockPos c, Player d, InteractionHand e, BlockHitResult f) {
         if (!(b.getBlockEntity(c) instanceof FlowerBedBlockEntity g)) return InteractionResult.PASS;
         ItemStack h = d.getItemInHand(e);
-        if (a.getValue(AGE) >= 2 && h.isEmpty()) {
+        if (a.getValue(AGE) >= 2 && h.isEmpty() && !d.isShiftKeyDown()) {
             if (!b.isClientSide) harvest(b, c, a);
+            return InteractionResult.sidedSuccess(b.isClientSide);
+        }
+        if (h.isEmpty() && (a.getValue(AGE) < 2 || d.isShiftKeyDown())) {
+            if (!b.isClientSide && d instanceof net.minecraft.server.level.ServerPlayer sp) com.wtz.createwinter.menu.MachineMenu.open(sp, com.wtz.createwinter.menu.MachineKind.FLOWER_BED, c);
             return InteractionResult.sidedSuccess(b.isClientSide);
         }
         if (!h.isEmpty() && h.getItem() instanceof BlockItem i && i.getBlock().defaultBlockState().is(BlockTags.SMALL_FLOWERS) && g.getPlanted() < 4 && a.getValue(AGE) < 2) {

@@ -20,7 +20,16 @@ import net.minecraftforge.fluids.capability.templates.FluidTank;
 import javax.annotation.Nullable;
 import java.util.List;
 
-public class ColdAirChargerBlockEntity extends BlockEntity implements IHaveGoggleInformation {
+public class ColdAirChargerBlockEntity extends BlockEntity implements IHaveGoggleInformation, ColdEmitter {
+    @Override
+    public int getColdRange() {
+        return 4;
+    }
+
+    @Override
+    public float getColdStrength() {
+        return getColdAir() > 0 ? 0.3f : 0f;
+    }
     public static final int CAPACITY = 1000;
     private final Tank tank = new Tank();
     private LazyOptional<IFluidHandler> cap = LazyOptional.of(() -> tank);

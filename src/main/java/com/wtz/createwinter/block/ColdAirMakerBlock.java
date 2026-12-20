@@ -71,6 +71,10 @@ public class ColdAirMakerBlock extends DirectionalKineticBlock implements IBE<Co
         ItemStack g = d.getItemInHand(e);
         BlockEntity h = b.getBlockEntity(c);
         if (!(h instanceof ColdAirMakerBlockEntity i)) return InteractionResult.PASS;
+        if (g.isEmpty()) {
+            if (!b.isClientSide && d instanceof net.minecraft.server.level.ServerPlayer sp) com.wtz.createwinter.menu.MachineMenu.open(sp, com.wtz.createwinter.menu.MachineKind.COLD_AIR_MAKER, c);
+            return InteractionResult.sidedSuccess(b.isClientSide);
+        }
         if (g.getItem() instanceof ColdAirGunItem) {
             int j = Math.min(i.getColdAir(), ColdAirGunItem.CAPACITY - ColdAirGunItem.getColdAir(g));
             if (j <= 0) return InteractionResult.PASS;

@@ -18,6 +18,7 @@ public class CreateWinter {
     public static final String MODID = "create_winter";
 
     public CreateWinter(FMLJavaModLoadingContext context) {
+        net.minecraftforge.fml.ModLoadingContext.get().registerConfig(net.minecraftforge.fml.config.ModConfig.Type.COMMON, WinterConfig.SPEC);
         IEventBus a = context.getModEventBus();
         ModFluids.register(a);
         ModEffects.register(a);

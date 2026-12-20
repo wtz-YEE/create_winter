@@ -238,11 +238,85 @@ public class ExoData {
         return a.getItem() instanceof ColdAirGunItem;
     }
 
+    public static boolean isDigger(ItemStack a) {
+        return !a.isEmpty() && (a.getItem() instanceof net.minecraft.world.item.DiggerItem || a.getItem() instanceof net.minecraft.world.item.ShearsItem);
+    }
+
+    public static boolean isMeleeWeapon(ItemStack a) {
+        return !a.isEmpty() && (a.getItem() instanceof net.minecraft.world.item.SwordItem || a.getItem() instanceof net.minecraft.world.item.AxeItem || a.getItem() instanceof net.minecraft.world.item.TridentItem);
+    }
+
+    public static boolean isWeapon(ItemStack a) {
+        return isMeleeWeapon(a) || (!a.isEmpty() && (a.getItem() instanceof net.minecraft.world.item.BowItem || a.getItem() instanceof net.minecraft.world.item.CrossbowItem || a.getItem() instanceof net.minecraft.world.item.ProjectileWeaponItem));
+    }
+
+    public static int countSameArms(ItemStack a, int b) {
+        if (!isExo(a) || b < 0 || b >= getArmCount(a)) return 0;
+        ItemStack c = getArm(a, b);
+        if (c.isEmpty() || isSpout(c)) return 0;
+        int d = 0;
+        for (int i = 0; i < getArmCount(a); i++) {
+            ItemStack e = getArm(a, i);
+            if (!e.isEmpty() && !isSpout(e) && e.getItem() == c.getItem()) d++;
+        }
+        return d;
+    }
+
+    public static int extraSameArms(ItemStack a, int b) {
+        return Math.max(0, countSameArms(a, b) - 1);
+    }
+
+    public static int countMatchingArms(ItemStack a, java.util.function.Predicate<ItemStack> b) {
+        if (!isExo(a)) return 0;
+        int c = 0;
+        for (int i = 0; i < getArmCount(a); i++) {
+            ItemStack d = getArm(a, i);
+            if (!d.isEmpty() && !isSpout(d) && b.test(d)) c++;
+        }
+        return c;
+    }
+
+    public static int maxSameWeaponArms(ItemStack a) {
+        int b = 0;
+        for (int i = 0; i < getArmCount(a); i++) {
+            ItemStack c = getArm(a, i);
+            if (isWeapon(c)) b = Math.max(b, countSameArms(a, i));
+        }
+        return b;
+    }
+
+    public static double cooldownFactor(ItemStack a, int b) {
+        return 1.0 + 0.2 * extraSameArms(a, b);
+    }
+
     public static int findArmWith(ItemStack a, java.util.function.Predicate<ItemStack> b) {
         for (int i = 0; i < getArmCount(a); i++) {
             ItemStack c = getArm(a, i);
             if (!c.isEmpty() && b.test(c)) return i;
         }
         return -1;
+    }
+
+    public static boolean canInject(ItemStack a, int b) {
+        if (!isPowered(a) || !isArmsEnabled(a) || !hasModule(a, ExoModuleItem.ModuleType.INJECTION)) return false;
+        if (b < 0 || b >= getArmCount(a) || !isSpout(getArm(a, b))) return false;
+        net.minecraftforge.fluids.FluidStack c = getArmFluid(a, b);
+        if (c.getAmount() < 100 || !c.getFluid().isSame(com.simibubi.create.AllFluids.POTION.get())) return false;
+        return !potionEffects(c).isEmpty();
+    }
+
+    public static java.util.List<net.minecraft.world.effect.MobEffectInstance> potionEffects(net.minecraftforge.fluids.FluidStack a) {
+        net.minecraft.nbt.CompoundTag b = a.getTag();
+        if (b == null || !b.contains("Potion", 8)) return java.util.List.of();
+        net.minecraft.resources.ResourceLocation c = net.minecraft.resources.ResourceLocation.tryParse(b.getString("Potion"));
+        if (c == null) return java.util.List.of();
+        net.minecraft.world.item.alchemy.Potion d = net.minecraft.core.registries.BuiltInRegistries.POTION.get(c);
+        if (d == null || d == net.minecraft.world.item.alchemy.Potions.EMPTY) return java.util.List.of();
+        ItemStack e = new ItemStack(net.minecraft.world.item.Items.POTION);
+        net.minecraft.world.item.alchemy.PotionUtils.setPotion(e, d);
+        if (b.contains("CustomPotionEffects", 9)) {
+            e.getOrCreateTag().put("CustomPotionEffects", b.getList("CustomPotionEffects", 10).copy());
+        }
+        return net.minecraft.world.item.alchemy.PotionUtils.getMobEffects(e);
     }
 }

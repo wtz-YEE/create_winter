@@ -80,19 +80,8 @@ public class RefrigeratedContainerBlock extends BaseEntityBlock {
             }
             return InteractionResult.sidedSuccess(b.isClientSide);
         }
-        if (h.isEmpty() && !d.isShiftKeyDown()) {
-            if (!b.isClientSide) {
-                for (int i = g.inventory.getSlots() - 1; i >= 0; i--) {
-                    ItemStack j = g.inventory.getStackInSlot(i);
-                    if (j.isEmpty()) continue;
-                    ItemStack k = j.copy();
-                    g.inventory.extractItem(i, k.getCount(), false);
-                    if (!d.getInventory().add(k)) d.drop(k, false);
-                    b.playSound(null, c, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.6f, 1.2f);
-                    break;
-                }
-                d.getInventory().setChanged();
-            }
+        if (h.isEmpty()) {
+            if (!b.isClientSide && d instanceof net.minecraft.server.level.ServerPlayer sp) com.wtz.createwinter.menu.MachineMenu.open(sp, com.wtz.createwinter.menu.MachineKind.REFRIGERATED_CONTAINER, c);
             return InteractionResult.sidedSuccess(b.isClientSide);
         }
         return InteractionResult.PASS;

@@ -32,9 +32,20 @@ import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 
-public class FreezerBlockEntity extends KineticBlockEntity {
+public class FreezerBlockEntity extends KineticBlockEntity implements ColdEmitter {
     public static final float REQUIRED = 10240f;
     public static final int COLD_COST = 100;
+
+    @Override
+    public int getColdRange() {
+        return 6;
+    }
+
+    @Override
+    public float getColdStrength() {
+        if (running) return 0.5f;
+        return tank.getFluidAmount() > 0 ? 0.2f : 0f;
+    }
     private float progress;
     private boolean running;
     private int syncTick;

@@ -102,17 +102,9 @@ public class ColdAirTurbineBlock extends DirectionalKineticBlock implements IBE<
             }
             return InteractionResult.sidedSuccess(b.isClientSide);
         }
-        if (i.isEmpty() && d.isShiftKeyDown()) {
-            ItemStack j = h.getBlade();
-            if (!j.isEmpty()) {
-                if (!b.isClientSide) {
-                    h.setBlade(ItemStack.EMPTY);
-                    if (!d.getInventory().add(j)) d.drop(j, false);
-                    b.playSound(null, c, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.8f, 0.8f);
-                    d.getInventory().setChanged();
-                }
-                return InteractionResult.sidedSuccess(b.isClientSide);
-            }
+        if (i.isEmpty()) {
+            if (!b.isClientSide && d instanceof net.minecraft.server.level.ServerPlayer sp) com.wtz.createwinter.menu.MachineMenu.open(sp, com.wtz.createwinter.menu.MachineKind.COLD_AIR_TURBINE, c);
+            return InteractionResult.sidedSuccess(b.isClientSide);
         }
         if (i.is(ModBlocks.COLD_AIR_BUCKET.get())) {
             FluidStack j = new FluidStack(ModFluids.COLD_AIR.get(), 1000);

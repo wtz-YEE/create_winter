@@ -28,7 +28,7 @@ public class FermentingBarrelBlockEntity extends BlockEntity implements IHaveGog
         @Override
         public boolean isItemValid(int a, ItemStack b) {
             if (a == 0) return FermentingBarrelBlock.isFermentable(b);
-            return false;
+            return a == 1 && b.is(ModBlocks.MASH.get());
         }
 
         @Override

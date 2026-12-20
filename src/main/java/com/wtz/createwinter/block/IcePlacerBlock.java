@@ -113,10 +113,7 @@ public class IcePlacerBlock extends BaseEntityBlock {
             return InteractionResult.sidedSuccess(b.isClientSide);
         }
         if (i.isEmpty()) {
-            if (!b.isClientSide) {
-                h.cycleWidth();
-                d.displayClientMessage(Component.translatable("message.create_winter.ice_placer", h.getWidth()), true);
-            }
+            if (!b.isClientSide && d instanceof net.minecraft.server.level.ServerPlayer sp) com.wtz.createwinter.menu.MachineMenu.open(sp, com.wtz.createwinter.menu.MachineKind.ICE_PLACER, c);
             return InteractionResult.sidedSuccess(b.isClientSide);
         }
         return InteractionResult.PASS;

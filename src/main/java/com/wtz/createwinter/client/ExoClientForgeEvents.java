@@ -8,7 +8,10 @@ import com.wtz.createwinter.item.ExoModuleItem;
 import com.wtz.createwinter.network.ModNetwork;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
@@ -16,6 +19,7 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
@@ -75,30 +79,17 @@ public class ExoClientForgeEvents {
         int clicks = 0;
         while (ExoClientEvents.KEY_SWITCH.consumeClick()) clicks++;
         ItemStack b = a.player.getInventory().armor.get(EquipmentSlot.CHEST.getIndex());
-        if (!ExoData.isExo(b) || a.screen != null || !(a.hitResult instanceof BlockHitResult c) || c.getType() != HitResult.Type.BLOCK) {
+        if (!ExoData.isExo(b)) {
             setSelected(-1);
             return;
         }
-        BlockPos d = c.getBlockPos();
-        BlockState e = a.level.getBlockState(d);
-        if (e.isAir() || e.getDestroySpeed(a.level, d) < 0) {
+        int c = ExoData.getArmCount(b);
+        if (c <= 0) {
             setSelected(-1);
             return;
         }
-        boolean f = a.options.keyShift.isDown();
-        List<Integer> g = ExoArmActions.hudCandidates(a.player, b, d, e, f);
-        if (g.isEmpty()) {
-            setSelected(-1);
-            return;
-        }
-        boolean h = clicks > 0;
-        if (h) {
-            int i = g.indexOf(selectedArm);
-            int k = (i + clicks) % g.size();
-            selectedArm = g.get(k < 0 ? k + g.size() : k);
-        } else if (!g.contains(selectedArm)) {
-            selectedArm = g.get(0);
-        }
+        if (selectedArm < 0 || selectedArm >= c) selectedArm = 0;
+        if (clicks > 0 && a.screen == null) selectedArm = (selectedArm + clicks) % c;
         setSelected(selectedArm);
     }
 
@@ -126,10 +117,33 @@ public class ExoClientForgeEvents {
         if (!c || a.screen != null) return;
         ItemStack d = a.player.getInventory().armor.get(EquipmentSlot.CHEST.getIndex());
         if (!ExoData.isPowered(d) || !ExoData.isArmsEnabled(d) || !a.player.getMainHandItem().isEmpty()) return;
-        int e = selectedArm >= 0 && selectedArm < ExoData.getArmCount(d) && ExoData.isColdAirGun(ExoData.getArm(d, selectedArm)) ? selectedArm : ExoData.findArmWith(d, s -> ExoData.isColdAirGun(s));
-        if (e < 0) return;
-        if (a.hitResult instanceof BlockHitResult f && f.getType() == HitResult.Type.BLOCK && selectedArm >= 0 && selectedArm != e) return;
-        if (ColdAirGunItem.canSpray(a.player, ExoData.getArm(d, e))) ModNetwork.CHANNEL.sendToServer(new ModNetwork.SprayGun());
+        int e = selectedArm;
+        if (e < 0 || e >= ExoData.getArmCount(d) || !ExoData.isColdAirGun(ExoData.getArm(d, e))) return;
+        if (a.hitResult instanceof BlockHitResult) return;
+        if (ColdAirGunItem.canSpray(a.player, ExoData.getArm(d, e))) ModNetwork.CHANNEL.sendToServer(new ModNetwork.SprayGun(e));
+    }
+
+    @SubscribeEvent
+    public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock a) {
+        if (!a.getLevel().isClientSide || a.getHand() != InteractionHand.MAIN_HAND) return;
+        Player b = a.getEntity();
+        if (!b.getMainHandItem().isEmpty()) return;
+        ItemStack c = b.getInventory().armor.get(EquipmentSlot.CHEST.getIndex());
+        if (!ExoData.isPowered(c) || !ExoData.isArmsEnabled(c)) return;
+        int d = selectedArm;
+        if (d < 0 || d >= ExoData.getArmCount(c)) return;
+        BlockPos e = a.getPos();
+        BlockState f = a.getLevel().getBlockState(e);
+        if (f.isAir()) return;
+        boolean g = b.isShiftKeyDown();
+        if (g && com.wtz.createwinter.menu.MachineKind.of(f.getBlock()) != null) return;
+        int h = ExoArmActions.flags(b, c, d, e, f, g);
+        boolean i = g && ExoData.hasModule(c, ExoModuleItem.ModuleType.FLASK) && ExoData.getFlaskPremium(c) + ExoData.getFlaskChilled(c) + ExoData.getFlaskVodka(c) > 0;
+        if (h == 0 && !i) return;
+        Vec3 j = a.getHitVec().getLocation();
+        ModNetwork.CHANNEL.sendToServer(new ModNetwork.ArmUse(d, e, a.getFace().get3DDataValue(), (float) j.x, (float) j.y, (float) j.z, g));
+        a.setCanceled(true);
+        a.setCancellationResult(InteractionResult.SUCCESS);
     }
 
     private static void handleClimb(Minecraft a) {
@@ -142,20 +156,22 @@ public class ExoClientForgeEvents {
             boolean e = a.options.keyShift.isDown();
             boolean f = a.options.keyUp.isDown();
             boolean g = a.options.keyJump.isDown();
+            int sc = ExoData.countMatchingArms(b, ExoData::isSticker);
+            double sm = 1.0 + 0.25 * Math.max(0, sc - 1);
             if (ExoData.hasCeilingContact(a.player) && !e) {
                 d = true;
                 Vec3 h = a.player.getDeltaMovement();
-                a.player.setDeltaMovement(h.x, Math.max(h.y, 0.03), h.z);
+                a.player.setDeltaMovement(h.x, Math.max(h.y, 0.03 * sm), h.z);
                 a.player.fallDistance = 0;
             } else if (ExoData.hasWallContact(a.player) && (!a.player.onGround() || g)) {
                 if (f) {
                     d = true;
                     Vec3 h = a.player.getDeltaMovement();
-                    a.player.setDeltaMovement(h.x, 0.22, h.z);
+                    a.player.setDeltaMovement(h.x, 0.22 * sm, h.z);
                 } else if (e && !a.player.onGround()) {
                     d = true;
                     Vec3 h = a.player.getDeltaMovement();
-                    a.player.setDeltaMovement(h.x, -0.22, h.z);
+                    a.player.setDeltaMovement(h.x, -0.22 * sm, h.z);
                 } else if (!a.player.onGround()) {
                     d = true;
                     Vec3 h = a.player.getDeltaMovement();

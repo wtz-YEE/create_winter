@@ -23,9 +23,20 @@ import net.minecraft.world.phys.AABB;
 
 import java.util.List;
 
-public class FrostBurnerBlockEntity extends BlazeBurnerBlockEntity implements IHaveGoggleInformation {
+public class FrostBurnerBlockEntity extends BlazeBurnerBlockEntity implements IHaveGoggleInformation, ColdEmitter {
     public static final int MAX_FUEL = 4800;
     private int workTick;
+
+    @Override
+    public int getColdRange() {
+        return 5 + getStage() * 2;
+    }
+
+    @Override
+    public float getColdStrength() {
+        int a = getStage();
+        return a > 0 ? 0.3f + 0.15f * a : 0f;
+    }
 
     public FrostBurnerBlockEntity(BlockPos p, BlockState s) {
         super(ModBlocks.FROST_BURNER_ENTITY.get(), p, s);

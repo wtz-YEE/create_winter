@@ -24,6 +24,7 @@ public class ExoArmActions {
     public static final int GUN = 8;
     public static final int WRENCH = 16;
     public static final int GARDEN = 32;
+    public static final int TOOL = 64;
 
     public static boolean canMine(ItemStack a, BlockState b) {
         if (a.isEmpty()) return false;
@@ -40,6 +41,7 @@ public class ExoArmActions {
             if (g.getItem() instanceof BlockItem && !ExoData.isSpout(g) && !ExoData.isSticker(g)) h |= PLACE;
             if (ExoData.isSpout(g) && ExoData.hasModule(b, ExoModuleItem.ModuleType.PUMP)) h |= PUMP;
             if (ExoData.isColdAirGun(g)) h |= GUN;
+            if (PortableToolArm.canUse(b, c) && a.level().getBlockEntity(d) instanceof com.simibubi.create.content.logistics.depot.DepotBlockEntity) h |= TOOL;
         }
         if (ExoData.isWrench(g)) h |= WRENCH;
         if (ExoData.isGardener(g) && e.getBlock() instanceof com.wtz.createwinter.block.FlowerBedBlock) h |= GARDEN;

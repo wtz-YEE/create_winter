@@ -2,6 +2,7 @@ package com.wtz.createwinter.registry;
 
 import com.wtz.createwinter.CreateWinter;
 import com.wtz.createwinter.menu.ExoskeletonMenu;
+import com.wtz.createwinter.menu.MachineMenu;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.inventory.MenuType;
@@ -20,6 +21,8 @@ public class ModMenus {
         int g = c.readVarInt();
         return new ExoskeletonMenu(a, b, d, e, f, g, new SimpleContainer(e + f + g), net.minecraft.world.item.ItemStack.EMPTY);
     }));
+
+    public static final RegistryObject<MenuType<MachineMenu>> MACHINE = A.register("machine", () -> IForgeMenuType.create(MachineMenu::new));
 
     public static void register(IEventBus a) {
         A.register(a);
