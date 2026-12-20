@@ -75,6 +75,10 @@ public class AuroraBeaconBlock extends BaseEntityBlock {
     public InteractionResult use(BlockState a, Level b, BlockPos c, Player d, InteractionHand e, BlockHitResult f) {
         if (!(b.getBlockEntity(c) instanceof AuroraBeaconBlockEntity g)) return InteractionResult.PASS;
         ItemStack h = d.getItemInHand(e);
+        if (h.isEmpty()) {
+            if (!b.isClientSide && d instanceof net.minecraft.server.level.ServerPlayer sp) com.wtz.createwinter.menu.MachineMenu.open(sp, com.wtz.createwinter.menu.MachineKind.AURORA_BEACON, c);
+            return InteractionResult.sidedSuccess(b.isClientSide);
+        }
         if (h.is(ModBlocks.FROST_CRYSTAL.get())) {
             int i = a.getValue(TIER);
             if (i >= 2) return InteractionResult.PASS;

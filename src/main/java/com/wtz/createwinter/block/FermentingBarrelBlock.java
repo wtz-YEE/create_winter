@@ -62,7 +62,7 @@ public class FermentingBarrelBlock extends BaseEntityBlock {
     }
 
     public static boolean isFermentable(ItemStack a) {
-        return isPetal(a) || a.is(ModBlocks.NECTAR.get()) || a.is(Items.SUGAR) || a.is(Items.POTATO) || a.is(Items.APPLE) || a.is(Items.SWEET_BERRIES);
+        return isPetal(a) || a.is(ModBlocks.NECTAR.get()) || a.is(Items.SUGAR) || a.is(Items.POTATO) || a.is(Items.APPLE) || a.is(Items.SWEET_BERRIES) || a.is(ModBlocks.FROST_MINT.get()) || a.is(Items.COCOA_BEANS) || a.is(ModBlocks.SMOKED_SPICE.get()) || a.is(Items.HONEYCOMB) || a.is(ModBlocks.BARLEY_EAR.get());
     }
 
     @Override
@@ -82,20 +82,7 @@ public class FermentingBarrelBlock extends BaseEntityBlock {
             }
             return InteractionResult.PASS;
         }
-        if (!b.isClientSide) {
-            ItemStack i = g.getInventory().getStackInSlot(1);
-            if (!i.isEmpty()) {
-                ItemStack j = g.getInventory().extractItem(1, i.getCount(), false);
-                if (!d.getInventory().add(j)) d.drop(j, false);
-            } else {
-                ItemStack j = g.getInventory().getStackInSlot(0);
-                if (!j.isEmpty()) {
-                    ItemStack k = g.getInventory().extractItem(0, j.getCount(), false);
-                    if (!d.getInventory().add(k)) d.drop(k, false);
-                }
-            }
-            b.playSound(null, c, SoundEvents.BARREL_OPEN, SoundSource.BLOCKS, 0.7f, 1.0f);
-        }
+        if (!b.isClientSide && d instanceof net.minecraft.server.level.ServerPlayer sp) com.wtz.createwinter.menu.MachineMenu.open(sp, com.wtz.createwinter.menu.MachineKind.FERMENTING_BARREL, c);
         return InteractionResult.sidedSuccess(b.isClientSide);
     }
 }

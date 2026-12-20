@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "FPF",
+    "PBP",
+    "FPF"
+  ],
+  "key": {
+    "F": {
+      "item": "create_winter:frost_crystal"
+    },
+    "P": {
+      "item": "create_winter:frost_alloy_plate"
+    },
+    "B": {
+      "item": "minecraft:blue_ice"
+    }
+  },
+  "result": {
+    "item": "create_winter:glacier_core",
+    "count": 1
+  }
+}

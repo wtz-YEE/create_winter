@@ -84,6 +84,10 @@ public class ColdAirTurbineBlockEntity extends GeneratingKineticBlockEntity impl
         }
     }
 
+    public ItemStackHandler getInventory() {
+        return inv;
+    }
+
     public FluidTank getTank() {
         return tank;
     }

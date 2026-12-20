@@ -136,6 +136,7 @@ public class ExoClientForgeEvents {
         BlockState f = a.getLevel().getBlockState(e);
         if (f.isAir()) return;
         boolean g = b.isShiftKeyDown();
+        if (g && com.wtz.createwinter.menu.MachineKind.of(f.getBlock()) != null) return;
         int h = ExoArmActions.flags(b, c, d, e, f, g);
         boolean i = g && ExoData.hasModule(c, ExoModuleItem.ModuleType.FLASK) && ExoData.getFlaskPremium(c) + ExoData.getFlaskChilled(c) + ExoData.getFlaskVodka(c) > 0;
         if (h == 0 && !i) return;
@@ -155,20 +156,22 @@ public class ExoClientForgeEvents {
             boolean e = a.options.keyShift.isDown();
             boolean f = a.options.keyUp.isDown();
             boolean g = a.options.keyJump.isDown();
+            int sc = ExoData.countMatchingArms(b, ExoData::isSticker);
+            double sm = 1.0 + 0.25 * Math.max(0, sc - 1);
             if (ExoData.hasCeilingContact(a.player) && !e) {
                 d = true;
                 Vec3 h = a.player.getDeltaMovement();
-                a.player.setDeltaMovement(h.x, Math.max(h.y, 0.03), h.z);
+                a.player.setDeltaMovement(h.x, Math.max(h.y, 0.03 * sm), h.z);
                 a.player.fallDistance = 0;
             } else if (ExoData.hasWallContact(a.player) && (!a.player.onGround() || g)) {
                 if (f) {
                     d = true;
                     Vec3 h = a.player.getDeltaMovement();
-                    a.player.setDeltaMovement(h.x, 0.22, h.z);
+                    a.player.setDeltaMovement(h.x, 0.22 * sm, h.z);
                 } else if (e && !a.player.onGround()) {
                     d = true;
                     Vec3 h = a.player.getDeltaMovement();
-                    a.player.setDeltaMovement(h.x, -0.22, h.z);
+                    a.player.setDeltaMovement(h.x, -0.22 * sm, h.z);
                 } else if (!a.player.onGround()) {
                     d = true;
                     Vec3 h = a.player.getDeltaMovement();

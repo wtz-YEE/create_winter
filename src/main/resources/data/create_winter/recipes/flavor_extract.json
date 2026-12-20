@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "create_winter:sugar_syrup"
+    },
+    {
+      "item": "create_winter:nectar"
+    },
+    {
+      "item": "create_winter:frost_petal"
+    },
+    {
+      "item": "create_winter:starch"
+    }
+  ],
+  "result": {
+    "item": "create_winter:flavor_extract",
+    "count": 2
+  }
+}

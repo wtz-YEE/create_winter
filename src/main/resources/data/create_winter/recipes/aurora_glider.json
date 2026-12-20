@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PMP",
+    "SIS",
+    "PBP"
+  ],
+  "key": {
+    "P": {
+      "item": "create_winter:frost_alloy_plate"
+    },
+    "M": {
+      "item": "minecraft:phantom_membrane"
+    },
+    "S": {
+      "item": "create_winter:barrel_stave"
+    },
+    "I": {
+      "item": "create_winter:insulated_fabric"
+    },
+    "B": {
+      "item": "create_winter:ice_battery"
+    }
+  },
+  "result": {
+    "item": "create_winter:aurora_glider",
+    "count": 1
+  }
+}

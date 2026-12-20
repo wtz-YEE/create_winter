@@ -63,13 +63,8 @@ public class FireworkRackBlock extends BaseEntityBlock {
             }
             return InteractionResult.sidedSuccess(b.isClientSide);
         }
-        if (h.isEmpty() && !d.isShiftKeyDown()) {
-            if (!b.isClientSide) {
-                for (int i = g.getInventory().getSlots() - 1; i >= 0; i--) {
-                    ItemStack j = g.getInventory().extractItem(i, 64, false);
-                    if (!j.isEmpty()) { if (!d.getInventory().add(j)) d.drop(j, false); break; }
-                }
-            }
+        if (h.isEmpty()) {
+            if (!b.isClientSide && d instanceof net.minecraft.server.level.ServerPlayer sp) com.wtz.createwinter.menu.MachineMenu.open(sp, com.wtz.createwinter.menu.MachineKind.FIREWORK_RACK, c);
             return InteractionResult.sidedSuccess(b.isClientSide);
         }
         return InteractionResult.PASS;

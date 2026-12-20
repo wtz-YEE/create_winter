@@ -66,14 +66,7 @@ public class PickleBarrelBlock extends BaseEntityBlock {
             }
             return InteractionResult.PASS;
         }
-        if (!b.isClientSide) {
-            ItemStack i = g.getInventory().getStackInSlot(2);
-            int j = !i.isEmpty() ? 2 : (!g.getInventory().getStackInSlot(0).isEmpty() ? 0 : (!g.getInventory().getStackInSlot(1).isEmpty() ? 1 : -1));
-            if (j >= 0) {
-                ItemStack k = g.getInventory().extractItem(j, 64, false);
-                if (!d.getInventory().add(k)) d.drop(k, false);
-            }
-        }
+        if (!b.isClientSide && d instanceof net.minecraft.server.level.ServerPlayer sp) com.wtz.createwinter.menu.MachineMenu.open(sp, com.wtz.createwinter.menu.MachineKind.PICKLE_BARREL, c);
         return InteractionResult.sidedSuccess(b.isClientSide);
     }
 }

@@ -117,19 +117,7 @@ public class VodkaBarrelBlock extends BaseEntityBlock {
             }
             return InteractionResult.PASS;
         }
-        if (!b.isClientSide) {
-            for (int i = 0; i < g.getInventory().getSlots(); i++) {
-                ItemStack j = g.getInventory().getStackInSlot(i);
-                if (!j.isEmpty()) {
-                    ItemStack k = g.getInventory().extractItem(i, 1, false);
-                    if (!"plain".equals(g.getExtra()) && "plain".equals(VodkaBottleItem.getFlavor2(k))) VodkaBottleItem.setFlavor2(k, g.getExtra());
-                    if (!g.getLabel().isEmpty() && !k.hasCustomHoverName()) k.setHoverName(net.minecraft.network.chat.Component.literal(g.getLabel()));
-                    if (!d.getInventory().add(k)) d.drop(k, false);
-                    break;
-                }
-            }
-            b.playSound(null, c, SoundEvents.BARREL_OPEN, SoundSource.BLOCKS, 0.7f, 1.0f);
-        }
+        if (!b.isClientSide && d instanceof net.minecraft.server.level.ServerPlayer sp) com.wtz.createwinter.menu.MachineMenu.open(sp, com.wtz.createwinter.menu.MachineKind.VODKA_BARREL, c);
         return InteractionResult.sidedSuccess(b.isClientSide);
     }
 
@@ -140,6 +128,11 @@ public class VodkaBarrelBlock extends BaseEntityBlock {
         if (a.is(Items.APPLE)) return "apple";
         if (a.is(ModBlocks.FROST_PETAL.get())) return "frost";
         if (a.is(ModBlocks.FLAME_PETAL.get())) return "flame";
+        if (a.is(ModBlocks.FROST_MINT.get())) return "mint";
+        if (a.is(Items.COCOA_BEANS)) return "coffee";
+        if (a.is(ModBlocks.SMOKED_SPICE.get())) return "smoke";
+        if (a.is(Items.HONEYCOMB)) return "honey";
+        if (a.is(ModBlocks.BARLEY_EAR.get())) return "malt";
         for (var b : ModBlocks.PETALS) if (a.is(b.get())) return "flower";
         return null;
     }

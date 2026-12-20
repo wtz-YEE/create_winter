@@ -1,0 +1,16 @@
+{
+  "mappings": {
+    "com/wtz/createwinter/mixin/AbstractFurnaceBlockEntityMixin": {
+      "burn": "Lnet/minecraft/world/level/block/entity/AbstractFurnaceBlockEntity;m_266209_(Lnet/minecraft/core/RegistryAccess;Lnet/minecraft/world/item/crafting/Recipe;Lnet/minecraft/core/NonNullList;I)Z",
+      "getTotalCookTime": "Lnet/minecraft/world/level/block/entity/AbstractFurnaceBlockEntity;m_222692_(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/level/block/entity/AbstractFurnaceBlockEntity;)I"
+    }
+  },
+  "data": {
+    "searge": {
+      "com/wtz/createwinter/mixin/AbstractFurnaceBlockEntityMixin": {
+        "burn": "Lnet/minecraft/world/level/block/entity/AbstractFurnaceBlockEntity;m_266209_(Lnet/minecraft/core/RegistryAccess;Lnet/minecraft/world/item/crafting/Recipe;Lnet/minecraft/core/NonNullList;I)Z",
+        "getTotalCookTime": "Lnet/minecraft/world/level/block/entity/AbstractFurnaceBlockEntity;m_222692_(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/level/block/entity/AbstractFurnaceBlockEntity;)I"
+      }
+    }
+  }
+}

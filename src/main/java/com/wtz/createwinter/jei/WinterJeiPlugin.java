@@ -1,6 +1,10 @@
 package com.wtz.createwinter.jei;
 
 import com.wtz.createwinter.CreateWinter;
+import com.wtz.createwinter.recipe.AlcoholRecipes;
+import com.wtz.createwinter.recipe.CocktailMixer;
+import com.wtz.createwinter.util.BrittleOre;
+import com.wtz.createwinter.item.MixedCocktailItem;
 import com.wtz.createwinter.recipe.FreezingRecipe;
 import com.wtz.createwinter.registry.ModBlocks;
 import com.wtz.createwinter.registry.ModRecipes;
@@ -36,6 +40,9 @@ public class WinterJeiPlugin implements IModPlugin {
     public static final RecipeType<WinterRecipe> DISTILLING = type("distilling");
     public static final RecipeType<WinterRecipe> PICKLING = type("pickling");
     public static final RecipeType<WinterRecipe> COCKTAIL = type("cocktail");
+    public static final RecipeType<WinterRecipe> GRINDING = type("grinding");
+    public static final RecipeType<WinterRecipe> INFUSING = type("infusing");
+    public static final RecipeType<WinterRecipe> CRISPING = type("crisping");
 
     @Override
     public ResourceLocation getPluginUid() {
@@ -50,7 +57,10 @@ public class WinterJeiPlugin implements IModPlugin {
                 new WinterCategory(FERMENTING, "create_winter.jei.fermenting", b, ModBlocks.FERMENTING_BARREL_ITEM.get()),
                 new WinterCategory(DISTILLING, "create_winter.jei.distilling", b, ModBlocks.FIRE_STILL_ITEM.get()),
                 new WinterCategory(PICKLING, "create_winter.jei.pickling", b, ModBlocks.PICKLE_BARREL_ITEM.get()),
-                new WinterCategory(COCKTAIL, "create_winter.jei.cocktail", b, ModBlocks.COCKTAIL_STATION_ITEM.get()));
+                new WinterCategory(COCKTAIL, "create_winter.jei.cocktail", b, ModBlocks.COCKTAIL_STATION_ITEM.get()),
+                new WinterCategory(GRINDING, "create_winter.jei.grinding", b, ModBlocks.GRAIN_MILL_ITEM.get()),
+                new WinterCategory(INFUSING, "create_winter.jei.infusing", b, ModBlocks.INFUSION_JAR_ITEM.get()),
+                new WinterCategory(CRISPING, "create_winter.jei.crisping", b, ModBlocks.COLD_CRISPER_ITEM.get()));
     }
 
     private static List<ItemStack> one(ItemLike a) {
@@ -125,6 +135,11 @@ public class WinterJeiPlugin implements IModPlugin {
         a.add(recipe(one(Items.SWEET_BERRIES), ModBlocks.MASH.get(), 200, "create_winter.jei.note.flavor_berry"));
         a.add(recipe(one(Items.APPLE), ModBlocks.MASH.get(), 200, "create_winter.jei.note.flavor_apple"));
         a.add(recipe(one(Items.POTATO), ModBlocks.MASH.get(), 200, "create_winter.jei.note.flavor_plain"));
+        a.add(recipe(one(ModBlocks.FROST_MINT.get()), ModBlocks.MASH.get(), 200, "tooltip.create_winter.vodka.flavor.mint"));
+        a.add(recipe(one(Items.COCOA_BEANS), ModBlocks.MASH.get(), 200, "tooltip.create_winter.vodka.flavor.coffee"));
+        a.add(recipe(one(ModBlocks.SMOKED_SPICE.get()), ModBlocks.MASH.get(), 200, "tooltip.create_winter.vodka.flavor.smoke"));
+        a.add(recipe(one(Items.HONEYCOMB), ModBlocks.MASH.get(), 200, "tooltip.create_winter.vodka.flavor.honey"));
+        a.add(recipe(one(ModBlocks.BARLEY_EAR.get()), ModBlocks.MASH.get(), 200, "tooltip.create_winter.vodka.flavor.malt"));
         return a;
     }
 
@@ -143,12 +158,62 @@ public class WinterJeiPlugin implements IModPlugin {
 
     private static List<WinterRecipe> cocktail() {
         List<WinterRecipe> a = new ArrayList<>();
-        a.add(slots(List.of(one(Items.GLASS_BOTTLE), one(ModBlocks.NECTAR.get()), petals(), one(Items.ICE)), ModBlocks.ICED_TEA.get(), 0, null));
-        List<ItemStack> b = alt(List.of(ModBlocks.CHILLED_VODKA.get(), ModBlocks.PREMIUM_VODKA.get()));
-        a.add(slots(List.of(b, one(ModBlocks.NECTAR.get()), one(Items.ICE)), ModBlocks.COCKTAIL_AURORA.get(), 0, null));
-        List<ItemStack> c = alt(List.of(ModBlocks.VODKA_BOTTLE.get(), ModBlocks.RECTIFIED_VODKA.get()));
-        a.add(slots(List.of(c, one(ModBlocks.NECTAR.get()), petals()), ModBlocks.COCKTAIL_FLOWER.get(), 0, null));
-        a.add(slots(List.of(one(ModBlocks.VODKA_BOTTLE.get()), one(Items.SWEET_BERRIES), one(Items.SUGAR)), ModBlocks.COCKTAIL_BERRY.get(), 0, null));
+        for (CocktailMixer.Entry b : CocktailMixer.catalog()) {
+            CocktailMixer.Spec c = b.spec();
+            ItemStack d = MixedCocktailItem.create(c.color(), c.sweet(), c.sour(), c.cold(), c.heat(), c.fizz(), c.flower(), c.fruit(), c.bitter(), c.smoke(), c.alcohol(), c.grade());
+            String e = c.key();
+            if (e == null || e.equals("malt")) e = "sweet";
+            List<List<ItemStack>> f = new ArrayList<>();
+            f.add(List.of(new ItemStack(Items.GLASS_BOTTLE)));
+            f.add(List.of(b.stack().copy()));
+            a.add(new WinterRecipe(f, d, 0, "create_winter.jei.note.mix_" + e));
+        }
+        return a;
+    }
+
+    private static List<WinterRecipe> crisping() {
+        List<WinterRecipe> a = new ArrayList<>();
+        List<net.minecraft.world.item.Item> b = new ArrayList<>();
+        b.add(Items.RAW_IRON);
+        b.add(Items.RAW_COPPER);
+        b.add(Items.RAW_GOLD);
+        net.minecraft.world.item.Item c = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(new net.minecraft.resources.ResourceLocation("create", "crushed_raw_iron"));
+        if (c != Items.AIR) b.add(c);
+        net.minecraft.world.item.Item d = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(new net.minecraft.resources.ResourceLocation("create", "crushed_raw_copper"));
+        if (d != Items.AIR) b.add(d);
+        net.minecraft.world.item.Item e = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(new net.minecraft.resources.ResourceLocation("create", "crushed_raw_gold"));
+        if (e != Items.AIR) b.add(e);
+        net.minecraft.world.item.Item f = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(new net.minecraft.resources.ResourceLocation("create", "crushed_raw_zinc"));
+        if (f != Items.AIR) b.add(f);
+        for (net.minecraft.world.item.Item g : b) {
+            ItemStack h = new ItemStack(g);
+            ItemStack i = h.copy();
+            BrittleOre.makeBrittle(i);
+            List<List<ItemStack>> j = new ArrayList<>();
+            j.add(List.of(h));
+            a.add(new WinterRecipe(j, i, 0, "create_winter.jei.note.brittle"));
+        }
+        return a;
+    }
+
+    private static List<WinterRecipe> grinding() {
+        List<WinterRecipe> a = new ArrayList<>();
+        a.add(recipe(one(ModBlocks.BARLEY_EAR.get()), ModBlocks.MALT_GRAIN.get(), 100, null));
+        a.add(recipe(one(Items.WHEAT), ModBlocks.GRAIN_GRIST.get(), 100, null));
+        a.add(recipe(one(Items.POTATO), ModBlocks.STARCH.get(), 100, null));
+        a.add(recipe(one(Items.COCOA_BEANS), ModBlocks.COCOA_SOLID.get(), 100, null));
+        return a;
+    }
+
+    private static List<WinterRecipe> infusing() {
+        List<WinterRecipe> a = new ArrayList<>();
+        for (AlcoholRecipes.Infusion b : AlcoholRecipes.infusions()) {
+            List<List<ItemStack>> c = new ArrayList<>();
+            c.add(one(b.base()));
+            c.add(one(b.a()));
+            if (b.b() != Items.AIR) c.add(one(b.b()));
+            a.add(slots(c, b.out().get(), b.time(), null));
+        }
         return a;
     }
 
@@ -159,6 +224,16 @@ public class WinterJeiPlugin implements IModPlugin {
         a.addRecipes(DISTILLING, distilling());
         a.addRecipes(PICKLING, pickling());
         a.addRecipes(COCKTAIL, cocktail());
+        a.addRecipes(GRINDING, grinding());
+        a.addRecipes(INFUSING, infusing());
+        a.addRecipes(CRISPING, crisping());
+        a.addIngredientInfo(ModBlocks.GRAIN_MILL_ITEM.get(), Component.translatable("create_winter.jei.info.grain_mill"));
+        a.addIngredientInfo(ModBlocks.INFUSION_JAR_ITEM.get(), Component.translatable("create_winter.jei.info.infusion_jar"));
+        a.addIngredientInfo(ModBlocks.COCKTAIL_STATION_ITEM.get(), Component.translatable("create_winter.jei.info.cocktail_station"));
+        a.addIngredientInfo(ModBlocks.ICE_SKIFF.get(), Component.translatable("create_winter.jei.info.ice_skiff"));
+        a.addIngredientInfo(ModBlocks.SNOW_CRAWLER.get(), Component.translatable("create_winter.jei.info.snow_crawler"));
+        a.addIngredientInfo(ModBlocks.GLACIER_DRILL.get(), Component.translatable("create_winter.jei.info.glacier_drill"));
+        a.addIngredientInfo(ModBlocks.AURORA_GLIDER.get(), Component.translatable("create_winter.jei.info.aurora_glider"));
         a.addIngredientInfo(ModBlocks.SNOW_MAKER_ITEM.get(), Component.translatable("create_winter.jei.info.snow_maker"));
         a.addIngredientInfo(ModBlocks.ICE_PLACER_ITEM.get(), Component.translatable("create_winter.jei.info.ice_placer"));
         a.addIngredientInfo(ModBlocks.FROST_CRYSTAL_GROWER_ITEM.get(), Component.translatable("create_winter.jei.info.frost_crystal_grower"));
@@ -169,6 +244,8 @@ public class WinterJeiPlugin implements IModPlugin {
         a.addIngredientInfo(ModBlocks.MODULE_AUTO_ATTACK.get(), Component.translatable("create_winter.jei.info.auto_attack_upgrade"));
         a.addIngredientInfo(ModBlocks.MODULE_INJECTION.get(), Component.translatable("create_winter.jei.info.injection_upgrade"));
         a.addIngredientInfo(ModBlocks.INSULATION_PANEL_ITEM.get(), Component.translatable("create_winter.jei.info.insulation_panel"));
+        a.addIngredientInfo(ModBlocks.COLD_CRISPER_ITEM.get(), Component.translatable("create_winter.jei.info.cold_crisper"));
+        a.addIngredientInfo(ModBlocks.MIXED_COCKTAIL.get(), Component.translatable("item.create_winter.mixed_cocktail.desc"));
     }
 
     @Override
@@ -178,5 +255,8 @@ public class WinterJeiPlugin implements IModPlugin {
         a.addRecipeCatalysts(DISTILLING, ModBlocks.FIRE_STILL_ITEM.get());
         a.addRecipeCatalysts(PICKLING, ModBlocks.PICKLE_BARREL_ITEM.get());
         a.addRecipeCatalysts(COCKTAIL, ModBlocks.COCKTAIL_STATION_ITEM.get());
+        a.addRecipeCatalysts(GRINDING, ModBlocks.GRAIN_MILL_ITEM.get());
+        a.addRecipeCatalysts(INFUSING, ModBlocks.INFUSION_JAR_ITEM.get());
+        a.addRecipeCatalysts(CRISPING, ModBlocks.COLD_CRISPER_ITEM.get());
     }
 }

@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PSP",
+    "IHI",
+    "BBB"
+  ],
+  "key": {
+    "P": {
+      "item": "create_winter:barrel_stave"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    },
+    "I": {
+      "item": "create_winter:iron_hoop"
+    },
+    "H": {
+      "item": "minecraft:hopper"
+    },
+    "B": {
+      "item": "minecraft:stone_bricks"
+    }
+  },
+  "result": {
+    "item": "create_winter:grain_mill",
+    "count": 1
+  }
+}

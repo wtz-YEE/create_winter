@@ -104,7 +104,7 @@ public class FreezerBlockEntity extends KineticBlockEntity implements ColdEmitte
         ItemStack in = ItemStack.EMPTY;
         FreezingRecipe c = null;
         if (b) {
-            BlockEntity e = level.getBlockEntity(worldPosition.below());
+            BlockEntity e = level.getBlockEntity(worldPosition.below(2));
             if (e instanceof DepotBlockEntity f) {
                 d = f;
                 in = f.getHeldItem();
@@ -140,9 +140,9 @@ public class FreezerBlockEntity extends KineticBlockEntity implements ColdEmitte
                 ItemStack f = in.copy();
                 f.shrink(1);
                 if (f.isEmpty()) d.setHeldItem(e);
-                else Block.popResource(level, worldPosition.above(), e);
+                else Block.popResource(level, worldPosition.below(2).above(), e);
                 if (level instanceof ServerLevel h) {
-                    h.sendParticles(ParticleTypes.SNOWFLAKE, worldPosition.getX() + 0.5, worldPosition.getY() - 0.2, worldPosition.getZ() + 0.5, 12, 0.3, 0.2, 0.3, 0.02);
+                    h.sendParticles(ParticleTypes.SNOWFLAKE, worldPosition.getX() + 0.5, worldPosition.getY() - 1.2, worldPosition.getZ() + 0.5, 12, 0.3, 0.2, 0.3, 0.02);
                     h.playSound(null, worldPosition.below(), SoundEvents.POWDER_SNOW_PLACE, SoundSource.BLOCKS, 0.7f, 1.2f);
                 }
             }

@@ -55,14 +55,7 @@ public class DiningCounterBlock extends BaseEntityBlock {
             return InteractionResult.sidedSuccess(b.isClientSide);
         }
         if (h.isEmpty()) {
-            if (g.getCold() < DiningCounterBlockEntity.COST) return InteractionResult.PASS;
-            if (!b.isClientSide) {
-                g.drainCold(DiningCounterBlockEntity.COST);
-                ItemStack i = new ItemStack(ModBlocks.CHILLED_VODKA.get());
-                if (!d.getInventory().add(i)) d.drop(i, false);
-                d.getInventory().setChanged();
-                b.playSound(null, c, SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 1f, 1.3f);
-            }
+            if (!b.isClientSide && d instanceof net.minecraft.server.level.ServerPlayer sp) com.wtz.createwinter.menu.MachineMenu.open(sp, com.wtz.createwinter.menu.MachineKind.DINING_COUNTER, c);
             return InteractionResult.sidedSuccess(b.isClientSide);
         }
         return InteractionResult.PASS;

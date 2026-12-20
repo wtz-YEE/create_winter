@@ -21,5 +21,6 @@ public class ClientColors {
     @SubscribeEvent
     public static void onItemColors(RegisterColorHandlersEvent.Item a) {
         a.register((b, c) -> b.hasTag() && b.getTag().contains("Colors") && b.getTag().getIntArray("Colors").length > 0 ? b.getTag().getIntArray("Colors")[0] : 0xF38BAA, ModBlocks.BOUQUET_ITEM.get());
+        a.register((b, c) -> com.wtz.createwinter.item.MixedCocktailItem.color(b), ModBlocks.MIXED_COCKTAIL.get());
     }
 }

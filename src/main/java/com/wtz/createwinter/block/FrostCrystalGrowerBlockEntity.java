@@ -68,6 +68,10 @@ public class FrostCrystalGrowerBlockEntity extends BlockEntity implements IHaveG
         return inv;
     }
 
+    public int getSnowCharge() {
+        return snowCharge;
+    }
+
     public int getProgress() {
         return progress;
     }

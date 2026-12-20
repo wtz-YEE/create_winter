@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "FDF",
+    "PCP",
+    "FGF"
+  ],
+  "key": {
+    "F": {
+      "item": "create_winter:frost_alloy_plate"
+    },
+    "D": {
+      "item": "create_winter:cryo_nozzle"
+    },
+    "P": {
+      "item": "create_winter:iron_hoop"
+    },
+    "C": {
+      "item": "create_winter:glacier_core"
+    },
+    "G": {
+      "item": "create_winter:ice_battery"
+    }
+  },
+  "result": {
+    "item": "create_winter:glacier_drill",
+    "count": 1
+  }
+}

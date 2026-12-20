@@ -22,7 +22,12 @@ public class ClientSetup {
             BlockEntityRenderers.register(ModBlocks.COLD_AIR_MAKER_ENTITY.get(), ColdAirMakerRenderer::new);
             BlockEntityRenderers.register(ModBlocks.FREEZER_ENTITY.get(), FreezerRenderer::new);
             BlockEntityRenderers.register(ModBlocks.COLD_AIR_TURBINE_ENTITY.get(), ColdAirTurbineRenderer::new);
+            net.minecraft.client.renderer.entity.EntityRenderers.register(com.wtz.createwinter.registry.ModEntities.ICE_SKIFF.get(), WinterVehicleRenderer::new);
+            net.minecraft.client.renderer.entity.EntityRenderers.register(com.wtz.createwinter.registry.ModEntities.SNOW_CRAWLER.get(), WinterVehicleRenderer::new);
+            net.minecraft.client.renderer.entity.EntityRenderers.register(com.wtz.createwinter.registry.ModEntities.GLACIER_DRILL.get(), WinterVehicleRenderer::new);
+            net.minecraft.client.renderer.entity.EntityRenderers.register(com.wtz.createwinter.registry.ModEntities.AURORA_GLIDER.get(), WinterVehicleRenderer::new);
             net.minecraft.client.gui.screens.MenuScreens.register(com.wtz.createwinter.registry.ModMenus.EXO.get(), ExoskeletonScreen::new);
+            net.minecraft.client.gui.screens.MenuScreens.register(com.wtz.createwinter.registry.ModMenus.MACHINE.get(), MachineScreen::new);
             ItemBlockRenderTypes.setRenderLayer(ModBlocks.COLD_AIR_BLOCK.get(), RenderType.translucent());
             ItemBlockRenderTypes.setRenderLayer(ModFluids.COLD_AIR.get(), RenderType.translucent());
         });

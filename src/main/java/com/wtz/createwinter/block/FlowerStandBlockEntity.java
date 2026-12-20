@@ -76,6 +76,10 @@ public class FlowerStandBlockEntity extends BlockEntity implements IHaveGoggleIn
         return cold;
     }
 
+    public int getPreserve() {
+        return preserve;
+    }
+
     public int getRot() {
         return rot;
     }

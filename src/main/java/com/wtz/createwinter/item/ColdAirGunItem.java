@@ -84,6 +84,10 @@ public class ColdAirGunItem extends Item {
     }
 
     public static boolean spray(Player a, ItemStack b) {
+        return spray(a, b, 0);
+    }
+
+    public static boolean spray(Player a, ItemStack b, int extra) {
         if (!a.level().isClientSide) {
             if (b.getItem() instanceof ColdAirGunItem && getColdAir(b) >= COLD_COST) {
                 setColdAir(b, getColdAir(b) - COLD_COST);
@@ -99,9 +103,10 @@ public class ColdAirGunItem extends Item {
         a.getInventory().setChanged();
         Vec3 e = a.getEyePosition();
         Vec3 f = a.getViewVector(1f);
-        BlockPos g = BlockPos.containing(e.add(f.scale(RANGE)));
+        double range = RANGE * (1.0 + 0.2 * Math.max(0, extra));
+        BlockPos g = BlockPos.containing(e.add(f.scale(range)));
         Set<BlockPos> h = new HashSet<>();
-        for (double i = 0.5; i <= RANGE; i += 0.25) {
+        for (double i = 0.5; i <= range; i += 0.25) {
             Vec3 j = e.add(f.scale(i));
             BlockPos k = BlockPos.containing(j);
             if (!h.add(k) || !d.hasChunkAt(k)) continue;
@@ -130,27 +135,27 @@ public class ColdAirGunItem extends Item {
             else if (l.getBlock() instanceof net.minecraft.world.level.block.CampfireBlock && l.getValue(net.minecraft.world.level.block.CampfireBlock.LIT)) d.setBlockAndUpdate(g, l.setValue(net.minecraft.world.level.block.CampfireBlock.LIT, false));
             else if (l.isSolidRender(d, g) && d.getBlockState(g.above()).isAir()) d.setBlockAndUpdate(g.above(), Blocks.SNOW.defaultBlockState());
         }
-        List<Entity> m = d.getEntities(a, a.getBoundingBox().inflate(RANGE), x -> x instanceof LivingEntity && x != a);
+        List<Entity> m = d.getEntities(a, a.getBoundingBox().inflate(range), x -> x instanceof LivingEntity && x != a);
         for (Entity n : m) {
             Vec3 o = n.position().add(0, n.getBbHeight() * 0.5, 0).subtract(e);
             double p = o.length();
-            if (p > RANGE || p < 0.01) continue;
+            if (p > range || p < 0.01) continue;
             if (o.normalize().dot(f) < 0.82) continue;
             LivingEntity q = (LivingEntity) n;
             q.setTicksFrozen(Math.min(600, q.getTicksFrozen() + 200));
             q.setRemainingFireTicks(0);
         }
-        List<Entity> u = d.getEntities(a, a.getBoundingBox().inflate(RANGE), x -> x instanceof com.wtz.createwinter.entity.MolotovEntity);
+        List<Entity> u = d.getEntities(a, a.getBoundingBox().inflate(range), x -> x instanceof com.wtz.createwinter.entity.MolotovEntity);
         for (Entity n : u) {
             Vec3 o = n.position().subtract(e);
             double p = o.length();
-            if (p > RANGE || p < 0.01) continue;
+            if (p > range || p < 0.01) continue;
             if (o.normalize().dot(f) < 0.6) continue;
             d.sendParticles(ParticleTypes.SNOWFLAKE, n.getX(), n.getY(), n.getZ(), 12, 0.3, 0.3, 0.3, 0.03);
             d.playSound(null, n.getX(), n.getY(), n.getZ(), SoundEvents.FIRE_EXTINGUISH, SoundSource.PLAYERS, 0.9f, 1.4f);
             n.discard();
         }
-        for (double r = 0.6; r <= RANGE; r += 0.4) {
+        for (double r = 0.6; r <= range; r += 0.4) {
             Vec3 s = e.add(f.scale(r));
             d.sendParticles(ParticleTypes.SNOWFLAKE, s.x, s.y, s.z, 3, 0.12, 0.12, 0.12, 0.02);
             d.sendParticles(ParticleTypes.CLOUD, s.x, s.y, s.z, 1, 0.05, 0.05, 0.05, 0.01);

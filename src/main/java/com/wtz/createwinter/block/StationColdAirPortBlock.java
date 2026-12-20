@@ -81,16 +81,7 @@ public class StationColdAirPortBlock extends BaseEntityBlock {
             return InteractionResult.sidedSuccess(b.isClientSide);
         }
         if (i.isEmpty()) {
-            ItemStack j = d.getInventory().armor.get(EquipmentSlot.CHEST.getIndex());
-            if (!ExoData.isExo(j)) return InteractionResult.PASS;
-            int k = Math.min(h.getColdAir(), ExoData.getCapacity(j) - ExoData.getColdAir(j));
-            if (k <= 0) return InteractionResult.PASS;
-            if (!b.isClientSide) {
-                h.drainColdAir(k);
-                ExoData.setColdAir(j, ExoData.getColdAir(j) + k);
-                d.getInventory().setChanged();
-                b.playSound(null, c, SoundEvents.BUCKET_FILL_POWDER_SNOW, SoundSource.BLOCKS, 0.8f, 1.4f);
-            }
+            if (!b.isClientSide && d instanceof net.minecraft.server.level.ServerPlayer sp) com.wtz.createwinter.menu.MachineMenu.open(sp, com.wtz.createwinter.menu.MachineKind.STATION_COLD_AIR_PORT, c);
             return InteractionResult.sidedSuccess(b.isClientSide);
         }
         return InteractionResult.PASS;

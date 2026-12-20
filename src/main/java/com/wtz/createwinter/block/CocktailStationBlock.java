@@ -58,30 +58,20 @@ public class CocktailStationBlock extends BaseEntityBlock {
         ItemStack h = d.getItemInHand(e);
         if (!h.isEmpty()) {
             if (!b.isClientSide) {
-                ItemStack i = ItemHandlerHelper.insertItem(g.getInventory(), h.copy(), false);
-                if (i.getCount() != h.getCount()) {
-                    if (!d.getAbilities().instabuild) d.setItemInHand(e, i);
+                for (int i = 0; i < g.getInventory().getSlots(); i++) {
+                    if (!g.getInventory().getStackInSlot(i).isEmpty()) continue;
+                    if (!g.getInventory().isItemValid(i, h)) continue;
+                    ItemStack j = h.copy();
+                    j.setCount(1);
+                    g.getInventory().setStackInSlot(i, j);
+                    if (!d.getAbilities().instabuild) h.shrink(1);
                     b.playSound(null, c, net.minecraft.sounds.SoundEvents.BREWING_STAND_BREW, net.minecraft.sounds.SoundSource.BLOCKS, 0.7f, 1.3f);
+                    break;
                 }
             }
             return InteractionResult.sidedSuccess(b.isClientSide);
         }
-        if (!b.isClientSide) {
-            ItemStack i = g.tryCraft();
-            if (i.isEmpty()) {
-                if (d.isShiftKeyDown()) {
-                    for (int j = g.getInventory().getSlots() - 1; j >= 0; j--) {
-                        ItemStack k = g.getInventory().extractItem(j, 64, false);
-                        if (!k.isEmpty()) { if (!d.getInventory().add(k)) d.drop(k, false); break; }
-                    }
-                } else {
-                    return InteractionResult.PASS;
-                }
-            } else {
-                if (!d.getInventory().add(i)) d.drop(i, false);
-                b.playSound(null, c, net.minecraft.sounds.SoundEvents.BREWING_STAND_BREW, net.minecraft.sounds.SoundSource.BLOCKS, 0.8f, 1.5f);
-            }
-        }
+        if (!b.isClientSide && d instanceof net.minecraft.server.level.ServerPlayer sp) com.wtz.createwinter.menu.MachineMenu.open(sp, com.wtz.createwinter.menu.MachineKind.COCKTAIL_STATION, c);
         return InteractionResult.sidedSuccess(b.isClientSide);
     }
 }

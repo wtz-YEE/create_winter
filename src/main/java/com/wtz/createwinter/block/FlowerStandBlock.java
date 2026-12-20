@@ -88,15 +88,7 @@ public class FlowerStandBlock extends BaseEntityBlock {
             }
             return InteractionResult.PASS;
         }
-        if (!b.isClientSide) {
-            for (int i = 3; i >= 0; i--) {
-                ItemStack j = g.getInventory().getStackInSlot(i);
-                if (j.isEmpty()) continue;
-                ItemStack k = g.getInventory().extractItem(i, j.getCount(), false);
-                if (!d.getInventory().add(k)) d.drop(k, false);
-                break;
-            }
-        }
+        if (!b.isClientSide && d instanceof net.minecraft.server.level.ServerPlayer sp) com.wtz.createwinter.menu.MachineMenu.open(sp, com.wtz.createwinter.menu.MachineKind.FLOWER_STAND, c);
         return InteractionResult.sidedSuccess(b.isClientSide);
     }
 }

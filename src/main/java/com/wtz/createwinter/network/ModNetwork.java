@@ -4,6 +4,7 @@ import com.wtz.createwinter.CreateWinter;
 import com.wtz.createwinter.event.ColdClientData;
 import com.wtz.createwinter.event.ExoServerEvents;
 import com.wtz.createwinter.menu.ExoskeletonMenu;
+import com.wtz.createwinter.menu.MachineActions;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
@@ -25,6 +26,7 @@ public class ModNetwork {
         CHANNEL.registerMessage(5, ToggleArms.class, ToggleArms::encode, b -> new ToggleArms(b), ToggleArms::handle);
         CHANNEL.registerMessage(6, ColdSync.class, ColdSync::encode, b -> new ColdSync(b), ColdSync::handle);
         CHANNEL.registerMessage(7, ArmUse.class, ArmUse::encode, ArmUse::decode, ArmUse::handle);
+        CHANNEL.registerMessage(8, MachineAction.class, MachineAction::encode, MachineAction::decode, MachineAction::handle);
     }
 
     public static class ColdSync {
@@ -244,6 +246,34 @@ public class ModNetwork {
             c.enqueueWork(() -> {
                 ServerPlayer d = c.getSender();
                 if (d != null) ExoServerEvents.armUse(d, a.a, a.b, a.c, a.d, a.e, a.f, a.g);
+            });
+            c.setPacketHandled(true);
+        }
+    }
+
+    public static class MachineAction {
+        public final BlockPos a;
+        public final int b;
+
+        public MachineAction(BlockPos a, int b) {
+            this.a = a;
+            this.b = b;
+        }
+
+        public static MachineAction decode(FriendlyByteBuf a) {
+            return new MachineAction(a.readBlockPos(), a.readVarInt());
+        }
+
+        public void encode(FriendlyByteBuf a) {
+            a.writeBlockPos(this.a);
+            a.writeVarInt(this.b);
+        }
+
+        public static void handle(MachineAction a, Supplier<NetworkEvent.Context> b) {
+            NetworkEvent.Context c = b.get();
+            c.enqueueWork(() -> {
+                ServerPlayer d = c.getSender();
+                if (d != null) MachineActions.handle(d, a.a, a.b);
             });
             c.setPacketHandled(true);
         }

@@ -238,6 +238,57 @@ public class ExoData {
         return a.getItem() instanceof ColdAirGunItem;
     }
 
+    public static boolean isDigger(ItemStack a) {
+        return !a.isEmpty() && (a.getItem() instanceof net.minecraft.world.item.DiggerItem || a.getItem() instanceof net.minecraft.world.item.ShearsItem);
+    }
+
+    public static boolean isMeleeWeapon(ItemStack a) {
+        return !a.isEmpty() && (a.getItem() instanceof net.minecraft.world.item.SwordItem || a.getItem() instanceof net.minecraft.world.item.AxeItem || a.getItem() instanceof net.minecraft.world.item.TridentItem);
+    }
+
+    public static boolean isWeapon(ItemStack a) {
+        return isMeleeWeapon(a) || (!a.isEmpty() && (a.getItem() instanceof net.minecraft.world.item.BowItem || a.getItem() instanceof net.minecraft.world.item.CrossbowItem || a.getItem() instanceof net.minecraft.world.item.ProjectileWeaponItem));
+    }
+
+    public static int countSameArms(ItemStack a, int b) {
+        if (!isExo(a) || b < 0 || b >= getArmCount(a)) return 0;
+        ItemStack c = getArm(a, b);
+        if (c.isEmpty() || isSpout(c)) return 0;
+        int d = 0;
+        for (int i = 0; i < getArmCount(a); i++) {
+            ItemStack e = getArm(a, i);
+            if (!e.isEmpty() && !isSpout(e) && e.getItem() == c.getItem()) d++;
+        }
+        return d;
+    }
+
+    public static int extraSameArms(ItemStack a, int b) {
+        return Math.max(0, countSameArms(a, b) - 1);
+    }
+
+    public static int countMatchingArms(ItemStack a, java.util.function.Predicate<ItemStack> b) {
+        if (!isExo(a)) return 0;
+        int c = 0;
+        for (int i = 0; i < getArmCount(a); i++) {
+            ItemStack d = getArm(a, i);
+            if (!d.isEmpty() && !isSpout(d) && b.test(d)) c++;
+        }
+        return c;
+    }
+
+    public static int maxSameWeaponArms(ItemStack a) {
+        int b = 0;
+        for (int i = 0; i < getArmCount(a); i++) {
+            ItemStack c = getArm(a, i);
+            if (isWeapon(c)) b = Math.max(b, countSameArms(a, i));
+        }
+        return b;
+    }
+
+    public static double cooldownFactor(ItemStack a, int b) {
+        return 1.0 + 0.2 * extraSameArms(a, b);
+    }
+
     public static int findArmWith(ItemStack a, java.util.function.Predicate<ItemStack> b) {
         for (int i = 0; i < getArmCount(a); i++) {
             ItemStack c = getArm(a, i);

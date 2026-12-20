@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "pattern": [
     "IGI",
-    "GFG",
+    "GPG",
     "IGI"
   ],
   "key": {
@@ -12,8 +12,8 @@
     "G": {
       "item": "minecraft:glass"
     },
-    "F": {
-      "item": "create_winter:frost_crystal"
+    "P": {
+      "item": "minecraft:packed_ice"
     }
   },
   "result": {

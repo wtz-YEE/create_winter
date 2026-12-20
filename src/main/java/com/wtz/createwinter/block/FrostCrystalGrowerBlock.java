@@ -91,17 +91,7 @@ public class FrostCrystalGrowerBlock extends BaseEntityBlock {
             }
             return InteractionResult.PASS;
         }
-        if (!b.isClientSide) {
-            ItemStack j = h.getInventory().getStackInSlot(1);
-            if (j.isEmpty()) j = h.getInventory().getStackInSlot(0);
-            if (!j.isEmpty()) {
-                ItemStack k = j.copy();
-                int l = k.isEmpty() ? 1 : 0;
-                if (h.getInventory().getStackInSlot(1).isEmpty()) h.getInventory().setStackInSlot(0, ItemStack.EMPTY);
-                else h.getInventory().setStackInSlot(1, ItemStack.EMPTY);
-                if (!d.getInventory().add(k)) d.drop(k, false);
-            }
-        }
+        if (!b.isClientSide && d instanceof net.minecraft.server.level.ServerPlayer sp) com.wtz.createwinter.menu.MachineMenu.open(sp, com.wtz.createwinter.menu.MachineKind.FROST_CRYSTAL_GROWER, c);
         return InteractionResult.sidedSuccess(b.isClientSide);
     }
 }
