@@ -228,6 +228,7 @@ public class ModBlocks {
     public static final RegistryObject<Item> COLD_AIR_GUN = b.register("cold_air_gun", () -> new ColdAirGunItem(new Item.Properties().stacksTo(1)));
     public static final RegistryObject<Item> HOVERCRAFT_ITEM = b.register("cold_air_hovercraft", () -> new HovercraftItem(new Item.Properties().stacksTo(1)));
     public static final RegistryObject<Item> ICE_BOTTLE = b.register("ice_bottle", () -> new IceBottleItem(new Item.Properties()));
+    public static final RegistryObject<Item> ICE_CUP = b.register("ice_cup", () -> new Item(new Item.Properties().stacksTo(16)));
     public static final RegistryObject<Item> FROST_CRYSTAL = b.register("frost_crystal", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> FROST_TURBINE_BLADE = b.register("frost_turbine_blade", () -> new FrostTurbineBladeItem(1, new Item.Properties()));
     public static final RegistryObject<Item> TEMPERED_TURBINE_BLADE = b.register("tempered_turbine_blade", () -> new FrostTurbineBladeItem(2, new Item.Properties()));

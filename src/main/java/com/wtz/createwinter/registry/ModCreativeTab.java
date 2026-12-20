@@ -51,6 +51,7 @@ public class ModCreativeTab {
                 o.accept(ModBlocks.COLD_AIR_GUN.get());
                 o.accept(ModBlocks.HOVERCRAFT_ITEM.get());
                 o.accept(ModBlocks.ICE_BOTTLE.get());
+                o.accept(ModBlocks.ICE_CUP.get());
                 o.accept(ModBlocks.FROST_CRYSTAL.get());
                 o.accept(ModBlocks.FROST_TURBINE_BLADE.get());
                 o.accept(ModBlocks.TEMPERED_TURBINE_BLADE.get());

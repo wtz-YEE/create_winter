@@ -28,7 +28,7 @@ public class FireStillBlockEntity extends BlockEntity implements IHaveGoggleInfo
         @Override
         public boolean isItemValid(int a, ItemStack b) {
             if (a == 0) return b.is(ModBlocks.MASH.get());
-            if (a == 1) return b.is(Items.GLASS_BOTTLE) || b.is(ModBlocks.ICE_BOTTLE.get());
+            if (a == 1) return b.is(Items.GLASS_BOTTLE) || b.is(ModBlocks.ICE_BOTTLE.get()) || b.is(ModBlocks.ICE_CUP.get());
             return false;
         }
 
@@ -73,7 +73,7 @@ public class FireStillBlockEntity extends BlockEntity implements IHaveGoggleInfo
 
     public boolean hasContainer() {
         ItemStack a = inventory.getStackInSlot(1);
-        return a.is(Items.GLASS_BOTTLE) || a.is(ModBlocks.ICE_BOTTLE.get());
+        return a.is(Items.GLASS_BOTTLE) || a.is(ModBlocks.ICE_BOTTLE.get()) || a.is(ModBlocks.ICE_CUP.get());
     }
 
     public int getTime() {
@@ -118,7 +118,7 @@ public class FireStillBlockEntity extends BlockEntity implements IHaveGoggleInfo
         ItemStack container = d.inventory.getStackInSlot(1);
         ItemStack curOut = d.inventory.getStackInSlot(2);
         net.minecraft.world.item.Item wantItem = d.isRectifying() ? ModBlocks.RECTIFIED_VODKA.get() : ModBlocks.VODKA_BOTTLE.get();
-        boolean hasContainer = container.is(Items.GLASS_BOTTLE) || container.is(ModBlocks.ICE_BOTTLE.get());
+        boolean hasContainer = container.is(Items.GLASS_BOTTLE) || container.is(ModBlocks.ICE_BOTTLE.get()) || container.is(ModBlocks.ICE_CUP.get());
         boolean i = !h.isEmpty() && h.is(ModBlocks.MASH.get()) && hasContainer && (curOut.isEmpty() || (curOut.is(wantItem) && curOut.getCount() < curOut.getMaxStackSize()));
         if (!e || !i) {
             if (d.progress != 0) {

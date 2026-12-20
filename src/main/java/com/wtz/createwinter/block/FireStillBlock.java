@@ -91,7 +91,7 @@ public class FireStillBlock extends BaseEntityBlock {
                 }
                 return InteractionResult.PASS;
             }
-            if (h.is(ModBlocks.MASH.get()) || h.is(net.minecraft.world.item.Items.GLASS_BOTTLE) || h.is(ModBlocks.ICE_BOTTLE.get())) {
+            if (h.is(ModBlocks.MASH.get()) || h.is(net.minecraft.world.item.Items.GLASS_BOTTLE) || h.is(ModBlocks.ICE_BOTTLE.get()) || h.is(ModBlocks.ICE_CUP.get())) {
                 if (!b.isClientSide) {
                     int slot = h.is(ModBlocks.MASH.get()) ? 0 : 1;
                     ItemStack cur = g.getInventory().getStackInSlot(slot);

@@ -633,7 +633,7 @@
   "gui.create_winter.machine.mode_rectify_btn": "精馏",
   "gui.create_winter.machine.mode_normal_btn": "普通",
   "gui.create_winter.machine.mode_none": "需盘管",
-  "gui.create_winter.machine.need_bottle": "需放入冰瓶或玻璃瓶",
+  "gui.create_winter.machine.need_bottle": "需放入冰杯、冰瓶或玻璃瓶",
   "gui.create_winter.machine.stir": "搅拌",
   "gui.create_winter.machine.current_glass": "当前酒杯",
   "gui.create_winter.machine.addable": "可加入材料 / 酒",
@@ -674,5 +674,7 @@
   "create_winter.jei.note.mix_bitter": "苦",
   "create_winter.jei.note.mix_smoke": "烟熏",
   "create_winter.jei.note.mix_alcohol": "酒感",
-  "item.create_winter.cold_crisper": "冷脆机"
+  "item.create_winter.cold_crisper": "冷脆机",
+  "item.create_winter.ice_cup": "冰杯",
+  "item.create_winter.ice_cup.desc": "通透的冰玻璃杯，可放入调酒台调制鸡尾酒或作为明火蒸馏容器的接酒杯"
 }

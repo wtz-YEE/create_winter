@@ -32,7 +32,7 @@ public final class CocktailMixer {
     public static boolean isBase(ItemStack a) {
         if (a.isEmpty()) return false;
         Item b = a.getItem();
-        if (b == Items.GLASS_BOTTLE || b == ModBlocks.ICE_BOTTLE.get() || b == ModBlocks.WINE_MUG.get()) return true;
+        if (b == Items.GLASS_BOTTLE || b == ModBlocks.ICE_BOTTLE.get() || b == ModBlocks.ICE_CUP.get() || b == ModBlocks.WINE_MUG.get()) return true;
         if (b instanceof VodkaBottleItem || b instanceof SpecialAlcoholItem) return true;
         if (b == ModBlocks.RECTIFIED_VODKA.get() || b == ModBlocks.CHILLED_VODKA.get() || b == ModBlocks.PREMIUM_VODKA.get()) return true;
         if (b instanceof WinterDrinkItem w) return w.getMode() == WinterDrinkItem.COCKTAIL || w.getMode() == WinterDrinkItem.TEA || w.getMode() == WinterDrinkItem.MUG;
@@ -59,6 +59,7 @@ public final class CocktailMixer {
         Item b = a.getItem();
         if (b == Items.GLASS_BOTTLE) return 0xE8F4FF;
         if (b == ModBlocks.ICE_BOTTLE.get()) return 0xBFEFFF;
+        if (b == ModBlocks.ICE_CUP.get()) return 0xD8F4FF;
         if (b == ModBlocks.WINE_MUG.get()) return 0xF0D9A0;
         if (b == ModBlocks.VODKA_BOTTLE.get()) return 0xEAF6FF;
         if (b == ModBlocks.CHILLED_VODKA.get()) return 0x9FE8FF;

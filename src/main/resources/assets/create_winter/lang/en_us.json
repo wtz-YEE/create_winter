@@ -633,7 +633,7 @@
   "gui.create_winter.machine.mode_rectify_btn": "Rectify",
   "gui.create_winter.machine.mode_normal_btn": "Normal",
   "gui.create_winter.machine.mode_none": "Need Coil",
-  "gui.create_winter.machine.need_bottle": "Put an Ice Bottle or Glass Bottle in",
+  "gui.create_winter.machine.need_bottle": "Put an Ice Cup, Ice Bottle or Glass Bottle in",
   "gui.create_winter.machine.stir": "Stir",
   "gui.create_winter.machine.current_glass": "Current Glass",
   "gui.create_winter.machine.addable": "Addable Items / Drinks",
@@ -674,5 +674,7 @@
   "create_winter.jei.note.mix_bitter": "Bitter",
   "create_winter.jei.note.mix_smoke": "Smoke",
   "create_winter.jei.note.mix_alcohol": "Spirit",
-  "item.create_winter.cold_crisper": "Cold Crisper"
+  "item.create_winter.cold_crisper": "Cold Crisper",
+  "item.create_winter.ice_cup": "Ice Cup",
+  "item.create_winter.ice_cup.desc": "A translucent ice-glass cup for mixing cocktails or collecting distilled drinks"
 }
