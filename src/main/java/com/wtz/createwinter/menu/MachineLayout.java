@@ -23,7 +23,7 @@ public class MachineLayout {
             case FROST_CRYSTAL_GROWER -> b == 0 ? 36 : 124;
             case PICKLE_BARREL -> b < 2 ? 36 + b * 18 : 116;
             case VODKA_BARREL -> 8 + b * 18;
-            case COCKTAIL_STATION -> 50 + b * 20;
+            case COCKTAIL_STATION -> 28 + b * 20;
             case REFRIGERATED_CONTAINER -> 7 + (b % 9) * 18;
             case FLOWER_STAND -> b < 3 ? 34 + b * 18 : 122;
             case COLD_AIR_TURBINE -> 36;
@@ -38,6 +38,7 @@ public class MachineLayout {
             case FERMENTING_BARREL -> 32;
             case VODKA_BARREL -> 32;
             case COCKTAIL_STATION, COLD_AIR_TURBINE -> 34;
+            case GRAIN_MILL, INFUSION_JAR -> 34;
             case FROST_CRYSTAL_GROWER, FIRE_STILL, FIREWORK_RACK -> 36;
             case PICKLE_BARREL -> 40;
             case FLOWER_STAND -> 44;
@@ -49,10 +50,11 @@ public class MachineLayout {
 
     public static boolean isOutput(MachineKind a, int b) {
         return switch (a) {
-            case FERMENTING_BARREL, FROST_CRYSTAL_GROWER, FIRE_STILL -> b == 1;
+            case FERMENTING_BARREL, FROST_CRYSTAL_GROWER, FIRE_STILL, GRAIN_MILL -> b == 1;
             case PICKLE_BARREL -> b == 2;
             case FLOWER_STAND -> b == 3;
             case FLOWER_BED -> true;
+            case INFUSION_JAR -> b == 3;
             default -> false;
         };
     }

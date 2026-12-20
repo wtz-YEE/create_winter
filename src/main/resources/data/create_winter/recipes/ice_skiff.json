@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PFP",
+    "SIS",
+    "PCP"
+  ],
+  "key": {
+    "P": {
+      "item": "create_winter:frost_alloy_plate"
+    },
+    "F": {
+      "item": "create:propeller"
+    },
+    "S": {
+      "item": "create_winter:barrel_stave"
+    },
+    "I": {
+      "item": "create_winter:insulated_fabric"
+    },
+    "C": {
+      "item": "create:copper_sheet"
+    }
+  },
+  "result": {
+    "item": "create_winter:ice_skiff",
+    "count": 1
+  }
+}

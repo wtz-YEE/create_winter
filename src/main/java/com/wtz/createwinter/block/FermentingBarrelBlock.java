@@ -62,7 +62,7 @@ public class FermentingBarrelBlock extends BaseEntityBlock {
     }
 
     public static boolean isFermentable(ItemStack a) {
-        return isPetal(a) || a.is(ModBlocks.NECTAR.get()) || a.is(Items.SUGAR) || a.is(Items.POTATO) || a.is(Items.APPLE) || a.is(Items.SWEET_BERRIES);
+        return isPetal(a) || a.is(ModBlocks.NECTAR.get()) || a.is(Items.SUGAR) || a.is(Items.POTATO) || a.is(Items.APPLE) || a.is(Items.SWEET_BERRIES) || a.is(ModBlocks.FROST_MINT.get()) || a.is(Items.COCOA_BEANS) || a.is(ModBlocks.SMOKED_SPICE.get()) || a.is(Items.HONEYCOMB) || a.is(ModBlocks.BARLEY_EAR.get());
     }
 
     @Override

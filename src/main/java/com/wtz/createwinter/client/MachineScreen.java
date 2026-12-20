@@ -16,21 +16,52 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
-    private static final int EDGE = 0xFF4C9FD3;
-    private static final int EDGE_DEEP = 0xFF2E77AC;
-    private static final int TOP = 0xFFE6F7FF;
-    private static final int BOTTOM = 0xFFB6E4FB;
-    private static final int SLOT = 0xFFE9F8FF;
-    private static final int SLOT_EDGE = 0xFF62B6E2;
-    private static final int SLOT_SHADE = 0xFFC4E9FB;
-    private static final int TEXT = 0xFF17577F;
-    private static final int TEXT_DARK = 0xFF0E5E91;
-    private static final int COLD = 0xFF8FDBFF;
-    private static final int WATER = 0xFF4A9DE0;
-    private static final int BAR = 0xFF5FB8E8;
+    private int cEdge = 0xFF4C9FD3;
+    private int cEdgeDeep = 0xFF2E77AC;
+    private int cTop = 0xFFE6F7FF;
+    private int cBottom = 0xFFB6E4FB;
+    private int cSlot = 0xFFE9F8FF;
+    private int cSlotEdge = 0xFF62B6E2;
+    private int cSlotShade = 0xFFC4E9FB;
+    private int cText = 0xFF17577F;
+    private int cTextDark = 0xFF0E5E91;
+    private int cCold = 0xFF8FDBFF;
+    private int cWater = 0xFF4A9DE0;
+    private int cBar = 0xFF5FB8E8;
+    private int cHeaderA = 0xFFC6E8FF;
+    private int cHeaderB = 0xFFE4F6FF;
+    private int cLine = 0xFF98D3EF;
+    private int cCrystal = 0xFF3E90C6;
+    private boolean warm;
+
+    private static boolean isWarm(MachineKind a) {
+        return switch (a) {
+            case FERMENTING_BARREL, FIRE_STILL, VODKA_BARREL, COCKTAIL_STATION, PICKLE_BARREL, GRAIN_MILL, INFUSION_JAR, DINING_COUNTER, FLOWER_BED, FLOWER_STAND -> true;
+            default -> false;
+        };
+    }
 
     public MachineScreen(MachineMenu a, Inventory b, Component c) {
         super(a, b, c);
+        warm = isWarm(a.kind);
+        if (warm) {
+            cEdge = 0xFFB56A2E;
+            cEdgeDeep = 0xFF7A4318;
+            cTop = 0xFFFFF1DC;
+            cBottom = 0xFFEBCB9F;
+            cSlot = 0xFFFFF6E8;
+            cSlotEdge = 0xFFC98745;
+            cSlotShade = 0xFFE3B980;
+            cText = 0xFF5A2F12;
+            cTextDark = 0xFF7A4318;
+            cCold = 0xFF8FD9FF;
+            cWater = 0xFF4A9DE0;
+            cBar = 0xFFE08A32;
+            cHeaderA = 0xFFFFE0B8;
+            cHeaderB = 0xFFFFF3DF;
+            cLine = 0xFFD79B5B;
+            cCrystal = 0xFFD07A2E;
+        }
         imageWidth = MachineLayout.WIDTH;
         imageHeight = MachineLayout.height(a.kind);
         inventoryLabelY = MachineLayout.invY(a.kind) - 11;
@@ -63,21 +94,21 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
         int g = imageWidth;
         int h = imageHeight;
         IceUi.round(a, e - 1, f + 4, g + 2, h + 1, 0x5520608F);
-        IceUi.round(a, e - 2, f - 2, g + 4, h + 4, EDGE_DEEP);
+        IceUi.round(a, e - 2, f - 2, g + 4, h + 4, cEdgeDeep);
         IceUi.round(a, e - 1, f - 1, g + 2, h + 2, 0xFFFFFFFF);
-        a.fillGradient(e, f, e + g, f + h, TOP, BOTTOM);
-        a.fillGradient(e + 1, f + 1, e + g - 1, f + 18, 0xFFC6E8FF, 0xFFE4F6FF);
-        a.fill(e + 1, f + 18, e + g - 1, f + 19, 0xFF98D3EF);
+        a.fillGradient(e, f, e + g, f + h, cTop, cBottom);
+        a.fillGradient(e + 1, f + 1, e + g - 1, f + 18, cHeaderA, cHeaderB);
+        a.fill(e + 1, f + 18, e + g - 1, f + 19, cLine);
         a.fill(e + 1, f + 19, e + g - 1, f + 20, 0x99FFFFFF);
         deco(a, e, f, g, h);
         int iy = MachineLayout.invY(menu.kind);
-        a.fill(e + 8, f + iy - 15, e + g - 8, f + iy - 14, 0xFFA6D9F1);
-        a.fill(e + 8, f + iy - 13, e + g - 8, f + iy - 12, 0xFFA6D9F1);
+        a.fill(e + 8, f + iy - 15, e + g - 8, f + iy - 14, cLine);
+        a.fill(e + 8, f + iy - 13, e + g - 8, f + iy - 12, cLine);
         a.fill(e + 8, f + iy - 14, e + g - 8, f + iy - 13, 0x99FFFFFF);
         int mx = e + g - 32;
         int my = f + 2;
-        IceUi.round(a, mx, my, 30, 26, SLOT_EDGE);
-        IceUi.round(a, mx + 1, my + 1, 28, 24, 0xFFEFFAFF);
+        IceUi.round(a, mx, my, 30, 26, cSlotEdge);
+        IceUi.round(a, mx + 1, my + 1, 28, 24, warm ? 0xFFFFF6E8 : 0xFFEFFAFF);
         a.pose().pushPose();
         a.pose().translate(e + g - 30, f + 5, 200f);
         a.pose().scale(1.3f, 1.3f, 1f);
@@ -86,42 +117,44 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
         for (Slot s : menu.slots) {
             int j = e + s.x;
             int k = f + s.y;
-            IceUi.round(a, j - 1, k - 1, 18, 18, SLOT_EDGE);
+            IceUi.round(a, j - 1, k - 1, 18, 18, cSlotEdge);
             IceUi.round(a, j, k, 16, 16, 0xFFF4FCFF);
-            a.fill(j, k, j + 16, k + 1, SLOT_SHADE);
-            a.fill(j, k, j + 1, k + 16, SLOT_SHADE);
-            a.fill(j + 1, k + 1, j + 15, k + 15, SLOT);
+            a.fill(j, k, j + 16, k + 1, cSlotShade);
+            a.fill(j, k, j + 1, k + 16, cSlotShade);
+            a.fill(j + 1, k + 1, j + 15, k + 15, cSlot);
             a.fill(j, k + 15, j + 16, k + 16, 0xFFFFFFFF);
             a.fill(j + 15, k, j + 16, k + 16, 0xFFFFFFFF);
         }
         switch (menu.kind) {
-            case FERMENTING_BARREL -> barH(a, 68, 38, 40, 7, val(0) / (float)Math.max(1, val(1)), BAR);
+            case FERMENTING_BARREL -> barH(a, 68, 38, 40, 7, val(0) / (float)Math.max(1, val(1)), cBar);
             case FROST_CRYSTAL_GROWER -> {
                 int cap = Math.max(1, val(5));
-                barH(a, 58, 22, 60, 5, val(0) / (float)cap, COLD);
-                barH(a, 58, 31, 60, 5, val(1) / (float)cap, WATER);
-                barH(a, 58, 40, 60, 5, val(3) / (float)Math.max(1, val(6)), BAR);
+                barH(a, 58, 22, 60, 5, val(0) / (float)cap, cCold);
+                barH(a, 58, 31, 60, 5, val(1) / (float)cap, cWater);
+                barH(a, 58, 40, 60, 5, val(3) / (float)Math.max(1, val(6)), cBar);
             }
-            case FIRE_STILL -> barH(a, 68, 40, 40, 7, val(0) / (float)Math.max(1, val(1)), BAR);
-            case PICKLE_BARREL -> barH(a, 76, 43, 34, 7, val(0) / (float)Math.max(1, val(1)), BAR);
-            case VODKA_BARREL -> barH(a, 8, 52, 100, 5, val(0) / (float)Math.max(1, val(1)), BAR);
-            case REFRIGERATED_CONTAINER -> barH(a, 8, 17, 60, 4, val(0) / (float)Math.max(1, val(1)), COLD);
-            case FLOWER_BED -> barH(a, 50, 60, 76, 4, val(2) >= 2 ? 1f : val(1) / 200f, BAR);
+            case FIRE_STILL -> barH(a, 68, 40, 40, 7, val(0) / (float)Math.max(1, val(1)), cBar);
+            case PICKLE_BARREL -> barH(a, 76, 43, 34, 7, val(0) / (float)Math.max(1, val(1)), cBar);
+            case VODKA_BARREL -> barH(a, 8, 52, 100, 5, val(0) / (float)Math.max(1, val(1)), cBar);
+            case GRAIN_MILL -> barH(a, 54, 42, 68, 7, val(0) / (float)Math.max(1, val(1)), cBar);
+            case INFUSION_JAR -> barH(a, 8, 54, 100, 5, val(0) / (float)Math.max(1, val(1)), cBar);
+            case REFRIGERATED_CONTAINER -> barH(a, 8, 17, 60, 4, val(0) / (float)Math.max(1, val(1)), cCold);
+            case FLOWER_BED -> barH(a, 50, 60, 76, 4, val(2) >= 2 ? 1f : val(1) / 200f, cBar);
             case FLOWER_STAND -> {
-                barH(a, 8, 18, 80, 5, val(0) / (float)Math.max(1, val(6)), COLD);
+                barH(a, 8, 18, 80, 5, val(0) / (float)Math.max(1, val(6)), cCold);
                 barH(a, 96, 18, 52, 5, val(5) > 0 ? 1f : val(3) / (float)Math.max(1, val(4)), 0xFF8FD5F7);
             }
-            case COLD_AIR_TURBINE -> barV(a, 64, 24, 12, 42, val(0) / (float)Math.max(1, val(1)), COLD);
-            case COLD_AIR_CHARGER, COLD_AIR_MAKER, STATION_COLD_AIR_PORT -> barV(a, 36, 24, 14, 44, val(0) / (float)Math.max(1, val(1)), COLD);
+            case COLD_AIR_TURBINE -> barV(a, 64, 24, 12, 42, val(0) / (float)Math.max(1, val(1)), cCold);
+            case COLD_AIR_CHARGER, COLD_AIR_MAKER, STATION_COLD_AIR_PORT -> barV(a, 36, 24, 14, 44, val(0) / (float)Math.max(1, val(1)), cCold);
             case ICE_PLACER, SNOW_MAKER -> {
-                barV(a, 34, 24, 12, 40, val(0) / (float)Math.max(1, val(2)), COLD);
-                barV(a, 52, 24, 12, 40, val(1) / (float)Math.max(1, val(2)), WATER);
+                barV(a, 34, 24, 12, 40, val(0) / (float)Math.max(1, val(2)), cCold);
+                barV(a, 52, 24, 12, 40, val(1) / (float)Math.max(1, val(2)), cWater);
             }
             case FREEZER -> {
-                barV(a, 38, 24, 14, 44, val(0) / (float)Math.max(1, val(1)), COLD);
-                barH(a, 66, 46, 94, 5, val(2) / (float)Math.max(1, val(3)), BAR);
+                barV(a, 38, 24, 14, 44, val(0) / (float)Math.max(1, val(1)), cCold);
+                barH(a, 66, 46, 94, 5, val(2) / (float)Math.max(1, val(3)), cBar);
             }
-            case DINING_COUNTER, AURORA_BEACON -> barV(a, 36, 24, 14, 44, val(0) / (float)Math.max(1, val(1)), COLD);
+            case DINING_COUNTER, AURORA_BEACON -> barV(a, 36, 24, 14, 44, val(0) / (float)Math.max(1, val(1)), cCold);
             default -> {
             }
         }
@@ -129,7 +162,7 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
             int bx = e + btn.x();
             int by = f + btn.y();
             boolean hov = c >= bx && c < bx + btn.w() && d >= by && d < by + btn.h();
-            IceUi.round(a, bx - 1, by - 1, btn.w() + 2, btn.h() + 2, hov ? 0xFF2E77AC : EDGE);
+            IceUi.round(a, bx - 1, by - 1, btn.w() + 2, btn.h() + 2, hov ? cEdgeDeep : cEdge);
             IceUi.round(a, bx, by, btn.w(), btn.h(), hov ? 0xFFD9F2FF : 0xFFF4FCFF);
             a.fill(bx + 1, by + 1, bx + btn.w() - 1, by + 2, 0x99FFFFFF);
         }
@@ -158,82 +191,84 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
 
     @Override
     protected void renderLabels(GuiGraphics a, int b, int c) {
-        IceUi.crystal(a, 8, 10, 0xFF3E90C6);
-        a.drawString(font, title, 16, 6, TEXT, false);
+        IceUi.crystal(a, 8, 10, cCrystal);
+        a.drawString(font, title, 16, 6, cText, false);
         switch (menu.kind) {
             case FERMENTING_BARREL -> {
                 int t = Math.max(1, val(1));
-                info(a, Component.translatable("gui.create_winter.machine.progress", Math.round(val(0) * 100f / t)), 68, 50, 0.68f, TEXT);
+                info(a, Component.translatable("gui.create_winter.machine.progress", Math.round(val(0) * 100f / t)), 68, 50, 0.68f, cText);
                 ItemStack in = menu.slots.get(0).getItem();
                 if (!in.isEmpty()) {
                     String fl = com.wtz.createwinter.block.FermentingBarrelBlockEntity.flavorFor(in);
-                    info(a, Component.translatable("tooltip.create_winter.vodka.flavor." + fl), 68, 59, 0.62f, TEXT_DARK);
+                    info(a, Component.translatable("tooltip.create_winter.vodka.flavor." + fl), 68, 59, 0.62f, cTextDark);
                 }
             }
             case FROST_CRYSTAL_GROWER -> {
                 int cap = Math.max(1, val(5));
                 int pm = Math.max(1, val(6));
-                info(a, Component.translatable("gui.create_winter.machine.cold", val(0), cap), 58, 48, 0.55f, TEXT);
-                info(a, Component.translatable("gui.create_winter.machine.water", val(1), cap), 58, 54, 0.55f, TEXT);
-                info(a, Component.translatable("gui.create_winter.machine.snow_progress", val(2), Math.round(val(3) * 100f / pm)), 8, 60, 0.62f, TEXT_DARK);
+                info(a, Component.translatable("gui.create_winter.machine.cold", val(0), cap), 58, 48, 0.55f, cText);
+                info(a, Component.translatable("gui.create_winter.machine.water", val(1), cap), 58, 54, 0.55f, cText);
+                info(a, Component.translatable("gui.create_winter.machine.snow_progress", val(2), Math.round(val(3) * 100f / pm)), 8, 60, 0.62f, cTextDark);
             }
             case FIRE_STILL -> {
                 int t = Math.max(1, val(1));
-                info(a, Component.translatable("gui.create_winter.machine.progress", Math.round(val(0) * 100f / t)), 68, 51, 0.65f, TEXT);
-                info(a, Component.translatable("gui.create_winter.machine.heat", Component.translatable(val(2) > 0 ? (val(3) > 0 ? "gui.create_winter.machine.strong" : "gui.create_winter.machine.normal") : "gui.create_winter.machine.none")), 8, 61, 0.62f, TEXT_DARK);
-                info(a, Component.translatable(val(4) > 0 ? "gui.create_winter.machine.coil_on" : "gui.create_winter.machine.coil_off"), 98, 61, 0.62f, TEXT_DARK);
+                info(a, Component.translatable("gui.create_winter.machine.progress", Math.round(val(0) * 100f / t)), 68, 51, 0.65f, cText);
+                info(a, Component.translatable("gui.create_winter.machine.heat", Component.translatable(val(2) > 0 ? (val(3) > 0 ? "gui.create_winter.machine.strong" : "gui.create_winter.machine.normal") : "gui.create_winter.machine.none")), 8, 61, 0.62f, cTextDark);
+                info(a, Component.translatable(val(4) > 0 ? "gui.create_winter.machine.coil_on" : "gui.create_winter.machine.coil_off"), 98, 61, 0.62f, cTextDark);
             }
-            case PICKLE_BARREL -> info(a, Component.translatable("gui.create_winter.machine.progress", Math.round(val(0) * 100f / Math.max(1, val(1)))), 76, 53, 0.65f, TEXT);
+            case PICKLE_BARREL -> info(a, Component.translatable("gui.create_winter.machine.progress", Math.round(val(0) * 100f / Math.max(1, val(1)))), 76, 53, 0.65f, cText);
+            case GRAIN_MILL -> info(a, Component.translatable("gui.create_winter.machine.progress", Math.round(val(0) * 100f / Math.max(1, val(1)))), 54, 52, 0.65f, cText);
+            case INFUSION_JAR -> info(a, Component.translatable("gui.create_winter.machine.progress", Math.round(val(0) * 100f / Math.max(1, val(1)))), 8, 62, 0.62f, cText);
             case VODKA_BARREL -> {
-                info(a, Component.translatable("gui.create_winter.machine.aging", Math.round(val(0) * 100f / Math.max(1, val(1)))), 8, 60, 0.62f, TEXT);
-                info(a, Component.translatable("gui.create_winter.machine.bottles", val(2)), 72, 60, 0.62f, TEXT);
-                info(a, Component.translatable("gui.create_winter.machine.grade", val(3)), 126, 60, 0.62f, TEXT_DARK);
+                info(a, Component.translatable("gui.create_winter.machine.aging", Math.round(val(0) * 100f / Math.max(1, val(1)))), 8, 60, 0.62f, cText);
+                info(a, Component.translatable("gui.create_winter.machine.bottles", val(2)), 72, 60, 0.62f, cText);
+                info(a, Component.translatable("gui.create_winter.machine.grade", val(3)), 126, 60, 0.62f, cTextDark);
             }
-            case REFRIGERATED_CONTAINER -> info(a, Component.translatable("gui.create_winter.machine.cold", val(0), val(1)), 72, 14, 0.55f, TEXT);
+            case REFRIGERATED_CONTAINER -> info(a, Component.translatable("gui.create_winter.machine.cold", val(0), val(1)), 72, 14, 0.55f, cText);
             case FLOWER_STAND -> {
-                info(a, Component.translatable("gui.create_winter.machine.cold", val(0), val(6)), 8, 26, 0.58f, TEXT);
-                if (val(5) > 0) info(a, Component.translatable("gui.create_winter.machine.preserved"), 8, 34, 0.62f, TEXT_DARK);
-                else info(a, Component.translatable("gui.create_winter.machine.rot", Math.round(val(1) * 100f / Math.max(1, val(2)))), 8, 34, 0.62f, TEXT);
-                info(a, Component.translatable("gui.create_winter.machine.preserve", Math.round(val(3) * 100f / Math.max(1, val(4)))), 92, 26, 0.62f, TEXT_DARK);
+                info(a, Component.translatable("gui.create_winter.machine.cold", val(0), val(6)), 8, 26, 0.58f, cText);
+                if (val(5) > 0) info(a, Component.translatable("gui.create_winter.machine.preserved"), 8, 34, 0.62f, cTextDark);
+                else info(a, Component.translatable("gui.create_winter.machine.rot", Math.round(val(1) * 100f / Math.max(1, val(2)))), 8, 34, 0.62f, cText);
+                info(a, Component.translatable("gui.create_winter.machine.preserve", Math.round(val(3) * 100f / Math.max(1, val(4)))), 92, 26, 0.62f, cTextDark);
             }
             case COLD_AIR_TURBINE -> {
-                info(a, Component.translatable("gui.create_winter.machine.cold", val(0), val(1)), 84, 24, 0.6f, TEXT);
-                info(a, Component.translatable("gui.create_winter.machine.turbine_tier", val(2), val(3)), 84, 35, 0.6f, TEXT);
-                info(a, Component.translatable("gui.create_winter.machine.turbine_out", String.format("%.1f", val(4) / 100f), val(5)), 84, 46, 0.58f, TEXT_DARK);
+                info(a, Component.translatable("gui.create_winter.machine.cold", val(0), val(1)), 84, 24, 0.6f, cText);
+                info(a, Component.translatable("gui.create_winter.machine.turbine_tier", val(2), val(3)), 84, 35, 0.6f, cText);
+                info(a, Component.translatable("gui.create_winter.machine.turbine_out", String.format("%.1f", val(4) / 100f), val(5)), 84, 46, 0.58f, cTextDark);
             }
-            case COLD_AIR_CHARGER, STATION_COLD_AIR_PORT -> info(a, Component.translatable("gui.create_winter.machine.cold", val(0), val(1)), 64, 28, 0.68f, TEXT);
-            case COLD_AIR_MAKER -> info(a, Component.translatable("gui.create_winter.machine.cold", val(0), val(1)), 64, 28, 0.68f, TEXT);
+            case COLD_AIR_CHARGER, STATION_COLD_AIR_PORT -> info(a, Component.translatable("gui.create_winter.machine.cold", val(0), val(1)), 64, 28, 0.68f, cText);
+            case COLD_AIR_MAKER -> info(a, Component.translatable("gui.create_winter.machine.cold", val(0), val(1)), 64, 28, 0.68f, cText);
             case DINING_COUNTER -> {
-                info(a, Component.translatable("gui.create_winter.machine.cold", val(0), val(1)), 64, 28, 0.68f, TEXT);
-                info(a, Component.translatable("gui.create_winter.machine.dining", val(0) / Math.max(1, val(2))), 64, 39, 0.65f, TEXT_DARK);
+                info(a, Component.translatable("gui.create_winter.machine.cold", val(0), val(1)), 64, 28, 0.68f, cText);
+                info(a, Component.translatable("gui.create_winter.machine.dining", val(0) / Math.max(1, val(2))), 64, 39, 0.65f, cTextDark);
             }
             case ICE_PLACER -> {
-                info(a, Component.translatable("gui.create_winter.machine.cold", val(0), val(2)), 72, 24, 0.6f, TEXT);
-                info(a, Component.translatable("gui.create_winter.machine.water", val(1), val(2)), 72, 33, 0.6f, TEXT);
-                info(a, Component.translatable("gui.create_winter.machine.width", val(3)), 72, 42, 0.65f, TEXT_DARK);
-                info(a, Component.translatable("gui.create_winter.machine.status", Component.translatable(val(4) > 0 ? "gui.create_winter.machine.working" : "gui.create_winter.machine.idle")), 72, 51, 0.62f, TEXT_DARK);
+                info(a, Component.translatable("gui.create_winter.machine.cold", val(0), val(2)), 72, 24, 0.6f, cText);
+                info(a, Component.translatable("gui.create_winter.machine.water", val(1), val(2)), 72, 33, 0.6f, cText);
+                info(a, Component.translatable("gui.create_winter.machine.width", val(3)), 72, 42, 0.65f, cTextDark);
+                info(a, Component.translatable("gui.create_winter.machine.status", Component.translatable(val(4) > 0 ? "gui.create_winter.machine.working" : "gui.create_winter.machine.idle")), 72, 51, 0.62f, cTextDark);
             }
             case SNOW_MAKER -> {
-                info(a, Component.translatable("gui.create_winter.machine.cold", val(0), val(2)), 72, 22, 0.6f, TEXT);
-                info(a, Component.translatable("gui.create_winter.machine.water", val(1), val(2)), 72, 31, 0.6f, TEXT);
-                info(a, Component.translatable("gui.create_winter.machine.width", val(3)), 72, 40, 0.65f, TEXT);
-                info(a, Component.translatable("gui.create_winter.machine.mode", Component.translatable(val(4) > 0 ? "message.create_winter.snow_maker.powder" : "message.create_winter.snow_maker.layer")), 72, 48, 0.62f, TEXT_DARK);
+                info(a, Component.translatable("gui.create_winter.machine.cold", val(0), val(2)), 72, 22, 0.6f, cText);
+                info(a, Component.translatable("gui.create_winter.machine.water", val(1), val(2)), 72, 31, 0.6f, cText);
+                info(a, Component.translatable("gui.create_winter.machine.width", val(3)), 72, 40, 0.65f, cText);
+                info(a, Component.translatable("gui.create_winter.machine.mode", Component.translatable(val(4) > 0 ? "message.create_winter.snow_maker.powder" : "message.create_winter.snow_maker.layer")), 72, 48, 0.62f, cTextDark);
             }
             case FREEZER -> {
-                info(a, Component.translatable("gui.create_winter.machine.cold", val(0), val(1)), 66, 24, 0.66f, TEXT);
-                info(a, Component.translatable("gui.create_winter.machine.status", Component.translatable(val(4) > 0 ? "gui.create_winter.machine.working" : "gui.create_winter.machine.idle")), 66, 34, 0.66f, TEXT_DARK);
-                info(a, Component.translatable("gui.create_winter.machine.progress", Math.round(val(2) * 100f / Math.max(1, val(3)))), 66, 55, 0.68f, TEXT);
+                info(a, Component.translatable("gui.create_winter.machine.cold", val(0), val(1)), 66, 24, 0.66f, cText);
+                info(a, Component.translatable("gui.create_winter.machine.status", Component.translatable(val(4) > 0 ? "gui.create_winter.machine.working" : "gui.create_winter.machine.idle")), 66, 34, 0.66f, cTextDark);
+                info(a, Component.translatable("gui.create_winter.machine.progress", Math.round(val(2) * 100f / Math.max(1, val(3)))), 66, 55, 0.68f, cText);
             }
-            case FIREWORK_RACK -> info(a, Component.translatable("gui.create_winter.machine.rack", val(0)), 8, 59, 0.68f, TEXT);
+            case FIREWORK_RACK -> info(a, Component.translatable("gui.create_winter.machine.rack", val(0)), 8, 59, 0.68f, cText);
             case AURORA_BEACON -> {
-                info(a, Component.translatable("gui.create_winter.machine.cold", val(0), val(1)), 68, 28, 0.68f, TEXT);
+                info(a, Component.translatable("gui.create_winter.machine.cold", val(0), val(1)), 68, 28, 0.68f, cText);
                 BlockState s = Minecraft.getInstance().level == null ? null : Minecraft.getInstance().level.getBlockState(menu.pos);
                 int t = s != null && s.hasProperty(AuroraBeaconBlock.TIER) ? s.getValue(AuroraBeaconBlock.TIER) : 0;
-                info(a, Component.translatable("gui.create_winter.machine.tier", t), 68, 40, 0.68f, TEXT_DARK);
+                info(a, Component.translatable("gui.create_winter.machine.tier", t), 68, 40, 0.68f, cTextDark);
             }
             case FLOWER_BED -> {
-                info(a, Component.translatable("gui.create_winter.machine.planted", val(0), 4), 8, 24, 0.65f, TEXT);
-                info(a, Component.translatable("gui.create_winter.machine.progress", val(2) >= 2 ? 100 : Math.round(val(1) * 100f / 200f)), 8, 34, 0.65f, TEXT_DARK);
+                info(a, Component.translatable("gui.create_winter.machine.planted", val(0), 4), 8, 24, 0.65f, cText);
+                info(a, Component.translatable("gui.create_winter.machine.progress", val(2) >= 2 ? 100 : Math.round(val(1) * 100f / 200f)), 8, 34, 0.65f, cTextDark);
             }
             default -> {
             }
@@ -241,14 +276,14 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
         for (MachineLayout.Btn btn : MachineLayout.buttons(menu.kind)) {
             Component t = Component.translatable(btn.key());
             int w = font.width(t);
-            a.drawString(font, t, btn.x() + (btn.w() - w) / 2, btn.y() + (btn.h() - 8) / 2, TEXT, false);
+            a.drawString(font, t, btn.x() + (btn.w() - w) / 2, btn.y() + (btn.h() - 8) / 2, cText, false);
         }
-        a.drawString(font, Component.translatable("container.inventory"), 8, inventoryLabelY, TEXT, false);
+        a.drawString(font, Component.translatable("container.inventory"), 8, inventoryLabelY, cText, false);
     }
 
-    private static void deco(GuiGraphics a, int e, int f, int g, int h) {
-        int i = EDGE;
-        int j = 0xFF9BD8F4;
+    private void deco(GuiGraphics a, int e, int f, int g, int h) {
+        int i = cEdge;
+        int j = warm ? 0xFFE7B77A : 0xFF9BD8F4;
         int k = e - 7;
         int l = f - 7;
         int m = e + g + 7;
@@ -269,6 +304,6 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
         a.fill(m - 1, n - 8, m, n, i);
         a.fill(m - 6, n - 2, m - 2, n - 1, j);
         a.fill(m - 2, n - 6, m - 1, n - 2, j);
-        IceUi.crystal(a, e + g / 2, f - 4, 0xFF7BC5EB);
+        IceUi.crystal(a, e + g / 2, f - 4, warm ? 0xFFD98A3C : 0xFF7BC5EB);
     }
 }

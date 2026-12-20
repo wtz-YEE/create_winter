@@ -13,7 +13,7 @@ public enum MachineKind {
     FIRE_STILL("fire_still", 2, () -> ModBlocks.FIRE_STILL.get()),
     PICKLE_BARREL("pickle_barrel", 3, () -> ModBlocks.PICKLE_BARREL.get()),
     VODKA_BARREL("vodka_barrel", 9, () -> ModBlocks.VODKA_BARREL.get()),
-    COCKTAIL_STATION("cocktail_station", 4, () -> ModBlocks.COCKTAIL_STATION.get()),
+    COCKTAIL_STATION("cocktail_station", 6, () -> ModBlocks.COCKTAIL_STATION.get()),
     REFRIGERATED_CONTAINER("refrigerated_container", 27, () -> ModBlocks.REFRIGERATED_CONTAINER.get()),
     FLOWER_STAND("flower_stand", 4, () -> ModBlocks.FLOWER_STAND.get()),
     COLD_AIR_TURBINE("cold_air_turbine", 1, () -> ModBlocks.COLD_AIR_TURBINE.get()),
@@ -26,7 +26,9 @@ public enum MachineKind {
     FIREWORK_RACK("firework_rack", 6, () -> ModBlocks.FIREWORK_RACK.get()),
     DINING_COUNTER("dining_counter", 0, () -> ModBlocks.DINING_COUNTER.get()),
     AURORA_BEACON("aurora_beacon", 0, () -> ModBlocks.AURORA_BEACON.get()),
-    FLOWER_BED("flower_bed", 3, () -> ModBlocks.FLOWER_BED.get());
+    FLOWER_BED("flower_bed", 3, () -> ModBlocks.FLOWER_BED.get()),
+    GRAIN_MILL("grain_mill", 2, () -> ModBlocks.GRAIN_MILL.get()),
+    INFUSION_JAR("infusion_jar", 4, () -> ModBlocks.INFUSION_JAR.get());
 
     private final String id;
     public final int slots;

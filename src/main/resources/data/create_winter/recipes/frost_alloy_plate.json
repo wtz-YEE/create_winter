@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:iron_ingot"
+    },
+    {
+      "item": "minecraft:copper_ingot"
+    },
+    {
+      "item": "create_winter:frost_crystal"
+    }
+  ],
+  "result": {
+    "item": "create_winter:frost_alloy_plate",
+    "count": 2
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "IHI",
+    "FCF",
+    "PBP"
+  ],
+  "key": {
+    "I": {
+      "item": "create_winter:insulated_fabric"
+    },
+    "H": {
+      "item": "create_winter:iron_hoop"
+    },
+    "F": {
+      "item": "create_winter:frost_alloy_plate"
+    },
+    "C": {
+      "item": "minecraft:chest"
+    },
+    "P": {
+      "item": "create_winter:barrel_stave"
+    },
+    "B": {
+      "item": "create_winter:glacier_core"
+    }
+  },
+  "result": {
+    "item": "create_winter:snow_crawler",
+    "count": 1
+  }
+}

@@ -63,6 +63,11 @@ public class FermentingBarrelBlockEntity extends BlockEntity implements IHaveGog
         if (a.is(ModBlocks.NECTAR.get()) || FermentingBarrelBlock.isPetal(a)) return "flower";
         if (a.is(Items.SWEET_BERRIES)) return "berry";
         if (a.is(Items.APPLE)) return "apple";
+        if (a.is(ModBlocks.FROST_MINT.get())) return "mint";
+        if (a.is(Items.COCOA_BEANS)) return "coffee";
+        if (a.is(ModBlocks.SMOKED_SPICE.get())) return "smoke";
+        if (a.is(Items.HONEYCOMB)) return "honey";
+        if (a.is(ModBlocks.BARLEY_EAR.get())) return "malt";
         return "plain";
     }
 

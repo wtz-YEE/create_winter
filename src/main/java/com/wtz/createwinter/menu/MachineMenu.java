@@ -12,6 +12,8 @@ import com.wtz.createwinter.block.FlowerBedBlockEntity;
 import com.wtz.createwinter.block.FlowerStandBlockEntity;
 import com.wtz.createwinter.block.FreezerBlockEntity;
 import com.wtz.createwinter.block.FrostCrystalGrowerBlockEntity;
+import com.wtz.createwinter.block.GrainMillBlockEntity;
+import com.wtz.createwinter.block.InfusionJarBlockEntity;
 import com.wtz.createwinter.block.IcePlacerBlockEntity;
 import com.wtz.createwinter.block.PickleBarrelBlockEntity;
 import com.wtz.createwinter.block.RefrigeratedContainerBlockEntity;
@@ -91,6 +93,8 @@ public class MachineMenu extends AbstractContainerMenu {
             case COLD_AIR_TURBINE -> a instanceof ColdAirTurbineBlockEntity e ? e.getInventory() : null;
             case FIREWORK_RACK -> a instanceof FireworkRackBlockEntity e ? e.getInventory() : null;
             case FLOWER_BED -> a instanceof FlowerBedBlockEntity e ? e.getOut() : null;
+            case GRAIN_MILL -> a instanceof GrainMillBlockEntity e ? e.getInventory() : null;
+            case INFUSION_JAR -> a instanceof InfusionJarBlockEntity e ? e.getInventory() : null;
             default -> null;
         };
     }
@@ -249,6 +253,18 @@ public class MachineMenu extends AbstractContainerMenu {
                     data.set(0, e.getPlanted());
                     data.set(1, e.getGrowth());
                     data.set(2, e.getBlockState().hasProperty(com.wtz.createwinter.block.FlowerBedBlock.AGE) ? e.getBlockState().getValue(com.wtz.createwinter.block.FlowerBedBlock.AGE) : 0);
+                }
+            }
+            case GRAIN_MILL -> {
+                if (be instanceof GrainMillBlockEntity e) {
+                    data.set(0, e.getProgress());
+                    data.set(1, e.getTotal());
+                }
+            }
+            case INFUSION_JAR -> {
+                if (be instanceof InfusionJarBlockEntity e) {
+                    data.set(0, e.getProgress());
+                    data.set(1, e.getTotal());
                 }
             }
             default -> {

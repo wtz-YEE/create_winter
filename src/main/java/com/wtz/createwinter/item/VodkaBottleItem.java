@@ -93,6 +93,8 @@ public class VodkaBottleItem extends Item {
         if ("flower".equals(c)) f = (int) (f * 1.6f);
         if ("berry".equals(c)) g = (int) (g * 1.6f);
         if ("apple".equals(c)) h += 100;
+        flavorFx(a, c, e);
+        flavorFx(a, c2, e);
         if (b == CHILLED) {
             f = 1200 + e;
             g = 1200 + d * 100;
@@ -117,6 +119,30 @@ public class VodkaBottleItem extends Item {
         if (b == PREMIUM) a.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 200, 0));
         if (b == RECTIFIED) a.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 400, 0));
         addDrunkLoad(a, d);
+    }
+
+    private static void flavorFx(Player a, String b, int c) {
+        switch (b) {
+            case "mint" -> {
+                a.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 600 + c, 0));
+                a.addEffect(new MobEffectInstance(MobEffects.JUMP, 400 + c, 0));
+            }
+            case "coffee" -> {
+                a.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 800 + c, 0));
+                a.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 600 + c, 0));
+            }
+            case "honey" -> {
+                a.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 120 + c, 0));
+                a.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 600 + c, 0));
+            }
+            case "malt" -> a.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 600 + c, 0));
+            case "smoke" -> {
+                a.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 400 + c, 0));
+                a.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 200 + c, 0));
+            }
+            default -> {
+            }
+        }
     }
 
     @Override

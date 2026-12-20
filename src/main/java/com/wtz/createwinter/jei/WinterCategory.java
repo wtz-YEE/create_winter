@@ -46,7 +46,7 @@ public class WinterCategory implements IRecipeCategory<WinterRecipe> {
 
     @Override
     public int getWidth() {
-        return 132;
+        return 168;
     }
 
     @Override
@@ -60,14 +60,16 @@ public class WinterCategory implements IRecipeCategory<WinterRecipe> {
         for (int i = 0; i < d.size(); i++) {
             a.addSlot(RecipeIngredientRole.INPUT, 6 + i * 19, 12).addItemStacks(d.get(i)).setStandardSlotBackground();
         }
-        var e = a.addSlot(RecipeIngredientRole.OUTPUT, 102, 12).addItemStack(b.output()).setOutputSlotBackground();
+        int ox = 6 + Math.max(1, d.size()) * 19 + 8;
+        var e = a.addSlot(RecipeIngredientRole.OUTPUT, ox, 12).addItemStack(b.output()).setOutputSlotBackground();
         String f = b.note();
         if (f != null && !f.isEmpty()) e.addRichTooltipCallback((g, h) -> h.add(Component.translatable(f)));
     }
 
     @Override
     public void draw(WinterRecipe a, IRecipeSlotsView b, GuiGraphics c, double d, double e) {
-        arrow.draw(c, 81, 12);
+        int ox = 6 + Math.max(1, a.inputs().size()) * 19 + 8;
+        arrow.draw(c, ox - 21, 12);
         Component f = a.time() <= 0 ? Component.translatable("create_winter.jei.instant") : Component.translatable("create_winter.jei.time", a.time());
         c.drawString(Minecraft.getInstance().font, f, 6, 34, 0x808080, false);
     }

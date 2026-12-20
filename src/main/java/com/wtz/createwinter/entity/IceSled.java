@@ -146,13 +146,17 @@ public class IceSled extends ColdAirHovercraft {
         return super.interact(a, b);
     }
 
+    protected ItemStack dropStack() {
+        return new ItemStack(ModBlocks.ICE_SLED.get());
+    }
+
     @Override
     public boolean hurt(DamageSource a, float b) {
         if (level().isClientSide || isInvulnerableTo(a)) return false;
         if (b <= 0 || !getPassengers().isEmpty()) return false;
         if (!(a.getEntity() instanceof Player)) return false;
         discard();
-        Block.popResource(level(), blockPosition(), new ItemStack(ModBlocks.ICE_SLED.get()));
+        Block.popResource(level(), blockPosition(), dropStack());
         if (hasChest()) Block.popResource(level(), blockPosition(), new ItemStack(Items.CHEST));
         for (ItemStack c : cargo) {
             if (!c.isEmpty()) Block.popResource(level(), blockPosition(), c);

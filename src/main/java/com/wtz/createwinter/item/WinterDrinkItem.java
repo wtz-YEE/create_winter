@@ -105,9 +105,66 @@ public class WinterDrinkItem extends Item {
                     b.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 400, 1));
                     b.addEffect(new MobEffectInstance(ModEffects.FRAGRANCE.get(), 1200, 0));
                 } else {
-                    b.addEffect(new MobEffectInstance(ModEffects.COLD_RESIST.get(), 1800, 0));
-                    b.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 1200, 1));
-                    b.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 900, 0));
+                    switch (kind) {
+                        case 2 -> {
+                            b.addEffect(new MobEffectInstance(ModEffects.COLD_RESIST.get(), 1800, 0));
+                            b.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 1200, 1));
+                            b.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 900, 0));
+                        }
+                        case 3 -> {
+                            b.addEffect(new MobEffectInstance(ModEffects.COLD_RESIST.get(), 2400, 1));
+                            b.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 1200, 0));
+                            b.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 2000, 0));
+                        }
+                        case 4 -> {
+                            b.addEffect(new MobEffectInstance(ModEffects.WARMTH.get(), 2400, 1));
+                            b.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 1600, 0));
+                            b.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 1200, 1));
+                        }
+                        case 5 -> {
+                            b.addEffect(new MobEffectInstance(ModEffects.WARMTH.get(), 1800, 0));
+                            b.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 300, 1));
+                            b.addEffect(new MobEffectInstance(MobEffects.SATURATION, 200, 0));
+                        }
+                        case 6 -> {
+                            b.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 1800, 1));
+                            b.addEffect(new MobEffectInstance(MobEffects.JUMP, 1200, 1));
+                            b.addEffect(new MobEffectInstance(ModEffects.COLD_RESIST.get(), 1800, 0));
+                        }
+                        case 7 -> {
+                            b.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 2400, 1));
+                            b.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 2400, 0));
+                            b.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 1600, 0));
+                        }
+                        case 8 -> {
+                            b.addEffect(new MobEffectInstance(ModEffects.COLD_RESIST.get(), 2000, 0));
+                            b.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 1600, 1));
+                            b.addEffect(new MobEffectInstance(MobEffects.HEAL, 1, 1));
+                        }
+                        case 9 -> {
+                            b.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 500, 1));
+                            b.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 1000, 0));
+                            b.addEffect(new MobEffectInstance(ModEffects.WARMTH.get(), 2000, 0));
+                        }
+                        case 10 -> {
+                            b.addEffect(new MobEffectInstance(ModEffects.COLD_RESIST.get(), 3000, 2));
+                            b.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 1200, 1));
+                            b.addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING, 1600, 0));
+                        }
+                        case 11 -> {
+                            b.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 2400, 2));
+                            b.addEffect(new MobEffectInstance(ModEffects.FRAGRANCE.get(), 2400, 0));
+                            b.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 1600, 0));
+                        }
+                        case 12 -> {
+                            b.addEffect(new MobEffectInstance(ModEffects.WARMTH.get(), 2600, 1));
+                            b.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 1800, 0));
+                            b.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 1400, 1));
+                            b.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 800, 0));
+                        }
+                        default -> {
+                        }
+                    }
                 }
                 b.addEffect(new MobEffectInstance(ModEffects.DRUNK.get(), 100, 0));
                 a.playSound(null, b.getX(), b.getY(), b.getZ(), SoundEvents.GENERIC_DRINK, SoundSource.PLAYERS, 0.9f, 1.3f);

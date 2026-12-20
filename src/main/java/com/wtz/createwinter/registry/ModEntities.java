@@ -40,6 +40,30 @@ public class ModEntities {
                     .clientTrackingRange(10)
                     .build("create_winter:ice_sled"));
 
+    public static final RegistryObject<EntityType<com.wtz.createwinter.entity.IceSkiff>> ICE_SKIFF = A.register("ice_skiff",
+            () -> EntityType.Builder.<com.wtz.createwinter.entity.IceSkiff>of(com.wtz.createwinter.entity.IceSkiff::new, MobCategory.MISC)
+                    .sized(1.5f, 0.55f)
+                    .clientTrackingRange(10)
+                    .build("create_winter:ice_skiff"));
+
+    public static final RegistryObject<EntityType<com.wtz.createwinter.entity.SnowCrawler>> SNOW_CRAWLER = A.register("snow_crawler",
+            () -> EntityType.Builder.<com.wtz.createwinter.entity.SnowCrawler>of(com.wtz.createwinter.entity.SnowCrawler::new, MobCategory.MISC)
+                    .sized(1.8f, 1.0f)
+                    .clientTrackingRange(10)
+                    .build("create_winter:snow_crawler"));
+
+    public static final RegistryObject<EntityType<com.wtz.createwinter.entity.GlacierDrill>> GLACIER_DRILL = A.register("glacier_drill",
+            () -> EntityType.Builder.<com.wtz.createwinter.entity.GlacierDrill>of(com.wtz.createwinter.entity.GlacierDrill::new, MobCategory.MISC)
+                    .sized(1.7f, 0.9f)
+                    .clientTrackingRange(10)
+                    .build("create_winter:glacier_drill"));
+
+    public static final RegistryObject<EntityType<com.wtz.createwinter.entity.AuroraGlider>> AURORA_GLIDER = A.register("aurora_glider",
+            () -> EntityType.Builder.<com.wtz.createwinter.entity.AuroraGlider>of(com.wtz.createwinter.entity.AuroraGlider::new, MobCategory.MISC)
+                    .sized(2.4f, 0.5f)
+                    .clientTrackingRange(12)
+                    .build("create_winter:aurora_glider"));
+
     public static void register(IEventBus a) {
         A.register(a);
     }

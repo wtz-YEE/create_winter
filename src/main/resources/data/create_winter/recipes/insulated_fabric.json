@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:white_wool"
+    },
+    {
+      "item": "minecraft:string"
+    },
+    {
+      "item": "minecraft:string"
+    },
+    {
+      "item": "create_winter:frost_petal"
+    }
+  ],
+  "result": {
+    "item": "create_winter:insulated_fabric",
+    "count": 2
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " C ",
+    "CFC",
+    " C "
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:copper_ingot"
+    },
+    "F": {
+      "item": "create_winter:glacier_core"
+    }
+  },
+  "result": {
+    "item": "create_winter:ice_battery",
+    "count": 1
+  }
+}

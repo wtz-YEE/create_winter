@@ -128,6 +128,11 @@ public class VodkaBarrelBlock extends BaseEntityBlock {
         if (a.is(Items.APPLE)) return "apple";
         if (a.is(ModBlocks.FROST_PETAL.get())) return "frost";
         if (a.is(ModBlocks.FLAME_PETAL.get())) return "flame";
+        if (a.is(ModBlocks.FROST_MINT.get())) return "mint";
+        if (a.is(Items.COCOA_BEANS)) return "coffee";
+        if (a.is(ModBlocks.SMOKED_SPICE.get())) return "smoke";
+        if (a.is(Items.HONEYCOMB)) return "honey";
+        if (a.is(ModBlocks.BARLEY_EAR.get())) return "malt";
         for (var b : ModBlocks.PETALS) if (a.is(b.get())) return "flower";
         return null;
     }
