@@ -11,7 +11,7 @@ import java.util.List;
 
 public class ExoModuleItem extends Item {
     public enum ModuleType {
-        STORAGE, EFFICIENCY, CAPACITY, REINFORCE, PUMP, MOBILITY, JET, FLUID_TANK, AUTO_CHARGE, PICKUP, INSULATION, FLASK, EXPEDITION, COLD_CHAIN
+        STORAGE, EFFICIENCY, CAPACITY, REINFORCE, PUMP, MOBILITY, JET, FLUID_TANK, AUTO_CHARGE, PICKUP, INSULATION, FLASK, EXPEDITION, COLD_CHAIN, PORTABLE_TOOL, AUTO_ATTACK, INJECTION
     }
 
     private final ModuleType type;
@@ -42,7 +42,13 @@ public class ExoModuleItem extends Item {
             case FLASK -> "module.create_winter.flask.desc";
             case EXPEDITION -> "module.create_winter.expedition.desc";
             case COLD_CHAIN -> "module.create_winter.cold_chain.desc";
+            case PORTABLE_TOOL -> "module.create_winter.portable_tool.desc";
+            case AUTO_ATTACK -> "module.create_winter.auto_attack.desc";
+            case INJECTION -> "module.create_winter.injection.desc";
         };
         c.add(Component.translatable(e).withStyle(ChatFormatting.GRAY));
+        if (type == ModuleType.PORTABLE_TOOL) {
+            c.add(Component.translatable("module.create_winter.portable_tool.desc2").withStyle(ChatFormatting.DARK_AQUA));
+        }
     }
 }

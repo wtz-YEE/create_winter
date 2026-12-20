@@ -56,6 +56,7 @@ public class ExoClientEvents {
     public static void onOverlay(RegisterGuiOverlaysEvent a) {
         a.registerAboveAll("exo_hud", ExoClientEvents::render);
         a.registerAboveAll("train_goggles_hud", (g, h, i, j, k) -> TrainCrewGogglesHud.render(h, i));
+        a.registerAboveAll("cold_hud", ColdHud::render);
     }
 
     @SubscribeEvent
@@ -95,12 +96,8 @@ public class ExoClientEvents {
         Component i = Component.translatable("hud.create_winter.exo.status", Component.translatable("hud.create_winter.exo.tier." + h.getName()), ExoData.getColdAir(g), ExoData.getCapacity(g), ExoData.getConsumption(g));
         status(b, f, i, ExoData.getColdAir(g), ExoData.getCapacity(g));
         if (!f.player.getMainHandItem().isEmpty()) return;
-        if (!(f.hitResult instanceof BlockHitResult j) || j.getType() != HitResult.Type.BLOCK) return;
-        BlockPos k = j.getBlockPos();
-        BlockState l = f.level.getBlockState(k);
-        if (l.isAir() || l.getDestroySpeed(f.level, k) < 0) return;
-        boolean m = f.options.keyShift.isDown();
-        List<Integer> n = ExoArmActions.hudCandidates(f.player, g, k, l, m);
+        List<Integer> n = new ArrayList<>();
+        for (int o = 0; o < ExoData.getArmCount(g); o++) n.add(o);
         if (!n.isEmpty()) drawCarousel(b, f, g, n, d, e);
     }
 

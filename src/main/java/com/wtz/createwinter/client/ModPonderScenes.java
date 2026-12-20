@@ -169,7 +169,7 @@ public class ModPonderScenes {
 
         a.overlay().showControls(b.vector().of(2.5, 2.25, 2.5), Pointing.DOWN, 50).withItem(new ItemStack(ModBlocks.MODULE_JET.get()));
         a.idle(10);
-        a.overlay().showText(100).text("Jet boosts you upward while holding Jump in the air. Fluid Tank adds 1000 mB to each arm, Auto Charge pulls Cold Air from nearby stations, and Pickup gathers dropped items.").pointAt(b.vector().of(2.5, 2.25, 2.5)).placeNearTarget();
+        a.overlay().showText(100).text("Jet boosts you upward while holding Jump in the air. Fluid Tank adds 1000 mB to each arm, Auto Charge pulls Cold Air from nearby stations, and Pickup gathers dropped items. Auto Attack lets arms use weapons on nearby enemies, with bows and crossbows drawing arrows from Storage; Injection consumes 100 mB from a selected potion-filled Spout to grant the effect for 60 seconds.").pointAt(b.vector().of(2.5, 2.25, 2.5)).placeNearTarget();
         a.idle(90);
     }
 

@@ -1,6 +1,7 @@
 package com.wtz.createwinter.block;
 
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
+import com.wtz.createwinter.WinterConfig;
 import com.wtz.createwinter.registry.ModBlocks;
 import com.wtz.createwinter.registry.ModFluids;
 import net.minecraft.ChatFormatting;
@@ -22,10 +23,22 @@ import net.minecraftforge.fluids.capability.templates.FluidTank;
 import javax.annotation.Nullable;
 import java.util.List;
 
-public class ColdAirMakerBlockEntity extends KineticBlockEntity {
+public class ColdAirMakerBlockEntity extends KineticBlockEntity implements ColdEmitter {
     public static final int CAPACITY = 1000;
     private int timer;
+    private float prod;
     private boolean active;
+
+    @Override
+    public int getColdRange() {
+        return 5;
+    }
+
+    @Override
+    public float getColdStrength() {
+        if (active) return 0.45f;
+        return getColdAir() > 0 ? 0.25f : 0f;
+    }
     private final Tank tank = new Tank();
     private LazyOptional<IFluidHandler> cap = LazyOptional.of(() -> tank);
 
@@ -119,23 +132,31 @@ public class ColdAirMakerBlockEntity extends KineticBlockEntity {
         }
         if (!now) {
             timer = 0;
+            prod = 0f;
+            return;
+        }
+        if (tank.getFluidAmount() >= tank.getCapacity()) {
+            timer = 0;
+            prod = 0f;
             return;
         }
         timer++;
-        if (timer >= 10) {
+        float f = Math.abs(getSpeed()) / 32f;
+        prod += stage * 50f * WinterConfig.MAKER_OUTPUT_MULTIPLIER.get().floatValue() * f / 20f;
+        if (timer >= 5 && prod >= 1f) {
             timer = 0;
-            if (tank.getFluidAmount() < CAPACITY) {
-                tank.add(stage * 25);
-                if (level instanceof ServerLevel a) {
-                    a.sendParticles(ParticleTypes.SNOWFLAKE, worldPosition.getX() + 0.5, worldPosition.getY() + 1.05, worldPosition.getZ() + 0.5, 2, 0.3, 0.1, 0.3, 0.01);
-                }
+            int g = (int) prod;
+            prod -= g;
+            tank.add(g);
+            if (level instanceof ServerLevel a) {
+                a.sendParticles(ParticleTypes.SNOWFLAKE, worldPosition.getX() + 0.5, worldPosition.getY() + 1.05, worldPosition.getZ() + 0.5, 2, 0.3, 0.1, 0.3, 0.01);
             }
         }
     }
 
     @Override
     public float calculateStressApplied() {
-        lastStressApplied = 4.0f;
+        lastStressApplied = WinterConfig.MAKER_STRESS_IMPACT.get().floatValue();
         return lastStressApplied;
     }
 
@@ -157,6 +178,7 @@ public class ColdAirMakerBlockEntity extends KineticBlockEntity {
         tank.writeToNBT(c);
         a.put("Tank", c);
         a.putBoolean("Active", active);
+        a.putFloat("Prod", prod);
     }
 
     @Override
@@ -164,6 +186,7 @@ public class ColdAirMakerBlockEntity extends KineticBlockEntity {
         super.read(a, b);
         if (a.contains("Tank")) tank.readFromNBT(a.getCompound("Tank"));
         active = a.getBoolean("Active");
+        prod = a.getFloat("Prod");
     }
 
     @Override

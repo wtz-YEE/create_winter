@@ -82,6 +82,8 @@ public class ExoskeletonMenu extends AbstractContainerMenu {
     public static boolean isArmItem(ItemStack a) {
         if (a.isEmpty()) return false;
         if (a.getItem() instanceof DiggerItem || a.getItem() instanceof SwordItem) return true;
+        if (a.getItem() instanceof net.minecraft.world.item.ProjectileWeaponItem) return true;
+        if (a.getItem() instanceof net.minecraft.world.item.TridentItem) return true;
         if (a.getItem() instanceof net.minecraft.world.item.ShearsItem) return true;
         if (a.getItem() instanceof BlockItem) return true;
         if (a.getItem() instanceof com.wtz.createwinter.item.ColdAirGunItem) return true;

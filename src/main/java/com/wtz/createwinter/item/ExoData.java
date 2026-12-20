@@ -245,4 +245,27 @@ public class ExoData {
         }
         return -1;
     }
+
+    public static boolean canInject(ItemStack a, int b) {
+        if (!isPowered(a) || !isArmsEnabled(a) || !hasModule(a, ExoModuleItem.ModuleType.INJECTION)) return false;
+        if (b < 0 || b >= getArmCount(a) || !isSpout(getArm(a, b))) return false;
+        net.minecraftforge.fluids.FluidStack c = getArmFluid(a, b);
+        if (c.getAmount() < 100 || !c.getFluid().isSame(com.simibubi.create.AllFluids.POTION.get())) return false;
+        return !potionEffects(c).isEmpty();
+    }
+
+    public static java.util.List<net.minecraft.world.effect.MobEffectInstance> potionEffects(net.minecraftforge.fluids.FluidStack a) {
+        net.minecraft.nbt.CompoundTag b = a.getTag();
+        if (b == null || !b.contains("Potion", 8)) return java.util.List.of();
+        net.minecraft.resources.ResourceLocation c = net.minecraft.resources.ResourceLocation.tryParse(b.getString("Potion"));
+        if (c == null) return java.util.List.of();
+        net.minecraft.world.item.alchemy.Potion d = net.minecraft.core.registries.BuiltInRegistries.POTION.get(c);
+        if (d == null || d == net.minecraft.world.item.alchemy.Potions.EMPTY) return java.util.List.of();
+        ItemStack e = new ItemStack(net.minecraft.world.item.Items.POTION);
+        net.minecraft.world.item.alchemy.PotionUtils.setPotion(e, d);
+        if (b.contains("CustomPotionEffects", 9)) {
+            e.getOrCreateTag().put("CustomPotionEffects", b.getList("CustomPotionEffects", 10).copy());
+        }
+        return net.minecraft.world.item.alchemy.PotionUtils.getMobEffects(e);
+    }
 }

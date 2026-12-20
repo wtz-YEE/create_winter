@@ -4,6 +4,7 @@ import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 import com.wtz.createwinter.CreateWinter;
 import com.wtz.createwinter.block.BouquetBlock;
 import com.wtz.createwinter.block.BouquetBlockEntity;
+import com.wtz.createwinter.block.ColdAirLiquidBlock;
 import com.wtz.createwinter.block.ColdAirChargerBlock;
 import com.wtz.createwinter.block.ColdAirChargerBlockEntity;
 import com.wtz.createwinter.block.ColdAirMakerBlock;
@@ -177,6 +178,13 @@ public class ModBlocks {
 
     public static final RegistryObject<Item> ICE_BRICKS_ITEM = b.register("ice_bricks", () -> new BlockItem(ICE_BRICKS.get(), new Item.Properties()));
 
+    public static final RegistryObject<Block> INSULATION_PANEL = a.register("insulation_panel", () -> new Block(BlockBehaviour.Properties.of()
+            .mapColor(MapColor.SNOW)
+            .strength(2.5f)
+            .sound(SoundType.GLASS)));
+
+    public static final RegistryObject<Item> INSULATION_PANEL_ITEM = b.register("insulation_panel", () -> new BlockItem(INSULATION_PANEL.get(), new Item.Properties()));
+
     public static final RegistryObject<Block> FROST_BRICKS = a.register("frost_bricks", () -> new Block(BlockBehaviour.Properties.of()
             .mapColor(MapColor.ICE)
             .strength(2.5f)
@@ -199,6 +207,9 @@ public class ModBlocks {
     public static final RegistryObject<Item> MODULE_AUTO_CHARGE = b.register("auto_charge_upgrade", () -> new ExoModuleItem(ExoModuleItem.ModuleType.AUTO_CHARGE, new Item.Properties()));
     public static final RegistryObject<Item> MODULE_PICKUP = b.register("pickup_upgrade", () -> new ExoModuleItem(ExoModuleItem.ModuleType.PICKUP, new Item.Properties()));
     public static final RegistryObject<Item> MODULE_INSULATION = b.register("insulation_module", () -> new ExoModuleItem(ExoModuleItem.ModuleType.INSULATION, new Item.Properties()));
+    public static final RegistryObject<Item> MODULE_PORTABLE_TOOL = b.register("portable_tool_upgrade", () -> new ExoModuleItem(ExoModuleItem.ModuleType.PORTABLE_TOOL, new Item.Properties()));
+    public static final RegistryObject<Item> MODULE_AUTO_ATTACK = b.register("auto_attack_upgrade", () -> new ExoModuleItem(ExoModuleItem.ModuleType.AUTO_ATTACK, new Item.Properties()));
+    public static final RegistryObject<Item> MODULE_INJECTION = b.register("injection_upgrade", () -> new ExoModuleItem(ExoModuleItem.ModuleType.INJECTION, new Item.Properties()));
 
     public static final RegistryObject<Item> PORTABLE_COLD_AIR_TANK = b.register("portable_cold_air_tank", () -> new PortableColdAirTankItem(new Item.Properties().stacksTo(1)));
     public static final RegistryObject<Item> COLD_AIR_GUN = b.register("cold_air_gun", () -> new ColdAirGunItem(new Item.Properties().stacksTo(1)));
@@ -364,7 +375,7 @@ public class ModBlocks {
         }
     }
 
-    public static final RegistryObject<LiquidBlock> COLD_AIR_BLOCK = a.register("cold_air", () -> new LiquidBlock(ModFluids.COLD_AIR, BlockBehaviour.Properties.of()
+    public static final RegistryObject<ColdAirLiquidBlock> COLD_AIR_BLOCK = a.register("cold_air", () -> new ColdAirLiquidBlock(ModFluids.COLD_AIR.get(), BlockBehaviour.Properties.of()
             .mapColor(MapColor.SNOW)
             .replaceable()
             .noCollission()

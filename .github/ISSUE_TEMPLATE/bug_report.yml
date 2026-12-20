@@ -1,0 +1,59 @@
+name: Bug report
+description: 报告可复现的崩溃、数值异常或兼容问题
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: input
+    id: mod_version
+    attributes:
+      label: 模组版本
+      placeholder: "例如 create_winter-1.0.0.jar"
+    validations:
+      required: true
+  - type: input
+    id: minecraft_version
+    attributes:
+      label: Minecraft / Forge / Create 版本
+      placeholder: "1.20.1 / Forge 47.4.10 / Create 6.0.8-291"
+    validations:
+      required: true
+  - type: dropdown
+    id: environment
+    attributes:
+      label: 运行环境
+      options:
+        - 单人游戏
+        - 多人游戏（局域网/专用服务器）
+    validations:
+      required: true
+  - type: textarea
+    id: mod_list
+    attributes:
+      label: 其他已安装模组
+      description: 请列出所有模组版本；如果使用了光影或性能模组，也请写明
+      placeholder: "例如：JEI 15.49.0.194、Embeddium ...、Oculus ..."
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: "1. 放置冷气制造机...\n2. 安装外骨骼插件...\n3. ..."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 预期结果
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际结果
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志 / 崩溃报告
+      description: 请粘贴 latest.log、crash-report 或 debug.log 的相关片段，或说明已附加文件
+      render: text

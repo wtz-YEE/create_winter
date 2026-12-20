@@ -43,11 +43,13 @@ public class ExoFirstPersonArm {
         if (b == null || a.screen != null || !b.getMainHandItem().isEmpty()) return false;
         ItemStack c = b.getInventory().armor.get(EquipmentSlot.CHEST.getIndex());
         if (!ExoData.isPowered(c) || !ExoData.isArmsEnabled(c)) return false;
-        if (!(a.hitResult instanceof BlockHitResult d) || d.getType() != HitResult.Type.BLOCK) return false;
-        BlockState e = a.level.getBlockState(d.getBlockPos());
-        if (e.isAir() || e.getDestroySpeed(a.level, d.getBlockPos()) < 0) return false;
-        List<Integer> f = ExoArmActions.hudCandidates(b, c, d.getBlockPos(), e, a.options.keyShift.isDown());
-        return !f.isEmpty();
+        if (a.hitResult instanceof BlockHitResult d && d.getType() == HitResult.Type.BLOCK) {
+            BlockState e = a.level.getBlockState(d.getBlockPos());
+            if (e.isAir() || e.getDestroySpeed(a.level, d.getBlockPos()) < 0) return false;
+            List<Integer> f = ExoArmActions.hudCandidates(b, c, d.getBlockPos(), e, a.options.keyShift.isDown());
+            return !f.isEmpty();
+        }
+        return (a.hitResult == null || a.hitResult.getType() == HitResult.Type.MISS) && ExoData.canInject(c, ExoClientForgeEvents.getSelectedArm());
     }
 
     @SubscribeEvent
@@ -70,7 +72,7 @@ public class ExoFirstPersonArm {
         int[] l = {44, 108, 152};
         int[] m = {214, 244, 255};
         h.pushPose();
-        h.translate(0.44f + f * 0.85f, -0.33f - f * 0.25f, -0.62f);
+        h.translate(0.44f + f * 0.85f, -0.38f - f * 0.25f, -0.62f);
         h.mulPose(Axis.ZP.rotationDegrees(25f + (float) Math.sin(g * 1.4f) * 2.4f));
         h.mulPose(Axis.XP.rotationDegrees(-10f));
         h.mulPose(Axis.YP.rotationDegrees(-14f));
