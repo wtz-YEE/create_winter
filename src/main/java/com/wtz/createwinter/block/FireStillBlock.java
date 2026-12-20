@@ -91,11 +91,17 @@ public class FireStillBlock extends BaseEntityBlock {
                 }
                 return InteractionResult.PASS;
             }
-            if (h.is(ModBlocks.MASH.get())) {
+            if (h.is(ModBlocks.MASH.get()) || h.is(net.minecraft.world.item.Items.GLASS_BOTTLE) || h.is(ModBlocks.ICE_BOTTLE.get())) {
                 if (!b.isClientSide) {
-                    ItemStack i = ItemHandlerHelper.insertItem(g.getInventory(), h.copy(), false);
-                    if (i.getCount() != h.getCount()) {
-                        if (!d.getAbilities().instabuild) d.setItemInHand(e, i);
+                    int slot = h.is(ModBlocks.MASH.get()) ? 0 : 1;
+                    ItemStack cur = g.getInventory().getStackInSlot(slot);
+                    if (cur.isEmpty() || (cur.is(h.getItem()) && cur.getCount() < cur.getMaxStackSize())) {
+                        ItemStack add = h.copy();
+                        add.setCount(1);
+                        if (cur.isEmpty()) g.getInventory().setStackInSlot(slot, add);
+                        else cur.grow(1);
+                        if (!d.getAbilities().instabuild) h.shrink(1);
+                        g.setChanged();
                         b.playSound(null, c, SoundEvents.BREWING_STAND_BREW, SoundSource.BLOCKS, 0.7f, 1.2f);
                     }
                 }

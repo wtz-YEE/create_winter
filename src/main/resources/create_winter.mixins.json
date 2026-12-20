@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.wtz.createwinter.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "create_winter.refmap.json",
+  "mixins": [
+    "AbstractFurnaceBlockEntityMixin",
+    "CrushingWheelControllerBlockEntityMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

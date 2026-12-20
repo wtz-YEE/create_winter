@@ -130,6 +130,7 @@ dependencies {
     runtimeOnly fg.deobf("dev.engine-room.flywheel:flywheel-forge-${minecraft_version}:${flywheel_version}")
     implementation fg.deobf("com.tterrag.registrate:Registrate:${registrate_version}")
     implementation "io.github.llamalad7:mixinextras-forge:0.3.5"
+    annotationProcessor files('libs/mixin-processor-0.8.5.jar')
     compileOnly fg.deobf("mezz.jei:jei-1.20.1-common-api:15.49.0.194")
     compileOnly fg.deobf("mezz.jei:jei-1.20.1-forge-api:15.49.0.194")
     runtimeOnly fg.deobf("mezz.jei:jei-1.20.1-forge:15.49.0.194")
@@ -164,7 +165,8 @@ tasks.named('jar', Jar).configure {
                 'Implementation-Title'    : project.name,
                 'Implementation-Version'  : project.jar.archiveVersion,
                 'Implementation-Vendor'   : mod_authors,
-                'Implementation-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")
+                'Implementation-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ssZ"),
+                'MixinConfigs'             : 'create_winter.mixins.json'
         ])
     }
 
@@ -191,6 +193,49 @@ publishing {
     }
 }
 
+tasks.register('genMixinSrg') {
+    dependsOn 'createMcpToSrg'
+    def out = layout.buildDirectory.file('mixin/cw.srg').get().asFile
+    def src = layout.buildDirectory.file('createMcpToSrg/output.tsrg').get().asFile
+    outputs.file(out)
+    doLast {
+        out.parentFile.mkdirs()
+        def sb = new StringBuilder()
+        def cls = ''
+        def rcls = ''
+        src.eachLine('UTF-8') { line ->
+            if (line.startsWith('tsrg2') || line.trim().isEmpty() || line.startsWith('\t\t')) return
+            def parts = line.trim().split('\\s+')
+            if (!line.startsWith('\t')) {
+                if (parts.length >= 2) {
+                    cls = parts[0]
+                    rcls = parts[1]
+                    sb.append('CL: ').append(cls).append(' ').append(rcls).append('\n')
+                }
+            } else {
+                def n = parts.length
+                if (n == 2) {
+                    sb.append('FD: ').append(cls).append('/').append(parts[0]).append(' ').append(rcls).append('/').append(parts[1]).append('\n')
+                } else if (n >= 3) {
+                    sb.append('MD: ').append(cls).append('/').append(parts[0]).append(' ').append(parts[1]).append(' ').append(rcls).append('/').append(parts[2]).append(' ').append(parts[1]).append('\n')
+                }
+            }
+        }
+        out.text = sb.toString()
+    }
+}
+
 tasks.withType(JavaCompile).configureEach {
-    options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
+    dependsOn 'genMixinSrg'
+    options.encoding = 'UTF-8'
+    options.compilerArgs += [
+            "-AreobfSrgFile=${layout.buildDirectory.file('mixin/cw.srg').get().asFile.absolutePath}",
+            "-AoutRefMapFile=${file('src/main/resources/create_winter.refmap.json').absolutePath}",
+            "-AdefaultObfuscationEnv=searge",
+            "-AmappingTypes=searge"
+    ]
+}
+
+tasks.named('processResources') {
+    dependsOn 'compileJava'
 }

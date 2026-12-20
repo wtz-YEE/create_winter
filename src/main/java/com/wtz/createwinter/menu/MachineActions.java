@@ -26,15 +26,26 @@ public class MachineActions {
         if (e == null) return;
         switch (e) {
             case COCKTAIL_STATION -> {
-                if (c != 0 || !(d.getBlockEntity(b) instanceof CocktailStationBlockEntity f)) return;
-                ItemStack g = f.tryCraft();
-                if (g.isEmpty()) {
-                    a.displayClientMessage(Component.translatable("gui.create_winter.machine.no_recipe"), true);
+                if (!(d.getBlockEntity(b) instanceof CocktailStationBlockEntity f)) return;
+                if (c == 0) {
+                    if (!f.stir()) {
+                        a.displayClientMessage(Component.translatable("gui.create_winter.machine.no_recipe"), true);
+                        return;
+                    }
+                    d.playSound(null, b, SoundEvents.BREWING_STAND_BREW, SoundSource.BLOCKS, 0.8f, 1.5f);
                     return;
                 }
-                if (!a.getInventory().add(g)) a.drop(g, false);
-                a.getInventory().setChanged();
-                d.playSound(null, b, SoundEvents.BREWING_STAND_BREW, SoundSource.BLOCKS, 0.8f, 1.5f);
+                if (c >= 10 && c < 16) {
+                    if (f.addIngredient(c - 9)) d.playSound(null, b, SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 0.55f, 1.4f + (c - 10) * 0.03f);
+                    else a.displayClientMessage(Component.translatable("gui.create_winter.machine.no_recipe"), true);
+                }
+            }
+            case FIRE_STILL -> {
+                if (c != 0 || !(d.getBlockEntity(b) instanceof com.wtz.createwinter.block.FireStillBlockEntity f)) return;
+                if (!f.toggleMode()) a.displayClientMessage(Component.translatable("message.create_winter.still_need_coil"), true);
+                else d.playSound(null, b, SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.BLOCKS, 0.6f, f.isRectifying() ? 1.4f : 0.9f);
+            }
+            case COLD_CRISPER -> {
             }
             case ICE_PLACER -> {
                 if (c != 0 || !(d.getBlockEntity(b) instanceof IcePlacerBlockEntity f)) return;

@@ -19,6 +19,7 @@ public class ModCreativeTab {
                 o.accept(ModBlocks.FROST_BURNER_ITEM.get());
                 o.accept(ModBlocks.COLD_AIR_MAKER_ITEM.get());
                 o.accept(ModBlocks.FREEZER_ITEM.get());
+                o.accept(ModBlocks.COLD_CRISPER_ITEM.get());
                 o.accept(ModBlocks.COLD_AIR_CHARGER_ITEM.get());
                 o.accept(ModBlocks.COLD_AIR_TURBINE_ITEM.get());
                 o.accept(ModBlocks.SNOW_MAKER_ITEM.get());
@@ -93,6 +94,7 @@ public class ModCreativeTab {
                 o.accept(ModBlocks.PICKLED_SNACK.get());
                 o.accept(ModBlocks.CONDENSER_COIL.get());
                 o.accept(ModBlocks.RECTIFIED_VODKA.get());
+                o.accept(ModBlocks.MIXED_COCKTAIL.get());
                 o.accept(ModBlocks.FROST_PETAL.get());
                 o.accept(ModBlocks.FLAME_PETAL.get());
                 for (var x : ModBlocks.PETALS) o.accept(x.get());

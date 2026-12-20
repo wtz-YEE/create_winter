@@ -90,11 +90,6 @@ public class VodkaBottleItem extends Item {
         int f = 600 + e;
         int g = 400 + d * 100;
         int h = 180;
-        if ("flower".equals(c)) f = (int) (f * 1.6f);
-        if ("berry".equals(c)) g = (int) (g * 1.6f);
-        if ("apple".equals(c)) h += 100;
-        flavorFx(a, c, e);
-        flavorFx(a, c2, e);
         if (b == CHILLED) {
             f = 1200 + e;
             g = 1200 + d * 100;
@@ -108,11 +103,18 @@ public class VodkaBottleItem extends Item {
             g = 2400 + d * 100;
             h = 100;
         }
+        if ("flower".equals(c)) f = (int) (f * 1.6f);
+        if ("berry".equals(c)) g = (int) (g * 1.6f);
+        if ("apple".equals(c)) h += 100;
+        if ("frost".equals(c)) { f = (int) (f * 1.4f); g = (int) (g * 1.4f); a.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 400, 0)); }
+        if ("flame".equals(c)) { h -= 40; a.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 600, 0)); }
         if ("flower".equals(c2)) f = (int) (f * 1.3f);
         if ("berry".equals(c2)) g = (int) (g * 1.3f);
         if ("apple".equals(c2)) h += 60;
         if ("frost".equals(c2)) { f = (int) (f * 1.4f); g = (int) (g * 1.4f); a.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 400, 0)); }
         if ("flame".equals(c2)) { h -= 40; a.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 600, 0)); }
+        flavorFx(a, c, e);
+        flavorFx(a, c2, e);
         a.addEffect(new MobEffectInstance(ModEffects.WARMTH.get(), Math.max(100, f), 0));
         a.addEffect(new MobEffectInstance(ModEffects.COLD_RESIST.get(), Math.max(100, g), 0));
         a.addEffect(new MobEffectInstance(ModEffects.DRUNK.get(), Math.max(80, h), b == PREMIUM || b == RECTIFIED ? 1 : 0));

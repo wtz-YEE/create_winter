@@ -137,6 +137,8 @@ public class MachineMenu extends AbstractContainerMenu {
                     data.set(2, e.isHeated() ? 1 : 0);
                     data.set(3, e.isFast() ? 1 : 0);
                     data.set(4, e.hasCoil() ? 1 : 0);
+                    data.set(5, e.isRectifying() ? 1 : 0);
+                    data.set(6, e.hasContainer() ? 1 : 0);
                 }
             }
             case PICKLE_BARREL -> {
@@ -230,6 +232,16 @@ public class MachineMenu extends AbstractContainerMenu {
                     data.set(3, Math.round(FreezerBlockEntity.REQUIRED));
                     data.set(4, e.isRunning() ? 1 : 0);
                     data.set(5, FreezerBlockEntity.COLD_COST);
+                }
+            }
+            case COLD_CRISPER -> {
+                if (be instanceof com.wtz.createwinter.block.ColdCrisperBlockEntity e) {
+                    data.set(0, e.getTank().getFluidAmount());
+                    data.set(1, e.getTank().getCapacity());
+                    data.set(2, Math.round(e.getProgress()));
+                    data.set(3, Math.round(com.wtz.createwinter.block.ColdCrisperBlockEntity.REQUIRED));
+                    data.set(4, e.isRunning() ? 1 : 0);
+                    data.set(5, com.wtz.createwinter.block.ColdCrisperBlockEntity.COLD_COST);
                 }
             }
             case FIREWORK_RACK -> {

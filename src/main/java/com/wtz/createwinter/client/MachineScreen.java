@@ -5,6 +5,8 @@ import com.wtz.createwinter.block.DiningCounterBlockEntity;
 import com.wtz.createwinter.menu.MachineKind;
 import com.wtz.createwinter.menu.MachineLayout;
 import com.wtz.createwinter.menu.MachineMenu;
+import com.wtz.createwinter.recipe.CocktailMixer;
+import com.wtz.createwinter.item.MixedCocktailItem;
 import com.wtz.createwinter.network.ModNetwork;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -74,6 +76,17 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
     @Override
     public boolean mouseClicked(double a, double b, int c) {
         if (c == 0) {
+            if (menu.kind == MachineKind.COCKTAIL_STATION && a >= leftPos + 104 && a < leftPos + 170 && b >= topPos + 18 && b < topPos + 78) {
+                int row = (int) ((b - (topPos + 18)) / 10);
+                if (row >= 0 && row < 6) {
+                    ItemStack st = menu.slots.get(1 + row).getItem();
+                    if (!st.isEmpty() && CocktailMixer.isAddable(st)) {
+                        ModNetwork.CHANNEL.sendToServer(new ModNetwork.MachineAction(menu.pos, 10 + row));
+                        Minecraft.getInstance().getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK, 1.0f));
+                        return true;
+                    }
+                }
+            }
             for (MachineLayout.Btn d : MachineLayout.buttons(menu.kind)) {
                 int e = leftPos + d.x();
                 int f = topPos + d.y();
@@ -133,7 +146,7 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
                 barH(a, 58, 31, 60, 5, val(1) / (float)cap, cWater);
                 barH(a, 58, 40, 60, 5, val(3) / (float)Math.max(1, val(6)), cBar);
             }
-            case FIRE_STILL -> barH(a, 68, 40, 40, 7, val(0) / (float)Math.max(1, val(1)), cBar);
+            case FIRE_STILL -> barH(a, 24, 48, 74, 5, val(0) / (float)Math.max(1, val(1)), cBar);
             case PICKLE_BARREL -> barH(a, 76, 43, 34, 7, val(0) / (float)Math.max(1, val(1)), cBar);
             case VODKA_BARREL -> barH(a, 8, 52, 100, 5, val(0) / (float)Math.max(1, val(1)), cBar);
             case GRAIN_MILL -> barH(a, 54, 42, 68, 7, val(0) / (float)Math.max(1, val(1)), cBar);
@@ -150,13 +163,25 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
                 barV(a, 34, 24, 12, 40, val(0) / (float)Math.max(1, val(2)), cCold);
                 barV(a, 52, 24, 12, 40, val(1) / (float)Math.max(1, val(2)), cWater);
             }
-            case FREEZER -> {
+            case FREEZER, COLD_CRISPER -> {
                 barV(a, 38, 24, 14, 44, val(0) / (float)Math.max(1, val(1)), cCold);
                 barH(a, 66, 46, 94, 5, val(2) / (float)Math.max(1, val(3)), cBar);
             }
             case DINING_COUNTER, AURORA_BEACON -> barV(a, 36, 24, 14, 44, val(0) / (float)Math.max(1, val(1)), cCold);
             default -> {
             }
+        }
+        if (menu.kind == MachineKind.COCKTAIL_STATION) {
+            ItemStack base = menu.slots.get(0).getItem();
+            int col = base.isEmpty() ? 0xFFE8F4FF : (base.hasTag() && base.getTag().contains("MixColor") ? base.getTag().getInt("MixColor") : CocktailMixer.baseColor(base));
+            int added = base.hasTag() ? base.getTag().getInt("MixAdded") : 0;
+            IceUi.round(a, e + 72, f + 24, 44, 44, cSlotEdge);
+            IceUi.round(a, e + 73, f + 25, 42, 42, 0xFFF4FCFF);
+            int lvl = Math.min(16, base.isEmpty() ? 0 : 3 + added * 2);
+            if (lvl > 0) a.fill(e + 83, f + 49 - lvl, e + 97, f + 49, 0xFF000000 | (col & 0xFFFFFF));
+            IceUi.round(a, e + 104, f + 18, 66, 60, cSlotEdge);
+            IceUi.round(a, e + 105, f + 19, 64, 58, 0xFFFFF6E8);
+            a.fill(e + 105, f + 19, e + 169, f + 20, 0x99FFFFFF);
         }
         for (MachineLayout.Btn btn : MachineLayout.buttons(menu.kind)) {
             int bx = e + btn.x();
@@ -212,9 +237,10 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
             }
             case FIRE_STILL -> {
                 int t = Math.max(1, val(1));
-                info(a, Component.translatable("gui.create_winter.machine.progress", Math.round(val(0) * 100f / t)), 68, 51, 0.65f, cText);
-                info(a, Component.translatable("gui.create_winter.machine.heat", Component.translatable(val(2) > 0 ? (val(3) > 0 ? "gui.create_winter.machine.strong" : "gui.create_winter.machine.normal") : "gui.create_winter.machine.none")), 8, 61, 0.62f, cTextDark);
-                info(a, Component.translatable(val(4) > 0 ? "gui.create_winter.machine.coil_on" : "gui.create_winter.machine.coil_off"), 98, 61, 0.62f, cTextDark);
+                info(a, Component.translatable("gui.create_winter.machine.progress", Math.round(val(0) * 100f / t)), 24, 56, 0.62f, cText);
+                info(a, Component.translatable("gui.create_winter.machine.heat", Component.translatable(val(2) > 0 ? (val(3) > 0 ? "gui.create_winter.machine.strong" : "gui.create_winter.machine.normal") : "gui.create_winter.machine.none")), 24, 67, 0.55f, cTextDark);
+                info(a, Component.translatable(val(5) > 0 ? "gui.create_winter.machine.mode_rectify" : "gui.create_winter.machine.mode_normal"), 104, 68, 0.55f, cTextDark);
+                if (val(6) <= 0) info(a, Component.translatable("gui.create_winter.machine.need_bottle"), 60, 20, 0.55f, 0xFFB84A2E);
             }
             case PICKLE_BARREL -> info(a, Component.translatable("gui.create_winter.machine.progress", Math.round(val(0) * 100f / Math.max(1, val(1)))), 76, 53, 0.65f, cText);
             case GRAIN_MILL -> info(a, Component.translatable("gui.create_winter.machine.progress", Math.round(val(0) * 100f / Math.max(1, val(1)))), 54, 52, 0.65f, cText);
@@ -254,10 +280,36 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
                 info(a, Component.translatable("gui.create_winter.machine.width", val(3)), 72, 40, 0.65f, cText);
                 info(a, Component.translatable("gui.create_winter.machine.mode", Component.translatable(val(4) > 0 ? "message.create_winter.snow_maker.powder" : "message.create_winter.snow_maker.layer")), 72, 48, 0.62f, cTextDark);
             }
-            case FREEZER -> {
-                info(a, Component.translatable("gui.create_winter.machine.cold", val(0), val(1)), 66, 24, 0.66f, cText);
-                info(a, Component.translatable("gui.create_winter.machine.status", Component.translatable(val(4) > 0 ? "gui.create_winter.machine.working" : "gui.create_winter.machine.idle")), 66, 34, 0.66f, cTextDark);
-                info(a, Component.translatable("gui.create_winter.machine.progress", Math.round(val(2) * 100f / Math.max(1, val(3)))), 66, 55, 0.68f, cText);
+            case FREEZER, COLD_CRISPER -> {
+                info(a, Component.translatable("gui.create_winter.machine.cold", val(0), val(1)), 66, 22, 0.62f, cText);
+                info(a, Component.translatable("gui.create_winter.machine.status", Component.translatable(val(4) > 0 ? "gui.create_winter.machine.working" : "gui.create_winter.machine.idle")), 66, 31, 0.62f, cTextDark);
+                info(a, Component.translatable("gui.create_winter.machine.progress", Math.round(val(2) * 100f / Math.max(1, val(3)))), 66, 55, 0.62f, cText);
+                if (menu.kind == MachineKind.COLD_CRISPER) info(a, Component.translatable("gui.create_winter.machine.cold_cost", val(5)), 66, 63, 0.55f, cTextDark);
+            }
+            case COCKTAIL_STATION -> {
+                info(a, Component.translatable("gui.create_winter.machine.current_glass"), 74, 14, 0.55f, cTextDark);
+                info(a, Component.translatable("gui.create_winter.machine.addable"), 106, 9, 0.55f, cTextDark);
+                for (int i = 0; i < 6; i++) {
+                    ItemStack st = menu.slots.get(1 + i).getItem();
+                    if (st.isEmpty() || !CocktailMixer.isAddable(st)) continue;
+                    int y = 20 + i * 10;
+                    a.pose().pushPose();
+                    a.pose().translate(109, y, 200f);
+                    a.pose().scale(0.5f, 0.5f, 1f);
+                    a.renderItem(st, 0, 0);
+                    a.pose().popPose();
+                    a.pose().pushPose();
+                    a.pose().translate(120, y + 2, 200f);
+                    a.pose().scale(0.55f, 0.55f, 1f);
+                    a.drawString(font, st.getHoverName(), 0, 0, cTextDark, false);
+                    a.pose().popPose();
+                    if (st.getCount() > 1) info(a, Component.literal("x" + st.getCount()), 152, y + 2, 0.5f, cTextDark);
+                }
+                ItemStack base = menu.slots.get(0).getItem();
+                if (!base.isEmpty() && base.hasTag() && base.getTag().getInt("MixAdded") > 0) {
+                    int sw = base.getTag().getInt("MixSweet"), so = base.getTag().getInt("MixSour"), co = base.getTag().getInt("MixCold"), he = base.getTag().getInt("MixHeat");
+                    info(a, Component.translatable("gui.create_winter.machine.mix_summary", sw, so, co, he), 8, 77, 0.5f, cTextDark);
+                }
             }
             case FIREWORK_RACK -> info(a, Component.translatable("gui.create_winter.machine.rack", val(0)), 8, 59, 0.68f, cText);
             case AURORA_BEACON -> {
@@ -275,6 +327,10 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
         }
         for (MachineLayout.Btn btn : MachineLayout.buttons(menu.kind)) {
             Component t = Component.translatable(btn.key());
+            if (menu.kind == MachineKind.FIRE_STILL && btn.action() == 0) {
+                if (val(4) <= 0) t = Component.translatable("gui.create_winter.machine.mode_none");
+                else t = Component.translatable(val(5) > 0 ? "gui.create_winter.machine.mode_rectify_btn" : "gui.create_winter.machine.mode_normal_btn");
+            }
             int w = font.width(t);
             a.drawString(font, t, btn.x() + (btn.w() - w) / 2, btn.y() + (btn.h() - 8) / 2, cText, false);
         }
